@@ -1,0 +1,50 @@
+:root {
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --duration-slow: 420ms;
+  --duration-slower: 640ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --slide-distance-sm: 0.5rem;
+  --slide-distance-md: 1rem;
+  --slide-distance-lg: 1.5rem;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(calc(-1 * var(--slide-distance-md))); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(var(--slide-distance-md)); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slide-in-top { from { opacity: 0; transform: translateY(calc(-1 * var(--slide-distance-md))); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in-bottom { from { opacity: 0; transform: translateY(var(--slide-distance-md)); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-out-left { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(calc(-1 * var(--slide-distance-md))); } }
+@keyframes slide-out-right { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(var(--slide-distance-md)); } }
+@keyframes slide-out-top { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(calc(-1 * var(--slide-distance-md))); } }
+@keyframes slide-out-bottom { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(var(--slide-distance-md)); } }
+@keyframes scale-in { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+@keyframes scale-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.98); } }
+
+.animate-fade-in { animation: fade-in var(--duration-normal) var(--ease-enter) both; }
+.animate-fade-out { animation: fade-out var(--duration-normal) var(--ease-exit) both; }
+.animate-slide-in-left { animation: slide-in-left var(--duration-slow) var(--ease-enter) both; }
+.animate-slide-in-right { animation: slide-in-right var(--duration-slow) var(--ease-enter) both; }
+.animate-slide-in-top { animation: slide-in-top var(--duration-slow) var(--ease-enter) both; }
+.animate-slide-in-bottom { animation: slide-in-bottom var(--duration-slow) var(--ease-enter) both; }
+.animate-slide-out-left { animation: slide-out-left var(--duration-normal) var(--ease-exit) both; }
+.animate-slide-out-right { animation: slide-out-right var(--duration-normal) var(--ease-exit) both; }
+.animate-slide-out-top { animation: slide-out-top var(--duration-normal) var(--ease-exit) both; }
+.animate-slide-out-bottom { animation: slide-out-bottom var(--duration-normal) var(--ease-exit) both; }
+.animate-scale-in { animation: scale-in var(--duration-normal) var(--ease-enter) both; }
+.animate-scale-out { animation: scale-out var(--duration-normal) var(--ease-exit) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

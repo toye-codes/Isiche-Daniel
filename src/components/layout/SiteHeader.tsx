@@ -1,0 +1,68 @@
+"use client";
+
+import Link from "next/link";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { siteConfig } from "@/config/site";
+import { DesktopNavigation } from "./DesktopNavigation";
+import { MobileNavigation } from "./MobileNavigation";
+import { RouteAwareNavigation } from "./RouteAwareNavigation";
+
+export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  return (
+    <header className="site-header">
+      <div className="site-container site-header__inner">
+        <Link className="brand-lockup" href="/" aria-label={`${siteConfig.name}, home`} onClick={() => setMenuOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" focusable="false">
+              <path d="M15 5v20.5a5.5 5.5 0 1 1-3-4.9V5h3Zm7 0v20.5a5.5 5.5 0 1 1-3-4.9V5h3Zm7 0v20.5a5.5 5.5 0 1 1-3-4.9V5h3Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="brand-lockup__text">
+            <span className="brand-lockup__name">{siteConfig.name}</span>
+            <span className="brand-lockup__descriptor">{siteConfig.tagline}</span>
+          </span>
+        </Link>
+
+        <button
+          ref={menuButtonRef}
+          className={`mobile-menu-toggle${menuOpen ? " is-open" : ""}`}
+          type="button"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="mobile-menu-toggle__label">{menuOpen ? "Close" : "Menu"}</span>
+          <span className="mobile-menu-toggle__icon" aria-hidden="true"><i /><i /></span>
+        </button>
+
+        <Suspense fallback={
+          <>
+            <DesktopNavigation pathname="" />
+            <MobileNavigation pathname="" onNavigate={() => setMenuOpen(false)} isOpen={menuOpen} />
+          </>
+        }>
+          <RouteAwareNavigation isMenuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
+        </Suspense>
+
+      </div>
+    </header>
+  );
+}

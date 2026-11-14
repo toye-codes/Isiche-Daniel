@@ -1,0 +1,46 @@
+:root {
+  --type-display: clamp(3.5rem, 8vw, 7.5rem);
+  --type-page-heading: clamp(2.75rem, 5.5vw, 5rem);
+  --type-section-heading: clamp(2rem, 3.6vw, 3.25rem);
+  --type-subheading: clamp(1.25rem, 2vw, 1.75rem);
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-label: 0.75rem;
+  --type-button: 0.875rem;
+}
+
+.text-display {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--type-display);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+.text-page-heading {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--type-page-heading);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.text-section-heading {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--type-section-heading);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.text-subheading {
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--type-subheading);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.text-body { font-size: var(--type-body); line-height: 1.65; }
+.text-small { font-size: var(--type-small); line-height: 1.5; }
+.text-label { font-size: var(--type-label); font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; }
+.text-button { font-size: var(--type-button); font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; }

@@ -1,13 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { siteNavigation, socialLinks } from "@/config/site-navigation";
 
 export function SiteFooter() {
+  const reduce = useReducedMotion();
+  const col: Variants = {
+    hidden: { opacity: 0, y: 18 },
+    show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] as const } }),
+  };
+
   return (
     <footer className="site-footer" data-theme="dark">
       <div className="site-container">
         <div className="site-footer__main">
-          <div className="site-footer__brand-column">
+          <motion.div className="site-footer__brand-column" variants={col} initial={reduce ? false : "hidden"} whileInView={reduce ? undefined : "show"} viewport={{ once: true, amount: 0.2 }} custom={0}>
             <Link className="footer-brand" href="/" aria-label={`${siteConfig.name}, home`}>
               <span className="footer-brand__mark" aria-hidden="true">
                 <svg viewBox="0 0 40 40" focusable="false">
@@ -17,9 +26,9 @@ export function SiteFooter() {
               <span>{siteConfig.name}</span>
             </Link>
             <p className="site-footer__description">{siteConfig.shortDescription}</p>
-          </div>
+          </motion.div>
 
-          <div className="site-footer__column">
+          <motion.div className="site-footer__column" variants={col} initial={reduce ? false : "hidden"} whileInView={reduce ? undefined : "show"} viewport={{ once: true, amount: 0.2 }} custom={1}>
             <h2 className="site-footer__heading">Explore</h2>
             <nav aria-label="Footer navigation">
               <ul className="site-footer__link-list">
@@ -28,9 +37,9 @@ export function SiteFooter() {
                 ))}
               </ul>
             </nav>
-          </div>
+          </motion.div>
 
-          <div className="site-footer__column">
+          <motion.div className="site-footer__column" variants={col} initial={reduce ? false : "hidden"} whileInView={reduce ? undefined : "show"} viewport={{ once: true, amount: 0.2 }} custom={2}>
             <h2 className="site-footer__heading">Around the web</h2>
             <ul className="site-footer__link-list">
               {socialLinks.map((item) => (
@@ -39,16 +48,16 @@ export function SiteFooter() {
                 </li>
               ))}
             </ul>
-            <p className="site-footer__social-note">Temporary platform links · replace with artist profile URLs.</p>
-            <Link className="site-footer__contact" href="/hire-me">Contact / Hire Me <span aria-hidden="true">↗</span></Link>
-          </div>
+            <p className="site-footer__social-note">Temporary platform links — replace with artist profile URLs.</p>
+            <Link className="site-footer__contact" href="/hire-me">Contact / Hire Me <span aria-hidden="true">→</span></Link>
+          </motion.div>
         </div>
 
-        <div className="site-footer__bottom">
+        <motion.div className="site-footer__bottom" initial={reduce ? false : { opacity: 0 }} whileInView={reduce ? undefined : { opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
           <span>© {new Date().getFullYear()} {siteConfig.name}</span>
           <span className="site-footer__bottom-note">Made for the love of sound.</span>
           <Link href="/" className="site-footer__back-top">Back to top <span aria-hidden="true">↑</span></Link>
-        </div>
+        </motion.div>
       </div>
     </footer>
   );

@@ -1,5 +1,5 @@
-import { PlannedPage } from "@/components/shared";
+import { ArtistCornerPage } from "@/features/artist";
 
-export default function ArtistCornerPage() {
-  return <PlannedPage eyebrow="BEHIND THE STRINGS" title="The Artist's Corner" message="[Artist Biography] will be added here." />;
+export default function ArtistCornerRoute() {
+  return <ArtistCornerPage />;
 }

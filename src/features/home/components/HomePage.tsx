@@ -5,12 +5,12 @@ import { FeaturedLoops } from "./FeaturedLoops";
 import { FeaturedTutorials } from "./FeaturedTutorials";
 import { FeaturedWork } from "./FeaturedWork";
 import { HireMeCTA } from "./HireMeCTA";
-import { HeroPlaceholder } from "./HeroPlaceholder";
+import HeroSection from "./HeroSection";
 
 export function HomePage() {
   return (
     <main>
-      <HeroPlaceholder />
+      <HeroSection />
       <ArtistIntroduction />
       <ArtistCorner />
       <FeaturedLoops />

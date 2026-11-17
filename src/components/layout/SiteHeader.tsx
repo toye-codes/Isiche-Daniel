@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { MobileNavigation } from "./MobileNavigation";
@@ -10,6 +11,7 @@ import { RouteAwareNavigation } from "./RouteAwareNavigation";
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -26,7 +28,12 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
+    <motion.header
+      className="site-header"
+      initial={reduce ? false : { opacity: 0, y: -12 }}
+      animate={reduce ? undefined : { opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="site-container site-header__inner">
         <Link className="brand-lockup" href="/" aria-label={`${siteConfig.name}, home`} onClick={() => setMenuOpen(false)}>
           <span className="brand-mark" aria-hidden="true">
@@ -63,6 +70,6 @@ export function SiteHeader() {
         </Suspense>
 
       </div>
-    </header>
+    </motion.header>
   );
 }

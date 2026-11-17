@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { siteNavigation } from "@/config/site-navigation";
 
 type DesktopNavigationProps = { pathname: string };
@@ -8,19 +11,28 @@ function isCurrentRoute(pathname: string, href: string) {
 }
 
 export function DesktopNavigation({ pathname }: DesktopNavigationProps) {
+  const reduce = useReducedMotion();
+
   return (
     <nav className="desktop-navigation" aria-label="Primary navigation">
-      {siteNavigation.map((item) => {
+      {siteNavigation.map((item, index) => {
         const active = isCurrentRoute(pathname, item.href);
         return (
-          <Link
+          <motion.div
             key={item.href}
-            href={item.href}
-            className={`desktop-navigation__link${item.href === "/loopstore" ? " desktop-navigation__link--store" : ""}`}
-            aria-current={active ? "page" : undefined}
+            initial={reduce ? false : { opacity: 0, y: -6 }}
+            animate={reduce ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: reduce ? 0 : 0.08 + index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={reduce ? undefined : { y: -1 }}
           >
-            {item.label}
-          </Link>
+            <Link
+              href={item.href}
+              className={`desktop-navigation__link${item.href === "/loopstore" ? " desktop-navigation__link--store" : ""}`}
+              aria-current={active ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          </motion.div>
         );
       })}
     </nav>

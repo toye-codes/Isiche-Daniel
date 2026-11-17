@@ -1,4 +1,7 @@
+﻿"use client";
+
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { siteNavigation } from "@/config/site-navigation";
 
 type MobileNavigationProps = {
@@ -12,29 +15,48 @@ function isCurrentRoute(pathname: string, href: string) {
 }
 
 export function MobileNavigation({ pathname, onNavigate, isOpen }: MobileNavigationProps) {
+  const reduce = useReducedMotion();
+
   return (
-    <nav className="mobile-navigation" id="mobile-primary-navigation" aria-label="Mobile primary navigation" hidden={!isOpen}>
-      <p className="eyebrow mobile-navigation__label">Explore</p>
-      <ul>
-        {siteNavigation.map((item, index) => {
-          const active = isCurrentRoute(pathname, item.href);
-          return (
-            <li key={item.href}>
-              <Link
-                className="mobile-navigation__link"
-                href={item.href}
-                onClick={onNavigate}
-                aria-current={active ? "page" : undefined}
-              >
-                <span className="mobile-navigation__index" aria-hidden="true">0{index + 1}</span>
-                <span>{item.label}</span>
-                <span className="mobile-navigation__arrow" aria-hidden="true">↗</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mobile-navigation__note">Guitar · loops · lessons</p>
-    </nav>
+    <AnimatePresence>
+      {isOpen ? (
+        <motion.nav
+          className="mobile-navigation"
+          id="mobile-primary-navigation"
+          aria-label="Mobile primary navigation"
+          initial={reduce ? false : { opacity: 0, y: -8 }}
+          animate={reduce ? undefined : { opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="eyebrow mobile-navigation__label">Explore</p>
+          <ul>
+            {siteNavigation.map((item, index) => {
+              const active = isCurrentRoute(pathname, item.href);
+              return (
+                <motion.li
+                  key={item.href}
+                  initial={reduce ? false : { opacity: 0, x: -12 }}
+                  animate={reduce ? undefined : { opacity: 1, x: 0 }}
+                  transition={{ duration: 0.45, delay: reduce ? 0 : 0.04 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Link
+                    className="mobile-navigation__link"
+                    href={item.href}
+                    onClick={onNavigate}
+                    aria-current={active ? "page" : undefined}
+                  >
+                    <span className="mobile-navigation__index" aria-hidden="true">0{index + 1}</span>
+                    <span>{item.label}</span>
+                    <span className="mobile-navigation__arrow" aria-hidden="true">→</span>
+                  </Link>
+                </motion.li>
+              );
+            })}
+          </ul>
+          <p className="mobile-navigation__note">Guitar · loops · lessons</p>
+        </motion.nav>
+      ) : null}
+    </AnimatePresence>
   );
 }

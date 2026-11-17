@@ -1,26 +1,59 @@
+﻿"use client";
+
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { featuredLoops, LoopCard } from "@/features/loops";
 import { homeCopy } from "../data/homeCopy";
 import { SectionIntro } from "./SectionIntro";
+import { fadeUp, staggerContainer } from "@/components/motion/reveal";
 
 export function FeaturedLoops() {
   const content = homeCopy.loops;
+  const reduce = useReducedMotion();
 
   return (
     <section className="featured-section featured-loops" aria-labelledby="featured-loops-title">
       <div className="site-container">
-        <div className="featured-section__heading">
-          <SectionIntro id="featured-loops-title" eyebrow={content.eyebrow} heading={content.heading} description={content.description} />
-          <Link className="text-link featured-section__text-link" href="/loopstore">
-            Explore All Loops <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <div className="loop-grid">
-          {featuredLoops.map((product) => <LoopCard key={product.id} product={product} />)}
-        </div>
-        <div className="featured-section__mobile-cta">
-          <Link className="button button-secondary" href="/loopstore">{content.cta} <span aria-hidden="true">↗</span></Link>
-        </div>
+        <motion.div
+          className="featured-section__heading"
+          variants={staggerContainer(0.1, 0)}
+          initial={reduce ? false : "hidden"}
+          whileInView={reduce ? undefined : "show"}
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.div variants={fadeUp}>
+            <SectionIntro id="featured-loops-title" eyebrow={content.eyebrow} heading={content.heading} description={content.description} />
+          </motion.div>
+          <motion.div variants={fadeUp} whileHover={reduce ? undefined : { x: 3 }}>
+            <Link className="text-link featured-section__text-link" href="/loopstore">
+              Explore All Loops <span aria-hidden="true">→</span>
+            </Link>
+          </motion.div>
+        </motion.div>
+        <motion.div
+          className="loop-grid"
+          variants={staggerContainer(0.12, 0.05)}
+          initial={reduce ? false : "hidden"}
+          whileInView={reduce ? undefined : "show"}
+          viewport={{ once: true, amount: 0.15 }}
+        >
+          {featuredLoops.map((product) => (
+            <motion.div key={product.id} variants={fadeUp}>
+              <LoopCard product={product} />
+            </motion.div>
+          ))}
+        </motion.div>
+        <motion.div
+          className="featured-section__mobile-cta"
+          variants={fadeUp}
+          initial={reduce ? false : "hidden"}
+          whileInView={reduce ? undefined : "show"}
+          viewport={{ once: true, amount: 0.3 }}
+        >
+          <motion.span whileHover={reduce ? undefined : { y: -2 }} whileTap={reduce ? undefined : { scale: 0.98 }} style={{ display: "inline-flex" }}>
+            <Link className="button button-secondary" href="/loopstore">{content.cta} <span aria-hidden="true">→</span></Link>
+          </motion.span>
+        </motion.div>
       </div>
     </section>
   );

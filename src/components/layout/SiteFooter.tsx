@@ -4,12 +4,13 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { siteNavigation, socialLinks } from "@/config/site-navigation";
+import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
 export function SiteFooter() {
   const reduce = useReducedMotion();
   const col: Variants = {
     hidden: { opacity: 0, y: 18 },
-    show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] as const } }),
+    show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: motionDuration.editorial, delay: i * 0.1, ease: easeSmooth } }),
   };
 
   return (
@@ -53,7 +54,7 @@ export function SiteFooter() {
           </motion.div>
         </div>
 
-        <motion.div className="site-footer__bottom" initial={reduce ? false : { opacity: 0 }} whileInView={reduce ? undefined : { opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}>
+        <motion.div className="site-footer__bottom" initial={reduce ? false : { opacity: 0 }} whileInView={reduce ? undefined : { opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: motionDuration.editorial, delay: 0.2, ease: easeSmooth }}>
           <span>© {new Date().getFullYear()} {siteConfig.name}</span>
           <span className="site-footer__bottom-note">Made for the love of sound.</span>
           <Link href="/" className="site-footer__back-top">Back to top <span aria-hidden="true">↑</span></Link>

@@ -1,0 +1,4 @@
+import { AdminPageHeader } from "../shared/AdminPageHeader";
+import { EmptyState } from "../shared/EmptyState";
+import { IntegrationNotice } from "../shared/IntegrationNotice";
+export function CustomersPage() { return <><AdminPageHeader title="Customers" description="View the people who have purchased from your store." /><IntegrationNotice title="Customer records are not connected" detail="Customer information will be available only through authorized server-side data access." /><div className="admin-panel"><div className="admin-table-head"><span>CUSTOMER</span><span>EMAIL</span><span>PHONE</span><span>ORDERS</span><span>LIFETIME VALUE</span><span>LAST PURCHASE</span></div><EmptyState title="No customers to display" detail="Customer records will appear here after the order database is connected." /></div></>; }

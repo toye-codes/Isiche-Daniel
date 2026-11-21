@@ -1,0 +1,5 @@
+import Link from "next/link";
+import { AdminPageHeader } from "../shared/AdminPageHeader";
+import { IntegrationNotice } from "../shared/IntegrationNotice";
+
+export function ProductEditorPage({ editing = false }: { editing?: boolean }) { return <><AdminPageHeader title={editing ? "Edit product" : "New product"} description="Product editing will be enabled when persistent product storage is connected." /><IntegrationNotice title="Product changes cannot be saved yet" detail="The project has no product model, write service or Firebase Storage integration. This page does not accept uploads or show a false save confirmation." /><div className="admin-panel admin-form-placeholder"><div><span className="admin-field-label">PRODUCT DETAILS</span><p>Title, slug, description, price, type, artwork and publication status</p></div><div><span className="admin-field-label">MEDIA & DOWNLOADS</span><p>Loop audio, previews, tutorial video and downloadable resources</p></div><Link className="admin-secondary-button" href="/admin/products">Back to products</Link></div></>; }

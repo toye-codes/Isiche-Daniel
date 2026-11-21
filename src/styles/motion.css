@@ -1,8 +1,8 @@
 :root {
-  --duration-fast: 140ms;
-  --duration-normal: 240ms;
-  --duration-slow: 420ms;
-  --duration-slower: 640ms;
+  --duration-fast: 180ms;
+  --duration-normal: 450ms;
+  --duration-slow: 720ms;
+  --duration-slower: 850ms;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);

@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { performances } from "../data/performanceData";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
 export default function PerformanceShowcase() {
   const [activeId, setActiveId] = useState(performances[0].id);
@@ -17,27 +16,27 @@ export default function PerformanceShowcase() {
   const activePerformance = performances[activeIndex];
 
   return (
-    <section className="overflow-hidden bg-[#111111] px-6 py-24 text-white sm:px-10 lg:px-20">
-      <div className="mx-auto max-w-7xl">
+    <section className="performance-showcase" data-theme="dark">
+      <div className="site-container">
         <div className="mb-16">
-          <span className="text-xs font-semibold tracking-[0.2em] text-[#D65A5F]">
+          <span className="eyebrow performance-showcase__eyebrow">
             BEHIND THE MUSIC
           </span>
 
-          <h2 className="mt-4 font-display text-4xl font-bold sm:text-5xl md:text-6xl">
-            Moments on stage<span className="text-[#B3131B]">.</span>
+          <h2 className="text-section-heading">
+            Moments on stage<span>.</span>
           </h2>
 
-          <p className="mt-5 max-w-xl leading-7 text-white/55">
+          <p className="text-body performance-showcase__intro">
             Every performance tells a story. Explore some of the moments, places
             and experiences behind the music.
           </p>
         </div>
 
-        <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="performance-showcase__grid">
           {/* Stacked performance cards */}
-          <div className="relative mx-auto w-full max-w-[560px]">
-            <div className="relative aspect-[4/3] w-full">
+          <div className="performance-showcase__stack">
+            <div className="performance-showcase__cards">
               {performances.map((performance, index) => {
                 const depth =
                   (index - activeIndex + performances.length) %
@@ -52,9 +51,8 @@ export default function PerformanceShowcase() {
                     aria-label={`Show ${performance.title}`}
                     aria-pressed={isActive}
                     onClick={() => setActiveId(performance.id)}
-                    className="absolute inset-0 overflow-hidden rounded-xl border border-white/10 text-left shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B3131B]"
+                    className={`performance-showcase__card performance-showcase__card--${performance.tone}`}
                     style={{
-                      background: performance.background,
                       zIndex: performances.length - depth,
                       transformOrigin: "center center",
                     }}
@@ -67,8 +65,8 @@ export default function PerformanceShowcase() {
                       opacity: 1 - depth * 0.16,
                     }}
                     transition={{
-                      duration: 0.65,
-                      ease,
+                      duration: motionDuration.editorial,
+                      ease: easeSmooth,
                     }}>
                     <span className="absolute left-7 top-7 text-sm font-semibold tracking-widest text-white/65">
                       {String(performance.id).padStart(2, "0")}
@@ -99,12 +97,12 @@ export default function PerformanceShowcase() {
               })}
             </div>
 
-            <div className="mt-10 flex items-center justify-between">
-              <span className="text-xs tracking-[0.2em] text-white/45">
+            <div className="performance-showcase__controls">
+              <span className="text-label performance-showcase__control-label">
                 SELECT A PERFORMANCE
               </span>
 
-              <div className="flex gap-2">
+              <div className="performance-showcase__dots">
                 {performances.map((performance, index) => (
                   <button
                     key={performance.id}
@@ -112,10 +110,10 @@ export default function PerformanceShowcase() {
                     onClick={() => setActiveId(performance.id)}
                     aria-label={`Select performance ${index + 1}`}
                     aria-pressed={activeId === performance.id}
-                    className={`h-2 rounded-full transition-all duration-300 ${
+                    className={`performance-showcase__dot ${
                       activeId === performance.id
-                        ? "w-8 bg-[#B3131B]"
-                        : "w-2 bg-white/30 hover:bg-white/60"
+                        ? "is-active"
+                        : ""
                     }`}
                   />
                 ))}
@@ -124,41 +122,41 @@ export default function PerformanceShowcase() {
           </div>
 
           {/* Matching performance details */}
-          <div className="min-h-[260px]">
+          <div className="performance-showcase__details">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePerformance.id}
                 initial={reduce ? false : { opacity: 0, y: 20 }}
                 animate={reduce ? undefined : { opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease }}>
-                <span className="text-xs font-semibold tracking-[0.2em] text-[#D65A5F]">
+                transition={{ duration: motionDuration.standard, ease: easeSmooth }}>
+                <span className="eyebrow performance-showcase__eyebrow">
                   {activePerformance.category}
                 </span>
 
-                <h3 className="mt-6 font-display text-4xl font-bold leading-tight sm:text-5xl">
+                <h3 className="text-page-heading performance-showcase__title">
                   {activePerformance.title}
                 </h3>
 
-                <p className="mt-6 max-w-lg leading-8 text-white/55">
+                <p className="text-body performance-showcase__description">
                   {activePerformance.description}
                 </p>
 
-                <div className="mt-10 flex flex-wrap gap-12 border-t border-white/15 pt-7">
+                <div className="performance-showcase__meta">
                   <div>
-                    <span className="block text-[10px] tracking-[0.2em] text-white/40">
+                    <span className="text-label performance-showcase__meta-label">
                       VENUE
                     </span>
-                    <span className="mt-2 block text-sm text-white/85">
+                    <span className="text-small">
                       {activePerformance.venue}
                     </span>
                   </div>
 
                   <div>
-                    <span className="block text-[10px] tracking-[0.2em] text-white/40">
+                    <span className="text-label performance-showcase__meta-label">
                       YEAR
                     </span>
-                    <span className="mt-2 block text-sm text-white/85">
+                    <span className="text-small">
                       {activePerformance.date}
                     </span>
                   </div>

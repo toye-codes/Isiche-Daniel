@@ -1,0 +1,4 @@
+import { AdminPageHeader } from "../shared/AdminPageHeader";
+import { EmptyState } from "../shared/EmptyState";
+import { IntegrationNotice } from "../shared/IntegrationNotice";
+export function EnquiriesPage() { return <><AdminPageHeader title="Enquiries" description="Keep track of messages and opportunities from potential clients." /><IntegrationNotice title="Enquiry storage is not connected" detail="The public enquiry form currently has no persistent service for admin review or status tracking." /><div className="admin-panel"><div className="admin-table-head"><span>NAME</span><span>EMAIL</span><span>ENGAGEMENT</span><span>SUBMITTED</span><span>STATUS</span></div><EmptyState title="No enquiries to display" detail="New hire enquiries will appear here once secure persistence is implemented." /></div></>; }

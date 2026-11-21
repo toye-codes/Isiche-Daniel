@@ -1,8 +1,11 @@
-import { PlannedPage } from "@/components/shared";
+import { notFound } from "next/navigation";
+import { getTutorialBySlug, TutorialDetailsPage } from "@/features/tutorials";
 
 type TutorialPageProps = { params: Promise<{ slug: string }> };
 
-export default async function TutorialDetailsPage({ params }: TutorialPageProps) {
+export default async function TutorialDetailsRoute({ params }: TutorialPageProps) {
   const { slug } = await params;
-  return <PlannedPage eyebrow="TUTORIAL DETAILS" title="Tutorial preview" message={`[Tutorial details for ${slug}] will be added here.`} />;
+  const tutorial = getTutorialBySlug(slug);
+  if (!tutorial) notFound();
+  return <TutorialDetailsPage tutorial={tutorial} />;
 }

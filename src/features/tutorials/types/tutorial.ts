@@ -8,4 +8,6 @@ export type Tutorial = {
   skillLevel: "Beginner" | "Intermediate" | "Advanced";
   duration: string;
   price: number;
+  description?: string;
+  included?: string[];
 };

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Tutorial } from "../types/tutorial";
+import { formatTutorialPrice } from "../utils/tutorials";
 
 type TutorialCardProps = { tutorial: Tutorial };
 
@@ -32,7 +33,7 @@ export function TutorialCard({ tutorial }: TutorialCardProps) {
             <p className="eyebrow tutorial-card__eyebrow">{tutorial.skillLevel} lesson</p>
             <h3 className="text-subheading tutorial-card__title">{tutorial.title}</h3>
           </div>
-          <p className="tutorial-card__price">₦{tutorial.price.toLocaleString("en-NG")}</p>
+          <p className="tutorial-card__price">{formatTutorialPrice(tutorial.price)}</p>
         </div>
         <div className="tutorial-card__footer">
           <span className="tutorial-card__meta">{tutorial.skillLevel} <span aria-hidden="true">·</span> {tutorial.duration}</span>

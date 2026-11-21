@@ -7,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { MobileNavigation } from "./MobileNavigation";
 import { RouteAwareNavigation } from "./RouteAwareNavigation";
+import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -15,6 +16,8 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!menuOpen) return;
+
+    document.querySelector<HTMLElement>("#mobile-primary-navigation a")?.focus();
 
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -32,7 +35,7 @@ export function SiteHeader() {
       className="site-header"
       initial={reduce ? false : { opacity: 0, y: -12 }}
       animate={reduce ? undefined : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: motionDuration.editorial, ease: easeSmooth }}
     >
       <div className="site-container site-header__inner">
         <Link className="brand-lockup" href="/" aria-label={`${siteConfig.name}, home`} onClick={() => setMenuOpen(false)}>
@@ -63,10 +66,10 @@ export function SiteHeader() {
         <Suspense fallback={
           <>
             <DesktopNavigation pathname="" />
-            <MobileNavigation pathname="" onNavigate={() => setMenuOpen(false)} isOpen={menuOpen} />
+            <MobileNavigation pathname="" onNavigate={() => { setMenuOpen(false); menuButtonRef.current?.focus(); }} isOpen={menuOpen} />
           </>
         }>
-          <RouteAwareNavigation isMenuOpen={menuOpen} onNavigate={() => setMenuOpen(false)} />
+          <RouteAwareNavigation isMenuOpen={menuOpen} onNavigate={() => { setMenuOpen(false); menuButtonRef.current?.focus(); }} />
         </Suspense>
 
       </div>

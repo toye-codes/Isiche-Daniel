@@ -1,0 +1,4 @@
+import { AdminPageHeader } from "../shared/AdminPageHeader";
+import { EmptyState } from "../shared/EmptyState";
+import { IntegrationNotice } from "../shared/IntegrationNotice";
+export function OrdersPage() { return <><AdminPageHeader title="Orders" description="View purchases, payment activity and digital product delivery." /><IntegrationNotice title="Verified order data is not connected" detail="Orders will be read from the trusted backend. Payment status cannot be edited from this dashboard." /><div className="admin-panel"><div className="admin-table-head"><span>ORDER</span><span>CUSTOMER</span><span>PRODUCT</span><span>TOTAL</span><span>PAYMENT</span><span>DATE</span></div><EmptyState title="No orders to display" detail="Verified purchases will appear here when the order service is available." /></div></>; }

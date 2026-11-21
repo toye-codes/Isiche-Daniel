@@ -1,9 +1,9 @@
 :root {
-  --type-display: clamp(3.5rem, 8vw, 7.5rem);
-  --type-page-heading: clamp(2.75rem, 5.5vw, 5rem);
-  --type-section-heading: clamp(2rem, 3.6vw, 3.25rem);
-  --type-subheading: clamp(1.25rem, 2vw, 1.75rem);
-  --type-body: 1rem;
+  --type-display: clamp(3.25rem, 7.4vw, 7rem);
+  --type-page-heading: clamp(2.375rem, 5.2vw, 4.75rem);
+  --type-section-heading: clamp(1.875rem, 3.4vw, 3.125rem);
+  --type-subheading: clamp(1.125rem, 1.7vw, 1.5rem);
+  --type-body: clamp(0.975rem, 1.05vw, 1.0625rem);
   --type-small: 0.875rem;
   --type-label: 0.75rem;
   --type-button: 0.875rem;
@@ -44,3 +44,10 @@
 .text-small { font-size: var(--type-small); line-height: 1.5; }
 .text-label { font-size: var(--type-label); font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; }
 .text-button { font-size: var(--type-button); font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; }
+
+@media (max-width: 360px) {
+  :root {
+    --type-display: 3rem;
+    --type-page-heading: 2.25rem;
+  }
+}

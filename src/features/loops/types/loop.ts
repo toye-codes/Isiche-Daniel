@@ -14,4 +14,6 @@ export type LoopProduct = {
   price: number;
   previewUrl: string | null;
   artworkTone: LoopArtworkTone;
+  description?: string;
+  licensing?: string;
 };

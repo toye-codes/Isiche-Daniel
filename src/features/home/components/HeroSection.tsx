@@ -1,140 +1,72 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import hero_image_4 from "../../../images/hero_image_4.png";
-
-const smoothEase = [0.22, 1, 0.36, 1] as const;
+import heroImage from "../../../images/hero_image_4.png";
+import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
 export default function HeroSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative isolate flex min-h-[75vh] w-full flex-col overflow-hidden bg-[#ffffff] md:min-h-[85vh] md:flex-row">
-      {/* Mobile guitar background */}
-      <div className="absolute inset-0 -z-10 md:hidden">
-        <Image
-          src={hero_image_4}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-30 blur-[3px]"
-        />
-        <div className="absolute inset-0 bg-[#111111]/75" />
-      </div>
+    <section className="home-hero">
+      <div className="home-hero__panel" aria-hidden="true" />
 
-      {/* Right black panel */}
-      <div className="absolute right-0 top-0 hidden h-full w-[25%] bg-red-900 md:block" />
-
-      {/* Left content */}
-      <div className="relative z-10 flex min-h-[75vh] w-full items-center px-6 py-24 sm:px-10 md:min-h-[85vh] md:w-[80%] md:py-20 md:pl-12 md:pr-[20%] lg:pl-20 xl:pl-28">
-        <div className="w-full max-w-[560px]">
-          <motion.span
-            className="eyebrow text-[#b66a3c]"
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.1,
-              ease: smoothEase,
-            }}>
-            GUITARIST · MUSICIAN · ARTIST
-          </motion.span>
-
-          <motion.h1
-            className="text-display my-6 text-[#111111] max-md:text-white"
-            initial={reduce ? false : { opacity: 0, x: -32 }}
-            animate={reduce ? undefined : { opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.85,
-              delay: 0.2,
-              ease: smoothEase,
-            }}>
-            The sound.
-            <br />
-            The soul.
-            <br />
-            The strings.
-          </motion.h1>
-
+      <div className="home-hero__content">
+        <div className="home-hero__copy">
           <motion.p
-            className="text-body max-w-[420px] leading-relaxed text-[#77736f] max-md:text-white/80"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+            className="eyebrow home-hero__eyebrow"
+            initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.38,
-              ease: smoothEase,
-            }}>
-            Creating music, exploring sounds, and bringing ideas to life through
-            the guitar.
+            transition={{ duration: motionDuration.editorial, delay: 0.08, ease: easeSmooth }}
+          >
+            Guitarist · Musician · Artist
           </motion.p>
-
-          <motion.div
-            className="mt-9 flex flex-wrap gap-3"
-            initial={reduce ? false : { opacity: 0, y: 20 }}
+          <motion.h1
+            className="text-display home-hero__title"
+            initial={reduce ? false : { opacity: 0, x: -24 }}
+            animate={reduce ? undefined : { opacity: 1, x: 0 }}
+            transition={{ duration: motionDuration.image, delay: 0.12, ease: easeSmooth }}
+          >
+            The sound.<br />The soul.<br />The strings.
+          </motion.h1>
+          <motion.p
+            className="text-body home-hero__description"
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.7,
-              delay: 0.52,
-              ease: smoothEase,
-            }}>
-            <motion.a
-              href="/artist-corner"
-              className="button button-primary"
-              whileHover={reduce ? undefined : { y: -2, scale: 1.01 }}
-              whileTap={reduce ? undefined : { scale: 0.98 }}>
-              Explore my work
-            </motion.a>
-
-            <motion.a
-              href="/hire-me"
-              className="button button-secondary max-md:border-white max-md:text-white"
-              whileHover={reduce ? undefined : { y: -2, scale: 1.01 }}
-              whileTap={reduce ? undefined : { scale: 0.98 }}>
-              Hire me
-            </motion.a>
+            transition={{ duration: motionDuration.editorial, delay: 0.24, ease: easeSmooth }}
+          >
+            Creating music, exploring sounds, and bringing ideas to life through the guitar.
+          </motion.p>
+          <motion.div
+            className="home-hero__actions"
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={reduce ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: motionDuration.editorial, delay: 0.32, ease: easeSmooth }}
+          >
+            <Link href="/artist-corner" className="button button-primary">Explore my work</Link>
+            <Link href="/hire-me" className="button button-secondary home-hero__secondary">Hire me</Link>
           </motion.div>
         </div>
-
-        <motion.span
-          className="absolute bottom-8 left-6 text-[11px] tracking-[0.16em] text-[#77736f] max-md:text-white/60 sm:left-10 md:left-12 lg:left-20 xl:left-28"
-          initial={reduce ? false : { opacity: 0 }}
-          animate={reduce ? undefined : { opacity: 1 }}
-          transition={{
-            duration: 0.7,
-            delay: 0.7,
-            ease: smoothEase,
-          }}>
-          01 / THE ARTIST
-        </motion.span>
+        <span className="home-hero__index" aria-hidden="true">01 / THE ARTIST</span>
       </div>
 
-      {/* Guitar - fills hero height and overlaps both sections */}
       <motion.div
-        className="absolute inset-y-0 right-0 z-20 hidden w-[100%] h-[100%] md:block"
-        initial={reduce ? false : { opacity: 0, x: 48, scale: 0.985 }}
+        className="home-hero__guitar"
+        initial={reduce ? false : { opacity: 0, x: 24, scale: 0.99 }}
         animate={reduce ? undefined : { opacity: 1, x: 0, scale: 1 }}
-        transition={{
-          duration: 0.9,
-          delay: 0.25,
-          ease: smoothEase,
-        }}>
+        transition={{ duration: motionDuration.image, delay: 0.16, ease: easeSmooth }}
+      >
         <Image
-          src={hero_image_4}
+          src={heroImage}
           alt="Guitar"
           fill
           priority
-          sizes="(max-width: 1024px) 68vw, 68vw"
-          className="object-contain object-right"
+          sizes="(max-width: 760px) 100vw, (max-width: 1024px) 66vw, 62vw"
+          className="home-hero__guitar-image"
         />
       </motion.div>
-
-      {/* Mobile content indicator */}
-      <span className="absolute bottom-8 left-6 text-[11px] tracking-[0.16em] text-white/60 md:hidden">
-        01 / THE ARTIST
-      </span>
     </section>
   );
 }

@@ -5,7 +5,7 @@ export type Performance = {
   date: string;
   category: string;
   description: string;
-  background: string;
+  tone: "dark" | "warm" | "accent";
 };
 
 export const performances: Performance[] = [
@@ -17,8 +17,7 @@ export const performances: Performance[] = [
     category: "LIVE PERFORMANCE",
     description:
       "An evening of live music, expression and connection through the guitar.",
-    background:
-      "linear-gradient(145deg, #191919 0%, #4b1115 55%, #111111 100%)",
+    tone: "dark",
   },
   {
     id: 2,
@@ -28,8 +27,7 @@ export const performances: Performance[] = [
     category: "ACOUSTIC",
     description:
       "A more intimate musical experience focused on melody, tone and expression.",
-    background:
-      "linear-gradient(145deg, #e8d8cc 0%, #b66a3c 55%, #4b2820 100%)",
+    tone: "warm",
   },
   {
     id: 3,
@@ -39,7 +37,6 @@ export const performances: Performance[] = [
     category: "STAGE PERFORMANCE",
     description:
       "Selected moments from a live performance and the energy of playing before an audience.",
-    background:
-      "linear-gradient(145deg, #111111 0%, #343434 55%, #8d171d 100%)",
+    tone: "accent",
   },
 ];

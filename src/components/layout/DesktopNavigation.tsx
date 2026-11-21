@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { siteNavigation } from "@/config/site-navigation";
+import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
 type DesktopNavigationProps = { pathname: string };
 
@@ -22,7 +23,7 @@ export function DesktopNavigation({ pathname }: DesktopNavigationProps) {
             key={item.href}
             initial={reduce ? false : { opacity: 0, y: -6 }}
             animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: reduce ? 0 : 0.08 + index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: motionDuration.standard, delay: reduce ? 0 : 0.08 + index * 0.05, ease: easeSmooth }}
             whileHover={reduce ? undefined : { y: -1 }}
           >
             <Link

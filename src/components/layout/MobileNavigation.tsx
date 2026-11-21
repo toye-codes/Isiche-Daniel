@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { siteNavigation } from "@/config/site-navigation";
+import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
 type MobileNavigationProps = {
   pathname: string;
@@ -24,10 +25,12 @@ export function MobileNavigation({ pathname, onNavigate, isOpen }: MobileNavigat
           className="mobile-navigation"
           id="mobile-primary-navigation"
           aria-label="Mobile primary navigation"
+          aria-hidden={!isOpen}
+          inert={!isOpen}
           initial={reduce ? false : { opacity: 0, y: -8 }}
           animate={reduce ? undefined : { opacity: 1, y: 0 }}
           exit={reduce ? undefined : { opacity: 0, y: -8 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: motionDuration.standard, ease: easeSmooth }}
         >
           <p className="eyebrow mobile-navigation__label">Explore</p>
           <ul>
@@ -38,7 +41,7 @@ export function MobileNavigation({ pathname, onNavigate, isOpen }: MobileNavigat
                   key={item.href}
                   initial={reduce ? false : { opacity: 0, x: -12 }}
                   animate={reduce ? undefined : { opacity: 1, x: 0 }}
-                  transition={{ duration: 0.45, delay: reduce ? 0 : 0.04 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: motionDuration.standard, delay: reduce ? 0 : 0.04 + index * 0.06, ease: easeSmooth }}
                 >
                   <Link
                     className="mobile-navigation__link"

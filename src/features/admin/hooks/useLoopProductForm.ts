@@ -12,6 +12,7 @@ export function useLoopProductForm() {
   const { busy, startUpload } = useAdminUploadManager();
   const submitting = useRef(false);
   const [error, setError] = useState("");
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,7 +40,7 @@ export function useLoopProductForm() {
     }
 
     submitting.current = true;
-    if (!startUpload(input, file)) {
+    if (!startUpload(input, file, undefined, thumbnailFile ?? undefined)) {
       submitting.current = false;
       setError("An upload is already active. Use the upload panel to retry or finish it first.");
       return;
@@ -47,5 +48,5 @@ export function useLoopProductForm() {
     router.push("/admin/products");
   }
 
-  return { error, busy, handleSubmit };
+  return { error, busy, handleSubmit, setThumbnailFile };
 }

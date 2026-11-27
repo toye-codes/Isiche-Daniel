@@ -5,14 +5,25 @@ import { Pause, Play } from "lucide-react";
 import { claimLoopPreview, releaseLoopPreview } from "../services/loopPreviewManager";
 import type { LoopProduct } from "../types/loop";
 
+let latestPreviewRequestId = 0;
+let activePreviewRequest: AbortController | null = null;
+
 export function LoopPreviewPlayer({ product }: { product: LoopProduct }) {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const pendingRequestIdRef = useRef<number | null>(null);
+  const requestControllerRef = useRef<AbortController | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => () => {
+    const controller = requestControllerRef.current;
+    if (controller && controller === activePreviewRequest) {
+      latestPreviewRequestId += 1;
+      controller.abort();
+      activePreviewRequest = null;
+    }
     const audio = audioRef.current;
     if (audio) {
       audio.pause();
@@ -22,22 +33,70 @@ export function LoopPreviewPlayer({ product }: { product: LoopProduct }) {
 
   const togglePreview = async () => {
     const audio = audioRef.current;
-    if (!audio || !product.previewUrl) return;
+    if (!audio || !product.previewAvailable) return;
+    if (pendingRequestIdRef.current !== null) {
+      if (pendingRequestIdRef.current === latestPreviewRequestId) {
+        latestPreviewRequestId += 1;
+      }
+      requestControllerRef.current?.abort();
+      pendingRequestIdRef.current = null;
+      requestControllerRef.current = null;
+      audio.pause();
+      setIsLoading(false);
+      releaseLoopPreview(audio);
+      return;
+    }
+
     if (!audio.paused) {
       audio.pause();
       return;
     }
 
+    activePreviewRequest?.abort();
+    const requestId = ++latestPreviewRequestId;
+    const controller = new AbortController();
+    activePreviewRequest = controller;
+    requestControllerRef.current = controller;
+    pendingRequestIdRef.current = requestId;
     setHasError(false);
     setIsLoading(true);
     claimLoopPreview(audio);
+
     try {
+      const response = await fetch(
+        `/api/loops/${encodeURIComponent(product.id)}/preview`,
+        { cache: "no-store", signal: controller.signal },
+      );
+      const result: unknown = await response.json().catch(() => null);
+      if (requestId !== latestPreviewRequestId) return;
+      if (
+        !response.ok ||
+        !result ||
+        typeof result !== "object" ||
+        !("url" in result) ||
+        typeof result.url !== "string"
+      ) {
+        throw new Error("Preview unavailable.");
+      }
+
+      audio.src = result.url;
+      audio.load();
+      if (requestId !== latestPreviewRequestId) return;
+      claimLoopPreview(audio);
       await audio.play();
     } catch {
+      if (requestId !== latestPreviewRequestId) return;
       setIsLoading(false);
       setIsPlaying(false);
       setHasError(true);
       releaseLoopPreview(audio);
+    } finally {
+      if (pendingRequestIdRef.current === requestId) {
+        pendingRequestIdRef.current = null;
+        requestControllerRef.current = null;
+        setIsLoading(false);
+      }
+      if (activePreviewRequest === controller) activePreviewRequest = null;
     }
   };
 
@@ -47,7 +106,7 @@ export function LoopPreviewPlayer({ product }: { product: LoopProduct }) {
     }
   };
 
-  const previewMessage = !product.previewUrl
+  const previewMessage = !product.previewAvailable
     ? "Preview coming soon"
     : hasError
       ? "Preview unavailable"
@@ -61,7 +120,6 @@ export function LoopPreviewPlayer({ product }: { product: LoopProduct }) {
     <div className="loop-preview" aria-label={`${product.title} audio preview`}>
       <audio
         ref={audioRef}
-        src={product.previewUrl ?? undefined}
         preload="none"
         onPlaying={() => { setIsPlaying(true); setIsLoading(false); }}
         onPause={(event) => { setIsPlaying(false); setIsLoading(false); releaseLoopPreview(event.currentTarget); }}
@@ -75,15 +133,15 @@ export function LoopPreviewPlayer({ product }: { product: LoopProduct }) {
         className="loop-preview__button"
         type="button"
         onClick={togglePreview}
-        disabled={!product.previewUrl}
-        aria-label={`${isPlaying ? "Pause" : "Play"} ${product.title} preview`}
+        disabled={!product.previewAvailable}
+        aria-label={`${isPlaying ? "Pause" : isLoading ? "Cancel" : "Play"} ${product.title} preview`}
         aria-pressed={isPlaying}
       >
         <span className="loop-preview__icon" aria-hidden="true">{isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}</span>
       </button>
       <div className="loop-preview__status">
         <span className="loop-preview__message" aria-live="polite">{previewMessage}</span>
-        {product.previewUrl ? (
+        {product.previewAvailable ? (
           <span
             className="loop-preview__track"
             role="progressbar"

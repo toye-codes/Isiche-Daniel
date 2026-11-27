@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { updateLoopProduct } from "../../actions/manage-loop-product";
+import { ProductThumbnailUpload } from "./ProductThumbnailUpload";
 
 const currencies = ["NGN", "USD", "EUR"] as const;
 type Props = {
@@ -14,6 +15,7 @@ type Props = {
   bpm: number | null;
   musicalKey: string | null;
   audioFormat: string | null;
+  thumbnailUrl: string | null;
   prices: { currency: string; amount: string }[];
 };
 
@@ -21,6 +23,7 @@ export function EditLoopProductForm({ product }: { product: Props }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,7 +45,7 @@ export function EditLoopProductForm({ product }: { product: Props }) {
         musicalKey: String(form.get("musicalKey") ?? "").trim(),
         audioFormat: product.audioFormat ?? "WAV",
         prices,
-      });
+      }, thumbnailFile);
       router.push("/admin/products");
       router.refresh();
     } catch (cause) {
@@ -94,6 +97,7 @@ export function EditLoopProductForm({ product }: { product: Props }) {
               defaultValue={product.description}
             />
           </label>
+          <ProductThumbnailUpload existingUrl={product.thumbnailUrl} onChange={setThumbnailFile} />
           <label>
             BPM
             <input

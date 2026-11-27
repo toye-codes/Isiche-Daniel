@@ -19,6 +19,7 @@ type EditableProduct = {
   bpm: number | null;
   musicalKey: string | null;
   audioFormat: string | null;
+  thumbnailUrl: string | null;
   prices: { currency: string; amount: string }[];
   audioPreview: {
     originalAudioUploaded: boolean;

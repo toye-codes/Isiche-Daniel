@@ -21,11 +21,12 @@ export function LoopCard({ product }: LoopCardProps) {
           src={product.artwork}
           alt=""
           fill
+          unoptimized={typeof product.artwork === "string"}
           sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 28vw"
           className="loop-card__image"
         />
         <span className="artwork-index">GUITAR LOOP&nbsp; / &nbsp;{product.id.slice(-3)}</span>
-        <span className="loop-card__format">{product.format}</span>
+          <span className="loop-card__format">{product.format ?? "—"}</span>
       </Link>
 
       <div className="loop-card__content">
@@ -38,8 +39,8 @@ export function LoopCard({ product }: LoopCardProps) {
         </div>
 
         <dl className="loop-card__metadata" aria-label="Loop details">
-          <div><dt>BPM</dt><dd>{product.bpm}</dd></div>
-          <div><dt>Key</dt><dd>{product.key}</dd></div>
+          <div><dt>BPM</dt><dd>{product.bpm ?? "—"}</dd></div>
+          <div><dt>Key</dt><dd>{product.key ?? "—"}</dd></div>
           <div><dt>Length</dt><dd>{product.duration}</dd></div>
         </dl>
 

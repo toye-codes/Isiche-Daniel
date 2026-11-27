@@ -58,6 +58,13 @@ export async function ProductsPage() {
                   product.previewStartSeconds?.toNumber() ?? null,
                 previewDurationSeconds:
                   product.previewDurationSeconds?.toNumber() ?? null,
+                previewReadyForApproval:
+                  product.type === "LOOP" &&
+                  product.status === "DRAFT" &&
+                  Boolean(product.audioPreviewPath) &&
+                  product.audioPreviewApprovedAt === null &&
+                  (!product.previewGenerationLeaseUntil ||
+                    product.previewGenerationLeaseUntil <= new Date()),
               };
 
               return (

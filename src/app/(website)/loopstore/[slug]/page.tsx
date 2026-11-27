@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
-import { getLoopBySlug, LoopDetailsPage } from "@/features/loops";
+import { LoopDetailsPage } from "@/features/loops";
+import { getPublishedLoopBySlug, getRelatedPublishedLoops } from "@/features/loops/server";
 
 type LoopPageProps = { params: Promise<{ slug: string }> };
 
 export default async function LoopDetailsRoute({ params }: LoopPageProps) {
   const { slug } = await params;
-  const product = getLoopBySlug(slug);
+  const product = await getPublishedLoopBySlug(slug);
   if (!product) notFound();
-  return <LoopDetailsPage product={product} />;
+  const relatedProducts = await getRelatedPublishedLoops(product.id);
+  return <LoopDetailsPage product={product} relatedProducts={relatedProducts} />;
 }

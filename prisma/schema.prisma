@@ -56,7 +56,8 @@ model Product {
   status ProductStatus @default(DRAFT)
 
   // Product artwork
-  imagePath String?
+  imagePath     String?
+  thumbnailPath String?
 
   // Shared product information
   durationSeconds Int?

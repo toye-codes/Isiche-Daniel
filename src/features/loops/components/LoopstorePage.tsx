@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { featuredLoops } from "../data/featuredLoops";
+import type { LoopProduct } from "../types/loop";
 import { LoopCard } from "./LoopCard";
 
-export function LoopstorePage() {
-  const products = featuredLoops;
+export function LoopstorePage({ products }: { products: LoopProduct[] }) {
   return (
     <main>
       <section className="site-container grid min-h-[25rem] items-center gap-8 py-section md:min-h-[31rem] md:grid-cols-[1.1fr_0.9fr] md:gap-10">
@@ -18,7 +17,7 @@ export function LoopstorePage() {
           <a className="button button-primary mt-8" href="#loop-collection">Explore the Collection <ArrowDown aria-hidden="true" size={16} /></a>
         </div>
         <div className="relative hidden aspect-[4/3] overflow-hidden rounded-panel bg-surface-muted md:block">
-          {products[0] ? <Image src={products[0].artwork} alt="" fill priority sizes="(max-width: 760px) 0px, 40vw" className="loop-card__image" /> : null}
+          {products[0] ? <Image src={products[0].artwork} alt="" fill priority unoptimized={typeof products[0].artwork === "string"} sizes="(max-width: 760px) 0px, 40vw" className="loop-card__image" /> : null}
           <span className="absolute inset-0 bg-black/10" aria-hidden="true" />
           <span className="absolute bottom-5 left-5 rounded-sm bg-background/90 px-3 py-2 text-label">SOUNDS TO BUILD ON</span>
         </div>

@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { featuredLoops, LoopCard } from "@/features/loops";
+import { LoopCard } from "@/features/loops/components/LoopCard";
+import type { LoopProduct } from "@/features/loops/types/loop";
 import { homeCopy } from "../data/homeCopy";
 import { SectionIntro } from "./SectionIntro";
 import { fadeUp, staggerContainer } from "@/components/motion/reveal";
 
-export function FeaturedLoops() {
+export function FeaturedLoops({ products }: { products: LoopProduct[] }) {
   const content = homeCopy.loops;
   const reduce = useReducedMotion();
 
@@ -38,7 +39,7 @@ export function FeaturedLoops() {
           whileInView={reduce ? undefined : "show"}
           viewport={{ once: true, amount: 0.15 }}
         >
-          {featuredLoops.map((product) => (
+          {products.map((product) => (
             <motion.div key={product.id} variants={fadeUp}>
               <LoopCard product={product} />
             </motion.div>

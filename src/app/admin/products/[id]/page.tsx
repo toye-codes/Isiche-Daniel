@@ -5,6 +5,7 @@ import { requireAdmin } from "@/lib/auth/admin";
 import { loopAudioObjectPath, loopPreviewObjectPath, PRODUCT_MEDIA_BUCKET } from "@/lib/supabase/storage";
 import { createStorageAdminClient } from "@/lib/supabase/privelege";
 import { isAudioSizeAllowed } from "@/features/audio-processing/audio-validation";
+import { getProductThumbnailPublicUrl } from "@/features/admin/utils/product-thumbnail-storage";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
@@ -33,6 +34,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     id: product.id, type: product.type, title: product.title, slug: product.slug,
     description: product.description, bpm: product.bpm, musicalKey: product.musicalKey,
     audioFormat: product.audioFormat, prices: product.prices.map(({ currency, amount }) => ({ currency, amount: amount.toString() })),
+    thumbnailUrl: product.type === "LOOP" ? getProductThumbnailPublicUrl(product.thumbnailPath) : null,
     audioPreview: {
       originalAudioUploaded,
       generatedPreviewAvailable,

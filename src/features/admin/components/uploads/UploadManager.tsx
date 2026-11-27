@@ -21,6 +21,7 @@ import { createLoopProduct } from "../../actions/create-loop-product";
 import { createLoopUploadUrl } from "../../actions/create-loop-upload-url";
 import { completeLoopUpload } from "../../actions/complete-loop-upload";
 import { uploadLoopAudio } from "../../utils/upload-loop-audio";
+import { saveLoopThumbnail } from "../../actions/save-loop-thumbnail";
 
 export type LoopProductSubmission = {
   title: string;
@@ -44,6 +45,8 @@ type UploadTask = {
   title: string;
   input: LoopProductSubmission;
   file: File;
+  thumbnailFile?: File;
+  thumbnailUploaded: boolean;
   productId?: string;
   uploaded: boolean;
   phase: UploadPhase;
@@ -58,6 +61,7 @@ type UploadManagerContextValue = {
     input: LoopProductSubmission,
     file: File,
     productId?: string,
+    thumbnailFile?: File,
   ) => boolean;
 };
 
@@ -105,6 +109,13 @@ export function AdminUploadProvider({ children }: { children: ReactNode }) {
           message: "Draft created. Preparing secure upload…",
         });
         router.refresh();
+        current = taskRef.current!;
+      }
+
+      if (current.thumbnailFile && !current.thumbnailUploaded) {
+        updateTask({ phase: "uploading", message: "Uploading product thumbnail…", error: undefined });
+        await saveLoopThumbnail(current.productId!, current.thumbnailFile);
+        updateTask({ thumbnailUploaded: true, message: "Thumbnail saved. Preparing original audio…" });
         current = taskRef.current!;
       }
 
@@ -185,7 +196,7 @@ export function AdminUploadProvider({ children }: { children: ReactNode }) {
   }, [router, updateTask]);
 
   const startUpload = useCallback(
-    (input: LoopProductSubmission, file: File, productId?: string) => {
+    (input: LoopProductSubmission, file: File, productId?: string, thumbnailFile?: File) => {
       const existing = taskRef.current;
       if (
         runningRef.current ||
@@ -196,6 +207,8 @@ export function AdminUploadProvider({ children }: { children: ReactNode }) {
         title: input.title,
         input,
         file,
+        thumbnailFile,
+        thumbnailUploaded: false,
         productId,
         uploaded: false,
         phase: "creating",

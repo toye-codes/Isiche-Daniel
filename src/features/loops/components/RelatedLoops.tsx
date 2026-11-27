@@ -1,10 +1,7 @@
-"use client";
-
-import { useRelatedLoops } from "../hooks/useRelatedLoops";
+import type { LoopProduct } from "../types/loop";
 import { LoopCard } from "./LoopCard";
 
-export function RelatedLoops({ currentSlug }: { currentSlug: string }) {
-  const products = useRelatedLoops(currentSlug);
+export function RelatedLoops({ products }: { products: LoopProduct[] }) {
   if (products.length === 0) return null;
 
   return (

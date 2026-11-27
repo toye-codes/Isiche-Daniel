@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { LoopProduct } from "../types/loop";
 import { LoopPreviewPlayer } from "./LoopPreviewPlayer";
 import { formatLoopPrice } from "../utils/loops";
@@ -45,7 +46,7 @@ export function LoopCard({ product }: LoopCardProps) {
         <LoopPreviewPlayer product={product} />
 
         <Link className="button button-primary loop-card__cta" href={`/loopstore/${product.slug}`}>
-          Get this loop <span aria-hidden="true">↗</span>
+          Get this loop <ArrowUpRight aria-hidden="true" size={16} />
         </Link>
       </div>
     </article>

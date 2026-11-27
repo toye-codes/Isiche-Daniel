@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { claimLoopPreview, releaseLoopPreview } from "../services/loopPreviewManager";
 import type { LoopProduct } from "../types/loop";
 
@@ -78,7 +79,7 @@ export function LoopPreviewPlayer({ product }: { product: LoopProduct }) {
         aria-label={`${isPlaying ? "Pause" : "Play"} ${product.title} preview`}
         aria-pressed={isPlaying}
       >
-        <span className="loop-preview__icon" aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
+        <span className="loop-preview__icon" aria-hidden="true">{isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}</span>
       </button>
       <div className="loop-preview__status">
         <span className="loop-preview__message" aria-live="polite">{previewMessage}</span>

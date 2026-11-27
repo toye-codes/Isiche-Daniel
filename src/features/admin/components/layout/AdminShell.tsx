@@ -3,15 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Bell, Boxes, ClipboardList, House, Mail, Menu, Settings, Users, X } from "lucide-react";
 import { adminNavigation } from "../../constants/navigation";
 
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
+  const icons = { overview: House, products: Boxes, orders: ClipboardList, customers: Users, enquiries: Mail, notifications: Bell, settings: Settings };
   return <nav aria-label="Admin navigation" className="admin-nav">
     {adminNavigation.map((item) => {
       const active = item.href === "/admin" ? pathname === item.href : pathname.startsWith(item.href);
+      const Icon = icons[item.icon as keyof typeof icons];
       return <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined} className={`admin-nav-link${active ? " is-active" : ""}`}>
-        <span className="admin-nav-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>
+        <span className="admin-nav-icon" aria-hidden="true"><Icon size={18} strokeWidth={1.8} /></span><span>{item.label}</span>
       </Link>;
     })}
   </nav>;
@@ -31,11 +34,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     </aside>
     <div className="admin-main">
       <header className="admin-topbar">
-        <button className="admin-menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "×" : "☰"}</button>
+        <button className="admin-menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         <div className="admin-breadcrumb">Workspace <span>/</span> <strong>{current.label}</strong></div>
-        <div className="admin-top-actions"><Link href="/admin/notifications" className="admin-icon-button" aria-label="Notifications">♢</Link><span className="admin-avatar" aria-label="Administrator">A</span></div>
+        <div className="admin-top-actions"><Link href="/admin/notifications" className="admin-icon-button" aria-label="Notifications"><Bell size={18} /></Link><span className="admin-avatar" aria-label="Administrator">A</span></div>
       </header>
-      <main className="admin-content"><div className="admin-auth-warning" role="status"><strong>Access protection is not configured.</strong> Connect server-side administrator authentication before using this dashboard with live data.</div>{children}</main>
+      <main className="admin-content">{children}</main>
     </div>
   </div>;
 }

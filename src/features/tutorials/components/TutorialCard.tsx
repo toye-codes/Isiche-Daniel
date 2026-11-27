@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { Tutorial } from "../types/tutorial";
 import { formatTutorialPrice } from "../utils/tutorials";
 
@@ -38,7 +39,7 @@ export function TutorialCard({ tutorial }: TutorialCardProps) {
         <div className="tutorial-card__footer">
           <span className="tutorial-card__meta">{tutorial.skillLevel} <span aria-hidden="true">·</span> {tutorial.duration}</span>
           <Link className="button button-primary tutorial-card__cta" href={`/tutorials/${tutorial.slug}`}>
-            View lesson <span aria-hidden="true">↗</span>
+            View lesson <ArrowUpRight aria-hidden="true" size={16} />
           </Link>
         </div>
       </div>

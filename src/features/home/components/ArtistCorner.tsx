@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import guitarArtwork from "@/images/hero_image_1.png";
 import { artistProfile } from "@/features/artist";
@@ -19,7 +20,7 @@ export function ArtistCorner() {
         <div className="site-container editorial-section__grid editorial-section__grid--reverse">
           <div className="editorial-section__copy">
             <SectionIntro id="artist-corner-title" eyebrow={content.eyebrow} heading={content.heading} description={artistProfile.cornerIntroduction} />
-            <Link className="button button-primary" href="/artist-corner">{content.cta} <span aria-hidden="true">→</span></Link>
+            <Link className="button button-primary" href="/artist-corner">{content.cta} <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
           <figure className="artist-visual artist-visual--corner">
             <Image src={guitarArtwork} alt="Black electric guitar, an illustrative detail for the artist's corner" fill sizes="(max-width: 800px) 90vw, 46vw" className="artist-visual__image artist-visual__image--detail" />
@@ -46,7 +47,7 @@ export function ArtistCorner() {
           </motion.div>
           <motion.div variants={fadeUp}>
             <motion.span whileHover={{ y: -2, scale: 1.01 }} whileTap={{ scale: 0.98 }} style={{ display: "inline-flex" }}>
-              <Link className="button button-primary" href="/artist-corner">{content.cta} <span aria-hidden="true">→</span></Link>
+              <Link className="button button-primary" href="/artist-corner">{content.cta} <ArrowRight aria-hidden="true" size={16} /></Link>
             </motion.span>
           </motion.div>
         </motion.div>

@@ -1,0 +1,105 @@
+// Prisma schema
+// Isiche Store
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+// ENUMS
+enum ProductType {
+  LOOP
+  TUTORIAL
+}
+
+enum ProductStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+
+// ENQUIRY
+model Enquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+// ADMIN
+model Admin {
+  id             String @id @default(cuid())
+  supabaseUserId String @unique
+  email          String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// PRODUCT
+model Product {
+  id          String @id @default(cuid())
+  title       String
+  slug        String @unique
+  description String @db.Text
+
+  type   ProductType
+  status ProductStatus @default(DRAFT)
+
+  // Product artwork
+  imagePath String?
+
+  // Shared product information
+  durationSeconds Int?
+
+  // Loop-specific information
+  bpm                    Int?
+  musicalKey             String?
+  audioFormat            String?
+  audioDownloadPath      String?
+  audioPreviewPath       String?
+  previewStartSeconds    Decimal? @db.Decimal(8, 2)
+  previewDurationSeconds Decimal? @db.Decimal(8, 2)
+  audioPreviewApprovedAt DateTime?
+  previewGenerationToken String?
+  previewGenerationLeaseUntil DateTime?
+
+  // Tutorial-specific information
+  skillLevel  String?
+  tutorialUrl String?
+
+  // Product pricing
+  prices ProductPrice[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type, status])
+  @@index([createdAt])
+}
+
+
+// PRODUCT PRICE
+model ProductPrice {
+  id        String  @id @default(cuid())
+  productId String
+  currency  String  @db.VarChar(3)
+  amount    Decimal @db.Decimal(18, 3)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([productId, currency])
+  @@index([currency])
+}

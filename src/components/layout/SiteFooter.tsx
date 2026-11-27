@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight, ArrowUp, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { siteConfig } from "@/config/site";
 import { siteNavigation, socialLinks } from "@/config/site-navigation";
@@ -45,19 +46,19 @@ export function SiteFooter() {
             <ul className="site-footer__link-list">
               {socialLinks.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noreferrer">{item.label}<span aria-hidden="true"> ↗</span></a>
+                  <a href={item.href} target="_blank" rel="noreferrer">{item.label} <ArrowUpRight aria-hidden="true" size={14} /></a>
                 </li>
               ))}
             </ul>
             <p className="site-footer__social-note">Temporary platform links — replace with artist profile URLs.</p>
-            <Link className="site-footer__contact" href="/hire-me">Contact / Hire Me <span aria-hidden="true">→</span></Link>
+            <Link className="site-footer__contact" href="/hire-me">Contact / Hire Me <ArrowRight aria-hidden="true" size={14} /></Link>
           </motion.div>
         </div>
 
         <motion.div className="site-footer__bottom" initial={reduce ? false : { opacity: 0 }} whileInView={reduce ? undefined : { opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: motionDuration.editorial, delay: 0.2, ease: easeSmooth }}>
           <span>© {new Date().getFullYear()} {siteConfig.name}</span>
           <span className="site-footer__bottom-note">Made for the love of sound.</span>
-          <Link href="/" className="site-footer__back-top">Back to top <span aria-hidden="true">↑</span></Link>
+          <Link href="/" className="site-footer__back-top">Back to top <ArrowUp aria-hidden="true" size={14} /></Link>
         </motion.div>
       </div>
     </footer>

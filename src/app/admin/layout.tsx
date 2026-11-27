@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { AdminShell } from "@/features/admin";
+import { AdminUploadProvider } from "@/features/admin/components/uploads/UploadManager";
 import "./admin.css";
 import "./admin-security.css";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <AdminShell>{children}</AdminShell>;
+  return <AdminUploadProvider><AdminShell>{children}</AdminShell></AdminUploadProvider>;
 }

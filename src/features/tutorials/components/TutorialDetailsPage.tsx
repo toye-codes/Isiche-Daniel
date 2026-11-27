@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import type { Tutorial } from "../types/tutorial";
 import { formatTutorialPrice } from "../utils/tutorials";
 import { RelatedTutorials } from "./RelatedTutorials";
@@ -33,7 +34,7 @@ export function TutorialDetailsPage({ tutorial }: { tutorial: Tutorial }) {
         </div>
       </section>
       <RelatedTutorials currentSlug={tutorial.slug} />
-      <div className="site-container py-8"><Link href="/tutorials" className="text-link">← All tutorials</Link></div>
+      <div className="site-container py-8"><Link href="/tutorials" className="text-link"><ArrowLeft aria-hidden="true" size={16} /> All tutorials</Link></div>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 
 const projects = [
   { id: "01", title: "Selected Work 01", category: "Creative project", description: "A placeholder for a featured musical project.", tone: "dark" },
@@ -35,7 +36,7 @@ export default function FeaturedWork() {
               <div className="artist-work__art">
                 <span className="artist-work__number">{project.id}</span>
                 <div><span>{project.category}</span><h3>{project.title}</h3></div>
-                <span className="artist-work__arrow" aria-hidden="true">↗</span>
+                <ArrowUpRight className="artist-work__arrow" aria-hidden="true" size={18} />
               </div>
               <p className="text-small">{project.description}</p>
             </motion.article>

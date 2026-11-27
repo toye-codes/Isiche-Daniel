@@ -1,5 +1,91 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { AdminPageHeader } from "../shared/AdminPageHeader";
-import { IntegrationNotice } from "../shared/IntegrationNotice";
+import { LoopProductForm } from "./LoopProductForm";
+import { TutorialProductForm } from "./TutorialProductForm";
+import { EditLoopProductForm } from "./EditLoopProductForm";
+import { AudioPreviewManagement } from "./AudioPreviewManagement";
 
-export function ProductEditorPage({ editing = false }: { editing?: boolean }) { return <><AdminPageHeader title={editing ? "Edit product" : "New product"} description="Product editing will be enabled when persistent product storage is connected." /><IntegrationNotice title="Product changes cannot be saved yet" detail="The project has no product model, write service or Firebase Storage integration. This page does not accept uploads or show a false save confirmation." /><div className="admin-panel admin-form-placeholder"><div><span className="admin-field-label">PRODUCT DETAILS</span><p>Title, slug, description, price, type, artwork and publication status</p></div><div><span className="admin-field-label">MEDIA & DOWNLOADS</span><p>Loop audio, previews, tutorial video and downloadable resources</p></div><Link className="admin-secondary-button" href="/admin/products">Back to products</Link></div></>; }
+type ProductKind = "loop" | "tutorial";
+
+type EditableProduct = {
+  id: string;
+  type: "LOOP" | "TUTORIAL";
+  title: string;
+  slug: string;
+  description: string;
+  bpm: number | null;
+  musicalKey: string | null;
+  audioFormat: string | null;
+  prices: { currency: string; amount: string }[];
+  audioPreview: {
+    originalAudioUploaded: boolean;
+    generatedPreviewAvailable: boolean;
+    previewStartSeconds: number | null;
+    previewDurationSeconds: number | null;
+    approvedAt: string | null;
+  };
+};
+
+export function ProductEditorPage({
+  id,
+  product,
+}: {
+  id?: string;
+  product?: EditableProduct;
+}) {
+  const [kind, setKind] = useState<ProductKind>("loop");
+
+  if (id)
+    return product?.type === "LOOP" ? (
+      <>
+        <AdminPageHeader
+          title="Edit product"
+          description="Update the draft loop details and pricing."
+        />
+        <EditLoopProductForm product={product} />
+        <AudioPreviewManagement productId={product.id} {...product.audioPreview} />
+      </>
+    ) : (
+      <>
+        <AdminPageHeader
+          title="Edit product"
+          description="Only draft loop products are editable here."
+        />
+        <Link className="admin-secondary-button" href="/admin/products">
+          Back to products
+        </Link>
+      </>
+    );
+
+  return (
+    <>
+      <AdminPageHeader
+        title="New product"
+        description="Create a loop or tutorial draft for your store."
+      />
+      <div
+        className="admin-product-type-switch"
+        role="group"
+        aria-label="Choose product type">
+        <button
+          type="button"
+          className={kind === "loop" ? "is-active" : ""}
+          aria-pressed={kind === "loop"}
+          onClick={() => setKind("loop")}>
+          + New Loop
+        </button>
+        <button
+          type="button"
+          className={kind === "tutorial" ? "is-active" : ""}
+          aria-pressed={kind === "tutorial"}
+          onClick={() => setKind("tutorial")}>
+          + New Tutorial
+        </button>
+      </div>
+      {kind === "loop" ? <LoopProductForm /> : <TutorialProductForm />}
+    </>
+  );
+}

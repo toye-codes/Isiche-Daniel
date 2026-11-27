@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { homeCopy } from "../data/homeCopy";
 import { fadeUp, staggerContainer } from "@/components/motion/reveal";
@@ -26,7 +27,7 @@ export function ClosingCTA() {
         <motion.div variants={fadeUp}>
           <motion.span whileHover={reduce ? undefined : { y: -2, scale: 1.01 }} whileTap={reduce ? undefined : { scale: 0.98 }} style={{ display: "inline-flex" }}>
             <Link className="button button-primary" href="/loopstore">
-              {content.cta} <span aria-hidden="true">→</span>
+              {content.cta} <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </motion.span>
         </motion.div>

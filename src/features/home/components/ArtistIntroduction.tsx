@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import guitarArtwork from "@/images/hero_image_1.png";
 import { artistProfile } from "@/features/artist";
@@ -25,7 +26,7 @@ export function ArtistIntroduction() {
           <div className="editorial-section__copy">
             <SectionIntro id="artist-introduction-title" eyebrow={content.eyebrow} heading={content.heading} description={artistProfile.shortIntroduction} />
             <p className="artist-name-note">A closer look at {artistProfile.displayName}&apos;s musical world.</p>
-            <Link className="button button-primary" href="/artist-corner">{content.cta} <span aria-hidden="true">→</span></Link>
+            <Link className="button button-primary" href="/artist-corner">{content.cta} <ArrowRight aria-hidden="true" size={16} /></Link>
           </div>
         </div>
       </section>
@@ -60,7 +61,7 @@ export function ArtistIntroduction() {
           <motion.p className="artist-name-note" variants={fadeUp}>A closer look at {artistProfile.displayName}&apos;s musical world.</motion.p>
           <motion.div variants={fadeUp}>
             <motion.span whileHover={{ y: -2, scale: 1.01 }} whileTap={{ scale: 0.98 }} style={{ display: "inline-flex" }}>
-              <Link className="button button-primary" href="/artist-corner">{content.cta} <span aria-hidden="true">→</span></Link>
+              <Link className="button button-primary" href="/artist-corner">{content.cta} <ArrowRight aria-hidden="true" size={16} /></Link>
             </motion.span>
           </motion.div>
         </motion.div>

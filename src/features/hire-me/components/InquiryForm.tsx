@@ -1,6 +1,7 @@
 "use client";
 
 import { inquiryLimits } from "../schemas/inquirySchema";
+import { ArrowRight } from "lucide-react";
 import { useInquiryForm } from "../hooks/useInquiryForm";
 import { engagementTypes } from "../types/inquiry";
 
@@ -31,7 +32,7 @@ export function InquiryForm() {
             <div className="inquiry-form__wide"><label className="form-label" htmlFor="description">Tell me about the project <span className="text-accent">*</span></label><textarea className="form-field form-field--textarea" id="description" name="description" required minLength={20} maxLength={inquiryLimits.description} value={values.description} onChange={(event) => update("description", event.target.value)} placeholder="The idea, the sound, the dates, what you need…" aria-invalid={Boolean(errors.description)} aria-describedby={describedBy("description")} /><div className="inquiry-form__counter">{errorText("description")}<span>{values.description.length}/{inquiryLimits.description}</span></div></div>
           </div>
           <div className="inquiry-form__footer">
-            <button className="button button-primary" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending…" : "Send project enquiry"}<span aria-hidden="true">→</span></button>
+            <button className="button button-primary" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending…" : "Send project enquiry"}<ArrowRight aria-hidden="true" size={16} /></button>
             <p className="form-help">Fields marked <span className="text-accent">*</span> are required. Delivery is not connected yet, so this form will not transmit your details.</p>
           </div>
           <p className="sr-only" aria-live="polite" role={status === "error" ? "alert" : "status"}>{statusMessage}</p>

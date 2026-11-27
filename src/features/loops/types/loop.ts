@@ -1,4 +1,3 @@
-import type { StaticImageData } from "next/image";
 
 export type LoopArtworkTone = "light" | "dark" | "copper";
 
@@ -6,7 +5,7 @@ export type LoopProduct = {
   id: string;
   slug: string;
   title: string;
-  artwork: StaticImageData;
+  artwork: import("next/image").StaticImageData;
   bpm: number;
   key: string;
   duration: string;

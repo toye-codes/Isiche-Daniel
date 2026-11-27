@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { featuredTutorials } from "../data/featuredTutorials";
 import { TutorialCard } from "./TutorialCard";
 
 export function TutorialsPage() {
+  const tutorials = featuredTutorials;
   return (
     <main>
       <section className="site-container grid min-h-[25rem] items-center gap-8 py-section md:min-h-[31rem] md:grid-cols-[1.1fr_0.9fr] md:gap-10">
@@ -12,7 +14,7 @@ export function TutorialsPage() {
           <p className="text-body mt-6 max-w-2xl text-muted-foreground">
             Whether you&apos;re finding your footing or looking to refine your playing, explore practical guitar tutorials designed to help you understand, practise and develop your sound.
           </p>
-          <a className="button button-primary mt-8" href="#tutorial-collection">Explore the lessons <span aria-hidden="true">↓</span></a>
+          <a className="button button-primary mt-8" href="#tutorial-collection">Explore the lessons <ArrowDown aria-hidden="true" size={16} /></a>
         </div>
         <div className="relative hidden aspect-[4/3] overflow-hidden rounded-panel bg-surface-muted md:grid md:place-items-center">
           <span className="font-display text-8xl font-bold text-muted-foreground/20" aria-hidden="true">PLAY</span>
@@ -32,7 +34,7 @@ export function TutorialsPage() {
             </p>
           </div>
           <div className="tutorial-grid mt-10">
-            {featuredTutorials.map((tutorial) => <TutorialCard key={tutorial.id} tutorial={tutorial} />)}
+            {tutorials.map((tutorial) => <TutorialCard key={tutorial.id} tutorial={tutorial} />)}
           </div>
         </div>
       </section>
@@ -43,7 +45,7 @@ export function TutorialsPage() {
             <h2 className="text-section-heading">Ready to Play Something New?</h2>
             <p className="text-body">Find a tutorial, take your time with the lessons and keep building your skills one step at a time.</p>
           </div>
-          <Link className="button button-secondary" href="#tutorial-collection">Explore the Tutorials <span aria-hidden="true">↑</span></Link>
+          <Link className="button button-secondary" href="#tutorial-collection">Explore the Tutorials <ArrowUp aria-hidden="true" size={16} /></Link>
         </div>
       </section>
     </main>

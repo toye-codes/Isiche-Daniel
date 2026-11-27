@@ -1,6 +1,119 @@
 import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 import { AdminPageHeader } from "../shared/AdminPageHeader";
-import { EmptyState } from "../shared/EmptyState";
-import { IntegrationNotice } from "../shared/IntegrationNotice";
+import { ProductRowActions } from "./ProductRowActions";
 
-export function ProductsPage() { return <><AdminPageHeader title="Products" description="Manage your guitar loops and tutorials from one place." action={<Link className="admin-button" href="/admin/products/new">＋ New product</Link>} /><IntegrationNotice title="Product storage is not connected" detail="Product creation and publishing are disabled until a persistent product service and secure media storage are configured." /><div className="admin-panel"><div className="admin-toolbar"><input className="admin-search" type="search" placeholder="Search products" aria-label="Search products" disabled /><span className="admin-muted">All types · All statuses</span></div><EmptyState title="No products to display" detail="Connect product persistence to manage loops and tutorials. Drafts and archived items will stay out of the public store." /></div></>; }
+export async function ProductsPage() {
+  const products = await prisma.product.findMany({
+    orderBy: { updatedAt: "desc" },
+  });
+
+  const prices = products.length
+    ? await prisma.productPrice.findMany({
+        where: { productId: { in: products.map((product) => product.id) } },
+        orderBy: { currency: "asc" },
+      })
+    : [];
+
+  const pricesByProduct = new Map<string, typeof prices>();
+
+  for (const price of prices) {
+    const productPrices = pricesByProduct.get(price.productId) ?? [];
+    productPrices.push(price);
+    pricesByProduct.set(price.productId, productPrices);
+  }
+
+  return (
+    <>
+      <AdminPageHeader
+        title="Products"
+        description="Manage your guitar loops and tutorials."
+        action={
+          <Link className="admin-button" href="/admin/products/new">
+            + New Product
+          </Link>
+        }
+      />
+
+      <div className="admin-panel">
+        <div className="admin-toolbar">
+          <span className="admin-muted">{products.length} products</span>
+          <span className="admin-muted">New products start as drafts</span>
+        </div>
+
+        {products.length ? (
+          <div className="admin-product-list">
+            {products.map((product) => {
+              const productPrices = pricesByProduct.get(product.id) ?? [];
+
+              const detail =
+                product.type === "LOOP"
+                  ? `${product.bpm ?? "—"} BPM · ${product.musicalKey ?? "Key not set"}`
+                  : `${product.skillLevel ?? "Skill level not set"} · Tutorial`;
+
+              // Convert Prisma Decimal values before passing to the Client Component.
+              const clientProduct = {
+                ...product,
+                previewStartSeconds:
+                  product.previewStartSeconds?.toNumber() ?? null,
+                previewDurationSeconds:
+                  product.previewDurationSeconds?.toNumber() ?? null,
+              };
+
+              return (
+                <article className="admin-product-row" key={product.id}>
+                  <div>
+                    <strong>{product.title}</strong>
+
+                    <small>
+                      /{product.slug} · {detail}
+                    </small>
+
+                    <small>
+                      {product.type === "LOOP"
+                        ? product.audioDownloadPath
+                          ? "Audio uploaded"
+                          : "Audio not uploaded"
+                        : product.tutorialUrl || "Tutorial URL not set"}
+                    </small>
+                  </div>
+
+                  <span>
+                    {productPrices
+                      .map(
+                        (price) =>
+                          `${price.currency} ${price.amount.toString()}`,
+                      )
+                      .join(" · ") || "No price"}
+                  </span>
+
+                  <span
+                    className={
+                      product.status === "PUBLISHED"
+                        ? "admin-status-published"
+                        : "admin-muted"
+                    }>
+                    {product.status}
+                  </span>
+
+                  <ProductRowActions
+                    product={clientProduct}
+                    prices={productPrices.map((price) => ({
+                      currency: price.currency,
+                      amount: price.amount.toString(),
+                    }))}
+                  />
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="admin-empty-state">
+            <strong>No products yet</strong>
+            <p>Create a loop or tutorial draft to get started.</p>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

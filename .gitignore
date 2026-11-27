@@ -20,3 +20,16 @@
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+
+/generated/prisma
+
+
+# AI coding assistant skills (local tooling)
+/.agents/
+/.claude/
+/.windsurf/
+skills-lock.json
+
+
+# Local file testing
+/var

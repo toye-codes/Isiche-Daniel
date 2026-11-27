@@ -1,2 +1,6 @@
+import { connection } from "next/server";
 import { ProductsPage } from "@/features/admin";
-export default function Page() { return <ProductsPage />; }
+export default async function Page() {
+  await connection();
+  return <ProductsPage />;
+}

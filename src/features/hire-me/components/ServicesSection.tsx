@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 import { engagementTypes } from "../types/inquiry";
 
@@ -27,7 +28,7 @@ export function ServicesSection() {
           {engagementTypes.map((title, index) => (
             <motion.div key={title} initial={reduce ? false : { opacity: 0, y: 16 }} whileInView={reduce ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: motionDuration.standard, delay: index * 0.05, ease: easeSmooth }}>
               <Link href="#enquiry" className="service-card">
-                <span className="service-card__index">0{index + 1}<span aria-hidden="true">↗</span></span>
+                <span className="service-card__index">0{index + 1}<ArrowUpRight aria-hidden="true" size={14} /></span>
                 <span><h3>{title}</h3><p>{details[index]}</p></span>
               </Link>
             </motion.div>

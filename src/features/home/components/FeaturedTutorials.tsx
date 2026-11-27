@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { featuredTutorials, TutorialCard } from "@/features/tutorials";
 import { homeCopy } from "../data/homeCopy";
@@ -26,7 +27,7 @@ export function FeaturedTutorials() {
           </motion.div>
           <motion.div variants={fadeUp} whileHover={reduce ? undefined : { x: 3 }}>
             <Link className="text-link featured-section__text-link" href="/tutorials">
-              Explore All Tutorials <span aria-hidden="true">→</span>
+              Explore All Tutorials <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </motion.div>
         </motion.div>
@@ -51,7 +52,7 @@ export function FeaturedTutorials() {
           viewport={{ once: true, amount: 0.3 }}
         >
           <motion.span whileHover={reduce ? undefined : { y: -2 }} whileTap={reduce ? undefined : { scale: 0.98 }} style={{ display: "inline-flex" }}>
-            <Link className="button button-secondary" href="/tutorials">{content.cta} <span aria-hidden="true">→</span></Link>
+            <Link className="button button-secondary" href="/tutorials">{content.cta} <ArrowRight aria-hidden="true" size={16} /></Link>
           </motion.span>
         </motion.div>
       </div>

@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { siteNavigation } from "@/config/site-navigation";
 import { easeSmooth, motionDuration } from "@/components/motion/reveal";
@@ -51,7 +52,7 @@ export function MobileNavigation({ pathname, onNavigate, isOpen }: MobileNavigat
                   >
                     <span className="mobile-navigation__index" aria-hidden="true">0{index + 1}</span>
                     <span>{item.label}</span>
-                    <span className="mobile-navigation__arrow" aria-hidden="true">→</span>
+                    <ArrowRight className="mobile-navigation__arrow" aria-hidden="true" size={16} />
                   </Link>
                 </motion.li>
               );

@@ -580,11 +580,11 @@ a:focus:not(:focus-visible) { outline: none; }
   .artist-visual__image { padding: var(--space-4); }
   .section-intro .text-section-heading { max-width: 17ch; }
   .loop-grid,
-  .tutorial-grid { grid-template-columns: minmax(0, 1fr); }
-  .loop-card { max-width: 34rem; margin-inline: auto; }
+  .tutorial-grid { width: calc(100% + 1.5rem); grid-template-columns: minmax(0, 1fr); margin-inline: -0.75rem; }
+  .loop-card,
+  .tutorial-card { max-width: none; margin-inline: 0; }
   .loop-card__artwork { aspect-ratio: 1.55; }
   .tutorial-grid { gap: var(--space-5); }
-  .tutorial-card { max-width: 40rem; margin-inline: auto; }
   .featured-section__heading { display: block; }
   .featured-work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
   .work-tile--2,
@@ -636,6 +636,8 @@ a:focus:not(:focus-visible) { outline: none; }
 
 @media (max-width: 360px) {
   .site-container { width: calc(100% - 2rem); }
+  .loop-grid,
+  .tutorial-grid { width: calc(100% + 1rem); margin-inline: -0.5rem; }
   .brand-lockup__name { font-size: 1.3rem; }
   .brand-lockup__descriptor { font-size: 0.48rem; letter-spacing: 0.045em; }
   .mobile-menu-toggle { min-width: 4.5rem; min-height: 2.75rem; }

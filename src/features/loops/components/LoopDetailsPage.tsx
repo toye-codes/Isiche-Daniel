@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import type { LoopProduct } from "../types/loop";
 import { formatLoopPrice } from "../utils/loops";
 import { LoopPreviewPlayer } from "./LoopPreviewPlayer";
@@ -53,7 +54,7 @@ export function LoopDetailsPage({ product }: { product: LoopProduct }) {
         </div>
       </section>
       <RelatedLoops currentSlug={product.slug} />
-      <div className="site-container py-8"><Link href="/loopstore" className="text-link">← All loops</Link></div>
+      <div className="site-container py-8"><Link href="/loopstore" className="text-link"><ArrowLeft aria-hidden="true" size={16} /> All loops</Link></div>
     </main>
   );
 }

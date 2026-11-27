@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown } from "lucide-react";
 import guitarImage from "@/images/hero_image_1.png";
 import { motion, useReducedMotion } from "motion/react";
 import { easeSmooth, motionDuration } from "@/components/motion/reveal";
@@ -16,7 +17,7 @@ export function HireHero() {
           <h1 className="text-display hire-hero__title">Let&apos;s make<br /><span>something</span><br />happen.</h1>
           <p className="text-body hire-hero__description">Whether it&apos;s a live performance, a studio session or a creative collaboration, let&apos;s talk about what we can create together.</p>
           <div className="hire-hero__actions">
-            <Link href="#enquiry" className="button button-primary">Tell me about your project <span aria-hidden="true">↓</span></Link>
+            <Link href="#enquiry" className="button button-primary">Tell me about your project <ArrowDown aria-hidden="true" size={16} /></Link>
             <span className="text-small hire-hero__availability">Availability discussed per project</span>
           </div>
         </motion.div>

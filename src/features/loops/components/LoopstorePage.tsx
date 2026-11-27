@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { featuredLoops } from "../data/featuredLoops";
 import { LoopCard } from "./LoopCard";
 
 export function LoopstorePage() {
+  const products = featuredLoops;
   return (
     <main>
       <section className="site-container grid min-h-[25rem] items-center gap-8 py-section md:min-h-[31rem] md:grid-cols-[1.1fr_0.9fr] md:gap-10">
@@ -13,10 +15,10 @@ export function LoopstorePage() {
           <p className="text-body mt-6 max-w-2xl text-muted-foreground">
             Explore a collection of guitar loops crafted to give your next musical idea a place to begin. Whether you&apos;re producing, writing or experimenting with sound, find the right textures to bring your ideas to life.
           </p>
-          <a className="button button-primary mt-8" href="#loop-collection">Explore the Collection <span aria-hidden="true">↓</span></a>
+          <a className="button button-primary mt-8" href="#loop-collection">Explore the Collection <ArrowDown aria-hidden="true" size={16} /></a>
         </div>
         <div className="relative hidden aspect-[4/3] overflow-hidden rounded-panel bg-surface-muted md:block">
-          {featuredLoops[0] ? <Image src={featuredLoops[0].artwork} alt="" fill priority sizes="(max-width: 760px) 0px, 40vw" className="loop-card__image" /> : null}
+          {products[0] ? <Image src={products[0].artwork} alt="" fill priority sizes="(max-width: 760px) 0px, 40vw" className="loop-card__image" /> : null}
           <span className="absolute inset-0 bg-black/10" aria-hidden="true" />
           <span className="absolute bottom-5 left-5 rounded-sm bg-background/90 px-3 py-2 text-label">SOUNDS TO BUILD ON</span>
         </div>
@@ -33,9 +35,9 @@ export function LoopstorePage() {
               Find sounds worth building around. Explore the collection and discover your next creative starting point.
             </p>
           </div>
-          {featuredLoops.length > 0 ? (
+          {products.length > 0 ? (
             <div className="loop-grid">
-              {featuredLoops.map((product) => <LoopCard key={product.id} product={product} />)}
+              {products.map((product) => <LoopCard key={product.id} product={product} />)}
             </div>
           ) : (
             <p className="text-body mt-8 text-muted-foreground">There are no loops available right now. Please check back soon.</p>
@@ -49,7 +51,7 @@ export function LoopstorePage() {
             <h2 className="text-section-heading">A New Idea Starts with a Sound.</h2>
             <p className="text-body">Find a guitar loop that fits your direction and start creating something of your own.</p>
           </div>
-          <Link className="button button-secondary" href="#loop-collection">Explore the Collection <span aria-hidden="true">↑</span></Link>
+          <Link className="button button-secondary" href="#loop-collection">Explore the Collection <ArrowUp aria-hidden="true" size={16} /></Link>
         </div>
       </section>
     </main>

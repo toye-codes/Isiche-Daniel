@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 
 export default function ArtistCTA() {
@@ -14,7 +15,7 @@ export default function ArtistCTA() {
           <h2 className="text-section-heading">Have a project in mind?</h2>
           <p className="text-body">Interested in working together, booking a performance or starting a creative collaboration? Let&apos;s talk.</p>
         </div>
-        <Link href="/hire-me" className="button button-inverted">Get in touch <span aria-hidden="true">↗</span></Link>
+        <Link href="/hire-me" className="button button-inverted">Get in touch <ArrowUpRight aria-hidden="true" size={16} /></Link>
       </motion.div>
     </section>
   );

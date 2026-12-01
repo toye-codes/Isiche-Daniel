@@ -17,7 +17,7 @@ export function InquiryForm() {
           <p className="eyebrow">Project enquiry</p>
           <h2 className="text-section-heading">Start with the details.</h2>
           <p className="text-body">A few details help shape the conversation. Tell me what you&apos;re planning, and what you&apos;d like the music to do.</p>
-          <div className="inquiry-note"><strong>A note on delivery</strong><p>The enquiry form is being prepared, but delivery hasn&apos;t been connected yet. Submissions will not be sent until that&apos;s configured.</p></div>
+          <div className="inquiry-note"><strong>A note on delivery</strong><p>Your enquiry is saved securely, and a notification is sent to the studio.</p></div>
         </div>
 
         <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
@@ -33,7 +33,7 @@ export function InquiryForm() {
           </div>
           <div className="inquiry-form__footer">
             <button className="button button-primary" type="submit" disabled={status === "submitting"}>{status === "submitting" ? "Sending…" : "Send project enquiry"}<ArrowRight aria-hidden="true" size={16} /></button>
-            <p className="form-help">Fields marked <span className="text-accent">*</span> are required. Delivery is not connected yet, so this form will not transmit your details.</p>
+            <p className="form-help">Fields marked <span className="text-accent">*</span> are required.</p>
           </div>
           <p className="sr-only" aria-live="polite" role={status === "error" ? "alert" : "status"}>{statusMessage}</p>
           {statusMessage && <p className={`form-feedback form-feedback--${status === "success" ? "success" : "error"}`} role={status === "error" ? "alert" : undefined}>{statusMessage}</p>}

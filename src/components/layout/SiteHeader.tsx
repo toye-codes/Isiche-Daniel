@@ -9,7 +9,7 @@ import { MobileNavigation } from "./MobileNavigation";
 import { RouteAwareNavigation } from "./RouteAwareNavigation";
 import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
-export function SiteHeader() {
+export function SiteHeader({ artistName }: { artistName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const reduce = useReducedMotion();
@@ -38,14 +38,14 @@ export function SiteHeader() {
       transition={{ duration: motionDuration.editorial, ease: easeSmooth }}
     >
       <div className="site-container site-header__inner">
-        <Link className="brand-lockup" href="/" aria-label={`${siteConfig.name}, home`} onClick={() => setMenuOpen(false)}>
+        <Link className="brand-lockup" href="/" aria-label={`${artistName}, home`} onClick={() => setMenuOpen(false)}>
           <span className="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" focusable="false">
               <path d="M15 5v20.5a5.5 5.5 0 1 1-3-4.9V5h3Zm7 0v20.5a5.5 5.5 0 1 1-3-4.9V5h3Zm7 0v20.5a5.5 5.5 0 1 1-3-4.9V5h3Z" fill="currentColor" />
             </svg>
           </span>
           <span className="brand-lockup__text">
-            <span className="brand-lockup__name">{siteConfig.name}</span>
+            <span className="brand-lockup__name">{artistName}</span>
             <span className="brand-lockup__descriptor">{siteConfig.tagline}</span>
           </span>
         </Link>

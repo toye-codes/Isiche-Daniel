@@ -1,4 +1,4 @@
-export { artistProfile } from "./data/artistProfile";
+export { artistProfile, createArtistProfile } from "./data/artistProfile";
 export type { ArtistProfile } from "./types/artist";
 
 

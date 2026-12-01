@@ -38,7 +38,14 @@ export function useInquiryForm() {
 
     setStatus("submitting");
     try {
-      await submitInquiry(values);
+      const result = await submitInquiry(values);
+      if (!result.success) {
+        setErrors(result.errors ?? {});
+        setStatus("error");
+        setStatusMessage(result.message);
+        return;
+      }
+
       setStatus("success");
       setStatusMessage("Your enquiry has been sent. Thank you for reaching out.");
       setValues(initialValues);

@@ -10,7 +10,6 @@ datasource db {
   provider = "postgresql"
 }
 
-
 // ENUMS
 enum ProductType {
   LOOP
@@ -23,17 +22,45 @@ enum ProductStatus {
   ARCHIVED
 }
 
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum PaymentProvider {
+  PAYSTACK
+}
 
 // ENQUIRY
 model Enquiry {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  message   String   @db.Text
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String        @id @default(cuid())
+  name           String
+  email          String
+  message        String        @db.Text
+  engagementType String?
+  phone          String?
+  date           DateTime?     @db.Date
+  location       String?
+  budget         String?
+  status         EnquiryStatus @default(NEW)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }
-
 
 // ADMIN
 model Admin {
@@ -43,6 +70,17 @@ model Admin {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+// ARTIST SETTINGS
+model ArtistSettings {
+  id           String   @id @default("primary")
+  artistName   String   @default("Isiche Daniel")
+  contactEmail String   @default("")
+  instagramUrl String   @default("https://www.instagram.com/")
+  youtubeUrl   String   @default("https://www.youtube.com/")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 // PRODUCT
@@ -63,15 +101,15 @@ model Product {
   durationSeconds Int?
 
   // Loop-specific information
-  bpm                    Int?
-  musicalKey             String?
-  audioFormat            String?
-  audioDownloadPath      String?
-  audioPreviewPath       String?
-  previewStartSeconds    Decimal? @db.Decimal(8, 2)
-  previewDurationSeconds Decimal? @db.Decimal(8, 2)
-  audioPreviewApprovedAt DateTime?
-  previewGenerationToken String?
+  bpm                         Int?
+  musicalKey                  String?
+  audioFormat                 String?
+  audioDownloadPath           String?
+  audioPreviewPath            String?
+  previewStartSeconds         Decimal?  @db.Decimal(8, 2)
+  previewDurationSeconds      Decimal?  @db.Decimal(8, 2)
+  audioPreviewApprovedAt      DateTime?
+  previewGenerationToken      String?
   previewGenerationLeaseUntil DateTime?
 
   // Tutorial-specific information
@@ -79,7 +117,8 @@ model Product {
   tutorialUrl String?
 
   // Product pricing
-  prices ProductPrice[]
+  prices     ProductPrice[]
+  orderItems OrderItem[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -87,7 +126,6 @@ model Product {
   @@index([type, status])
   @@index([createdAt])
 }
-
 
 // PRODUCT PRICE
 model ProductPrice {
@@ -103,4 +141,77 @@ model ProductPrice {
 
   @@unique([productId, currency])
   @@index([currency])
+}
+
+// CUSTOMER
+model Customer {
+  id        String   @id @default(cuid())
+  fullName  String
+  email     String   @unique
+  phone     String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ORDER
+model Order {
+  id          String      @id @default(cuid())
+  reference   String      @unique
+  customerId  String
+  status      OrderStatus @default(PENDING)
+  totalAmount Decimal     @db.Decimal(18, 3)
+  currency    String      @db.VarChar(3)
+  paidAt      DateTime?
+  cancelledAt DateTime?
+  refundedAt  DateTime?
+  customer    Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items       OrderItem[]
+  payments    Payment[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([customerId, createdAt])
+  @@index([status, createdAt])
+}
+
+// ORDER ITEM
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  productId   String?
+  productName String
+  productType ProductType
+  unitPrice   Decimal  @db.Decimal(18, 3)
+  quantity    Int
+  subtotal    Decimal  @db.Decimal(18, 3)
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// PAYMENT ATTEMPT
+model Payment {
+  id                    String          @id @default(cuid())
+  orderId               String
+  provider              PaymentProvider
+  reference             String          @unique
+  providerTransactionId String?
+  amount                Decimal         @db.Decimal(18, 3)
+  currency              String          @db.VarChar(3)
+  status                PaymentStatus   @default(PENDING)
+  paidAt                DateTime?
+  failedAt              DateTime?
+  refundedAt            DateTime?
+  order                 Order           @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  @@unique([provider, providerTransactionId])
+  @@index([orderId, createdAt])
+  @@index([provider, status, createdAt])
 }

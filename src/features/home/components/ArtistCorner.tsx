@@ -5,13 +5,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import guitarArtwork from "@/images/hero_image_1.png";
-import { artistProfile } from "@/features/artist";
+import { createArtistProfile } from "@/features/artist";
 import { homeCopy } from "../data/homeCopy";
 import { SectionIntro } from "./SectionIntro";
 import { fadeUp, imageReveal, slideInLeft, staggerContainer } from "@/components/motion/reveal";
 
-export function ArtistCorner() {
+export function ArtistCorner({ artistName }: { artistName: string }) {
   const content = homeCopy.artistCorner;
+  const artistProfile = createArtistProfile(artistName);
   const reduce = useReducedMotion();
 
   if (reduce) {

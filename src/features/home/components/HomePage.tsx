@@ -8,13 +8,13 @@ import { HireMeCTA } from "./HireMeCTA";
 import HeroSection from "./HeroSection";
 import { getPublishedLoops } from "@/features/loops/server";
 
-export async function HomePage() {
+export async function HomePage({ artistName }: { artistName: string }) {
   const featuredLoops = await getPublishedLoops(3);
   return (
     <main>
       <HeroSection />
-      <ArtistIntroduction />
-      <ArtistCorner />
+      <ArtistIntroduction artistName={artistName} />
+      <ArtistCorner artistName={artistName} />
       <FeaturedLoops products={featuredLoops} />
       <FeaturedTutorials />
       <FeaturedWork />

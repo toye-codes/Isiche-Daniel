@@ -1,2 +1,7 @@
 import { OrdersPage } from "@/features/admin";
-export default function Page() { return <OrdersPage />; }
+import { requireAdmin } from "@/lib/auth/admin";
+
+export default async function Page() {
+  await requireAdmin();
+  return <OrdersPage />;
+}

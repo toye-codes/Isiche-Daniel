@@ -25,8 +25,16 @@ export function LoopDetailsPage({ product, relatedProducts }: { product: LoopPro
             <div><dt>Length</dt><dd>{product.duration}</dd></div>
             <div><dt>Format</dt><dd>{product.format ?? "—"}</dd></div>
           </dl>
-          <button className="button button-primary mt-5 w-full sm:w-auto" type="button" disabled aria-describedby="purchase-status">Get This Loop</button>
-          <p id="purchase-status" className="text-small mt-3 text-muted-foreground">Purchases are not available yet.</p>
+          {product.price !== null ? (
+            <Link className="button button-primary mt-5 w-full sm:w-auto" href={`/checkout?productId=${encodeURIComponent(product.id)}`} aria-describedby="purchase-status">
+              Get This Loop
+            </Link>
+          ) : (
+            <button className="button button-primary mt-5 w-full sm:w-auto" type="button" disabled aria-describedby="purchase-status">Price unavailable</button>
+          )}
+          <p id="purchase-status" className="text-small mt-3 text-muted-foreground">
+            {product.price !== null ? "Create your order now; payment will be the next step." : "This loop is not available for checkout."}
+          </p>
         </div>
       </section>
 

@@ -30,6 +30,9 @@ Thumbs.db
 /.windsurf/
 skills-lock.json
 
+# Agents documentation
+AGENTS.md
+
 
 # Local file testing
 /var

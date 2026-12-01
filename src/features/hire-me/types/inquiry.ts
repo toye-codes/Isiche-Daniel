@@ -20,3 +20,7 @@ export type InquiryFormValues = {
 };
 
 export type InquiryErrors = Partial<Record<keyof InquiryFormValues, string>>;
+
+export type InquirySubmissionResult =
+  | { success: true }
+  | { success: false; message: string; errors?: InquiryErrors };

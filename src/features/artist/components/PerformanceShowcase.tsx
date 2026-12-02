@@ -28,8 +28,8 @@ export default function PerformanceShowcase() {
           </h2>
 
           <p className="text-body performance-showcase__intro">
-            Every performance tells a story. Explore some of the moments, places
-            and experiences behind the music.
+            Performance imagery and event details will appear here when approved
+            material is available.
           </p>
         </div>
 
@@ -60,8 +60,8 @@ export default function PerformanceShowcase() {
                     animate={{
                       x: reduce ? 0 : depth * 24,
                       y: reduce ? 0 : depth * 13,
-                      rotate: reduce ? 0 : depth * 2.5,
-                      scale: reduce ? 1 : 1 - depth * 0.055,
+                      rotate: 0,
+                      scale: 1,
                       opacity: 1 - depth * 0.16,
                     }}
                     transition={{
@@ -76,7 +76,7 @@ export default function PerformanceShowcase() {
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="flex h-full w-full flex-col items-center justify-center bg-black/10">
                         <span className="text-[10px] tracking-[0.3em] text-white/55">
-                          PERFORMANCE IMAGE
+                          PERFORMANCE IMAGE PLACEHOLDER
                         </span>
 
                         <span className="mt-5 font-display text-3xl font-bold text-white/80 sm:text-4xl">
@@ -108,7 +108,7 @@ export default function PerformanceShowcase() {
                     key={performance.id}
                     type="button"
                     onClick={() => setActiveId(performance.id)}
-                    aria-label={`Select performance ${index + 1}`}
+                    aria-label={`Select performance category ${index + 1}`}
                     aria-pressed={activeId === performance.id}
                     className={`performance-showcase__dot ${
                       activeId === performance.id
@@ -135,29 +135,20 @@ export default function PerformanceShowcase() {
                 </span>
 
                 <h3 className="text-page-heading performance-showcase__title">
-                  {activePerformance.title}
+                  {activePerformance.category} placeholder
                 </h3>
 
                 <p className="text-body performance-showcase__description">
-                  {activePerformance.description}
+                  Add approved performance details here.
                 </p>
 
                 <div className="performance-showcase__meta">
                   <div>
                     <span className="text-label performance-showcase__meta-label">
-                      VENUE
+                      STATUS
                     </span>
                     <span className="text-small">
-                      {activePerformance.venue}
-                    </span>
-                  </div>
-
-                  <div>
-                    <span className="text-label performance-showcase__meta-label">
-                      YEAR
-                    </span>
-                    <span className="text-small">
-                      {activePerformance.date}
+                      Portfolio details placeholder
                     </span>
                   </div>
                 </div>

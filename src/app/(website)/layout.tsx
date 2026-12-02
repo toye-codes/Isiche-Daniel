@@ -24,7 +24,7 @@ export default async function WebsiteLayout({ children }: Readonly<{ children: R
     .filter((link) => link.href.length > 0);
 
   return (
-    <>
+    <div className="website-shell">
       <SiteHeader artistName={artistSettings.artistName} />
       {children}
       <SiteFooter
@@ -32,6 +32,6 @@ export default async function WebsiteLayout({ children }: Readonly<{ children: R
         contactEmail={artistSettings.contactEmail}
         socialLinks={socialLinks}
       />
-    </>
+    </div>
   );
 }

@@ -8,11 +8,11 @@ import { RelatedTutorials } from "./RelatedTutorials";
 export function TutorialDetailsPage({ tutorial }: { tutorial: Tutorial }) {
   return (
     <main>
-      <section className="site-container grid gap-10 py-12 md:grid-cols-2 md:items-center md:gap-16 md:py-20">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-surface-muted">
+      <section className="site-container tutorial-detail-hero">
+        <div className="tutorial-detail-visual">
           <Image src={tutorial.thumbnail} alt={`${tutorial.title} tutorial artwork`} fill priority sizes="(max-width: 760px) 100vw, 50vw" className="object-cover" />
         </div>
-        <div>
+        <div className="tutorial-detail-copy">
           <p className="eyebrow">Guitar tutorial</p>
           <h1 className="text-page-heading">{tutorial.title}</h1>
           <p className="text-body mt-5 text-muted-foreground">{tutorial.description ?? "Product description to be added."}</p>
@@ -26,7 +26,7 @@ export function TutorialDetailsPage({ tutorial }: { tutorial: Tutorial }) {
         </div>
       </section>
 
-      <section className="border-y border-border py-section">
+      <section className="tutorial-detail-information">
         <div className="site-container grid gap-10 md:grid-cols-3 md:gap-12">
           <article><h2 className="text-subheading">What You&apos;ll Learn</h2><p className="text-body mt-4 text-muted-foreground">{tutorial.description ?? "Tutorial learning details to be added."}</p></article>
           <article><h2 className="text-subheading">What&apos;s Included</h2><p className="text-body mt-4 text-muted-foreground">{tutorial.included?.length ? tutorial.included.join("; ") : "Download contents to be added."}</p></article>

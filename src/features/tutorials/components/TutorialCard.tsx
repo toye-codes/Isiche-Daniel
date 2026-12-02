@@ -21,10 +21,7 @@ export function TutorialCard({ tutorial }: TutorialCardProps) {
           sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 40vw"
           className="tutorial-card__image"
         />
-        <span className="tutorial-card__thumbnail-label">LESSON PREVIEW</span>
-        <span className="tutorial-card__play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false"><path d="M9 6.5v11l9-5.5-9-5.5Z" fill="currentColor" /></svg>
-        </span>
+        <span className="tutorial-card__thumbnail-label">Illustrative image</span>
         <span className="tutorial-card__length">{tutorial.duration}</span>
       </Link>
 

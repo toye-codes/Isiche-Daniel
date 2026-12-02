@@ -7,8 +7,8 @@ import { LoopCard } from "./LoopCard";
 export function LoopstorePage({ products }: { products: LoopProduct[] }) {
   return (
     <main>
-      <section className="site-container grid min-h-[25rem] items-center gap-8 py-section md:min-h-[31rem] md:grid-cols-[1.1fr_0.9fr] md:gap-10">
-        <div className="max-w-3xl">
+      <section className="site-container loopstore-hero">
+        <div className="loopstore-hero__copy">
           <p className="eyebrow">The Loopstore</p>
           <h1 className="text-page-heading">Find Your Next Sound.</h1>
           <p className="text-body mt-6 max-w-2xl text-muted-foreground">
@@ -16,14 +16,14 @@ export function LoopstorePage({ products }: { products: LoopProduct[] }) {
           </p>
           <a className="button button-primary mt-8" href="#loop-collection">Explore the Collection <ArrowDown aria-hidden="true" size={16} /></a>
         </div>
-        <div className="relative hidden aspect-[4/3] overflow-hidden rounded-panel bg-surface-muted md:block">
+        <div className={`loopstore-hero__visual${products[0] ? "" : " loopstore-hero__visual--empty"}`}>
           {products[0] ? <Image src={products[0].artwork} alt="" fill priority unoptimized={typeof products[0].artwork === "string"} sizes="(max-width: 760px) 0px, 40vw" className="loop-card__image" /> : null}
-          <span className="absolute inset-0 bg-black/10" aria-hidden="true" />
-          <span className="absolute bottom-5 left-5 rounded-sm bg-background/90 px-3 py-2 text-label">SOUNDS TO BUILD ON</span>
+          {!products[0] && <span className="loopstore-hero__empty-art" aria-hidden="true">LOOP<br />STUDIES</span>}
+          <span className="loopstore-hero__visual-label">{products[0] ? `FEATURED LOOP / ${products[0].title}` : "GUITAR LOOPS / VISUAL PLACEHOLDER"}</span>
         </div>
       </section>
 
-      <section id="loop-collection" className="featured-section featured-loops scroll-mt-24">
+      <section id="loop-collection" className="featured-section loopstore-collection scroll-mt-24">
         <div className="site-container">
           <div className="featured-section__heading">
             <div>
@@ -35,7 +35,7 @@ export function LoopstorePage({ products }: { products: LoopProduct[] }) {
             </p>
           </div>
           {products.length > 0 ? (
-            <div className="loop-grid">
+            <div className="loop-grid loopstore-collection__grid">
               {products.map((product) => <LoopCard key={product.id} product={product} />)}
             </div>
           ) : (

@@ -57,46 +57,67 @@ export async function createGuestOrder(
           type: true,
           prices: {
             where: { currency: "NGN" },
-            select: { amount: true },
+            select: { amount: true, currency: true },
             take: 1,
           },
         },
       });
 
-      const price = product?.prices[0]?.amount;
-      if (!product || !price || !price.isFinite() || price.lessThanOrEqualTo(0)) {
+      const selectedPrice = product?.prices[0];
+      if (
+        !product ||
+        !selectedPrice ||
+        !selectedPrice.amount.isFinite() ||
+        selectedPrice.amount.lessThanOrEqualTo(0)
+      ) {
         return { available: false as const };
       }
 
       const customer = await tx.customer.upsert({
         where: { email },
-        update: { fullName, phone },
+        update: {},
         create: { fullName, email, phone },
-        select: { id: true },
+        select: { id: true, fullName: true, phone: true },
       });
+
+      const missingCustomerDetails = {
+        ...(customer.fullName.trim() ? {} : { fullName }),
+        ...(customer.phone?.trim() ? {} : { phone }),
+      };
+      if (Object.keys(missingCustomerDetails).length > 0) {
+        await tx.customer.update({
+          where: { id: customer.id },
+          data: missingCustomerDetails,
+        });
+      }
 
       const order = await tx.order.create({
         data: {
           reference,
           customerId: customer.id,
           status: "PENDING",
-          totalAmount: new Prisma.Decimal(price),
-          currency: "NGN",
+          totalAmount: new Prisma.Decimal(selectedPrice.amount),
+          currency: selectedPrice.currency,
           items: {
             create: {
               productId: product.id,
               productName: product.title,
               productType: product.type,
-              unitPrice: new Prisma.Decimal(price),
+              unitPrice: new Prisma.Decimal(selectedPrice.amount),
               quantity: 1,
-              subtotal: new Prisma.Decimal(price),
+              subtotal: new Prisma.Decimal(selectedPrice.amount),
             },
           },
         },
-        select: { reference: true },
+        select: { reference: true, totalAmount: true, currency: true },
       });
 
-      return { available: true as const, orderReference: order.reference };
+      return {
+        available: true as const,
+        orderReference: order.reference,
+        orderAmount: order.totalAmount.toString(),
+        currency: order.currency,
+      };
     });
 
     if (!result.available) {
@@ -106,7 +127,12 @@ export async function createGuestOrder(
       };
     }
 
-    return { status: "success", orderReference: result.orderReference };
+    return {
+      status: "success",
+      orderReference: result.orderReference,
+      orderAmount: result.orderAmount,
+      currency: result.currency,
+    };
   } catch (error) {
     console.error("Guest checkout order creation failed:", error);
     return {

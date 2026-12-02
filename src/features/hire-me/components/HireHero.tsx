@@ -23,7 +23,7 @@ export function HireHero() {
         </motion.div>
         <motion.div className="hire-hero__visual" initial={reduce ? false : { opacity: 0, scale: 0.98 }} animate={reduce ? undefined : { opacity: 1, scale: 1 }} transition={{ duration: motionDuration.image, delay: 0.08, ease: easeSmooth }}>
           <Image src={guitarImage} alt="Black electric guitar" fill priority sizes="(max-width: 760px) 90vw, (max-width: 1024px) 44vw, 38vw" className="hire-hero__image" />
-          <span className="hire-hero__caption">Sound. Story. Collaboration.</span>
+          <span className="hire-hero__caption">Illustrative guitar image · artist photography pending</span>
         </motion.div>
       </div>
     </section>

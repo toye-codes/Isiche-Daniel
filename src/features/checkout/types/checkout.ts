@@ -4,7 +4,12 @@ export type CheckoutActionState =
   | { status: "idle" }
   | { status: "invalid"; fieldErrors: CheckoutFieldErrors; message: string }
   | { status: "error"; message: string }
-  | { status: "success"; orderReference: string };
+  | {
+      status: "success";
+      orderReference: string;
+      orderAmount: string;
+      currency: string;
+    };
 
 export type CheckoutProductSummary = {
   id: string;

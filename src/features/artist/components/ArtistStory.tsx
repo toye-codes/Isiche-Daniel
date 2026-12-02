@@ -16,10 +16,10 @@ export default function ArtistStory() {
           <p className="eyebrow">A little about the artist</p>
           <h2 className="text-section-heading artist-story__title">Music is more than what you hear.</h2>
           <div className="artist-story__copy">
-            <p>Every artist has a story. This is where the journey behind the music, the influences and the creative process will come together.</p>
-            <p>From the first connection with the instrument to the experiences that continue to shape the sound, this section will give visitors a more personal understanding of the artist.</p>
+            <p>Artist biography placeholder — replace with approved background, experience and musical identity.</p>
+            <p>Influences and creative-process details will be added when confirmed by the artist.</p>
           </div>
-          <div className="artist-story__quote"><p>Guitar. Sound. Expression.</p><span>The artist&apos;s creative philosophy</span></div>
+          <div className="artist-story__quote"><p>Artist statement placeholder</p><span>Replace with an approved artist statement</span></div>
         </motion.div>
       </div>
     </section>

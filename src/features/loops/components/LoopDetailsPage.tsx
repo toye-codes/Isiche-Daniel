@@ -9,12 +9,12 @@ import { RelatedLoops } from "./RelatedLoops";
 export function LoopDetailsPage({ product, relatedProducts }: { product: LoopProduct; relatedProducts: LoopProduct[] }) {
   return (
     <main>
-      <section className="site-container grid gap-10 py-12 md:grid-cols-2 md:items-center md:gap-16 md:py-20">
-        <div className={`relative aspect-[4/3] overflow-hidden rounded-panel bg-surface-muted loop-card__artwork--${product.artworkTone}`}>
+      <section className="site-container loop-detail-hero">
+        <div className={`loop-detail-visual loop-card__artwork--${product.artworkTone}`}>
           <Image src={product.artwork} alt={`${product.title} guitar loop artwork`} fill priority unoptimized={typeof product.artwork === "string"} sizes="(max-width: 760px) 100vw, 50vw" className="loop-card__image" />
           <span className="loop-card__format absolute right-4 top-4">{product.format ?? "—"}</span>
         </div>
-        <div>
+        <div className="loop-detail-copy">
           <p className="eyebrow">Guitar loop</p>
           <h1 className="text-page-heading">{product.title}</h1>
           <p className="text-body mt-5 text-muted-foreground">{product.description ?? "Product description to be added."}</p>
@@ -38,7 +38,7 @@ export function LoopDetailsPage({ product, relatedProducts }: { product: LoopPro
         </div>
       </section>
 
-      <section className="site-container pb-12">
+      <section className="site-container loop-detail-audio">
         <div className="max-w-3xl">
           <h2 className="text-subheading">Audio Preview</h2>
           <p className="text-small mb-4 mt-2 text-muted-foreground">Listen to the available preview before choosing a loop.</p>
@@ -46,7 +46,7 @@ export function LoopDetailsPage({ product, relatedProducts }: { product: LoopPro
         </div>
       </section>
 
-      <section className="border-y border-border py-section">
+      <section className="loop-detail-information">
         <div className="site-container grid gap-10 md:grid-cols-3 md:gap-12">
           <article><h2 className="text-subheading">About This Sound</h2><p className="text-body mt-4 text-muted-foreground">{product.description ?? "Product description to be added."}</p></article>
           <article>

@@ -1,6 +1,4 @@
-import { ArtistCorner } from "./ArtistCorner";
 import { ArtistIntroduction } from "./ArtistIntroduction";
-import { ClosingCTA } from "./ClosingCTA";
 import { FeaturedLoops } from "./FeaturedLoops";
 import { FeaturedTutorials } from "./FeaturedTutorials";
 import { FeaturedWork } from "./FeaturedWork";
@@ -12,14 +10,12 @@ export async function HomePage({ artistName }: { artistName: string }) {
   const featuredLoops = await getPublishedLoops(3);
   return (
     <main>
-      <HeroSection />
+      <HeroSection artistName={artistName} />
       <ArtistIntroduction artistName={artistName} />
-      <ArtistCorner artistName={artistName} />
+      <FeaturedWork />
       <FeaturedLoops products={featuredLoops} />
       <FeaturedTutorials />
-      <FeaturedWork />
       <HireMeCTA />
-      <ClosingCTA />
     </main>
   );
 }

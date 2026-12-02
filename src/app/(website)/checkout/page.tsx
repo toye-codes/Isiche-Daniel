@@ -14,7 +14,7 @@ export default async function CheckoutPage({ searchParams }: CheckoutPageProps) 
   if (!product) notFound();
 
   return (
-    <main className="py-section">
+    <main className="checkout-page">
       <div className="site-container">
         <p className="eyebrow">Guest checkout</p>
         <h1 className="text-page-heading">Your order details</h1>

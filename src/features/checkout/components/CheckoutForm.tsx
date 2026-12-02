@@ -9,14 +9,12 @@ import { checkoutFieldLimits } from "../schemas/checkoutSchema";
 import type { CheckoutActionState, CheckoutProductSummary } from "../types/checkout";
 
 const initialState: CheckoutActionState = { status: "idle" };
-const moneyFormatter = new Intl.NumberFormat("en-NG", {
-  style: "currency",
-  currency: "NGN",
-  maximumFractionDigits: 3,
-});
-
-function formatMoney(amount: string): string {
-  return moneyFormatter.format(Number(amount));
+function formatMoney(amount: string, currency: string): string {
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 3,
+  }).format(Number(amount));
 }
 
 export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
@@ -26,13 +24,15 @@ export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
     return (
       <section className="rounded-panel border border-border bg-surface p-6 sm:p-8" aria-live="polite">
         <p className="eyebrow">Order created</p>
-        <h1 className="text-section-heading">You&apos;re ready for the next step.</h1>
+        <h2 className="text-section-heading">You&apos;re ready for the next step.</h2>
         <p className="text-body mt-4 text-muted-foreground">
           Your order is pending payment. Payment will be the next step when checkout is connected.
           No payment has been taken.
         </p>
         <p className="mt-6 text-small">Order reference</p>
         <p className="mt-1 break-all font-semibold" aria-label="Order reference">{state.orderReference}</p>
+        <p className="mt-4 text-small">Order amount</p>
+        <p className="mt-1 font-semibold">{formatMoney(state.orderAmount, state.currency)}</p>
         <Link className="button button-primary mt-7" href="/loopstore">Return to the loop store</Link>
       </section>
     );
@@ -99,7 +99,7 @@ export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
       {state.status === "invalid" && <p className="form-feedback form-feedback--error" role="alert">{state.message}</p>}
 
       <button className="button button-primary w-full" type="submit" disabled={pending}>
-        {pending ? "Creating your order…" : `Continue · ${formatMoney(product.unitPrice)}`}
+        {pending ? "Creating your order…" : `Continue · ${formatMoney(product.unitPrice, product.currency)}`}
       </button>
       <p className="text-small text-muted-foreground" aria-live="polite">
         {pending ? "Please wait while we create your pending order." : "Payment is not collected in this step."}
@@ -127,11 +127,11 @@ export function CheckoutProductSummary({ product }: { product: CheckoutProductSu
       <dl className="mt-6 grid gap-3 border-t border-border pt-5 text-small">
         <div className="flex justify-between gap-4">
           <dt className="text-muted-foreground">Product price</dt>
-          <dd>{formatMoney(product.unitPrice)}</dd>
+          <dd>{formatMoney(product.unitPrice, product.currency)}</dd>
         </div>
         <div className="flex justify-between gap-4 font-semibold">
           <dt>Order total</dt>
-          <dd>{formatMoney(product.unitPrice)}</dd>
+          <dd>{formatMoney(product.unitPrice, product.currency)}</dd>
         </div>
       </dl>
     </aside>

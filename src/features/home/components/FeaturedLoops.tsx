@@ -33,14 +33,14 @@ export function FeaturedLoops({ products }: { products: LoopProduct[] }) {
           </motion.div>
         </motion.div>
         <motion.div
-          className="loop-grid"
+          className="loop-grid featured-loops__grid"
           variants={staggerContainer(0.12, 0.05)}
           initial={reduce ? false : "hidden"}
           whileInView={reduce ? undefined : "show"}
           viewport={{ once: true, amount: 0.15 }}
         >
           {products.map((product) => (
-            <motion.div key={product.id} variants={fadeUp}>
+            <motion.div key={product.id} className="featured-loops__item" variants={fadeUp}>
               <LoopCard product={product} />
             </motion.div>
           ))}

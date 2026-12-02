@@ -32,7 +32,7 @@ export function FeaturedTutorials() {
           </motion.div>
         </motion.div>
         <motion.div
-          className="tutorial-grid"
+          className="tutorial-grid featured-tutorials__grid"
           variants={staggerContainer(0.12, 0.05)}
           initial={reduce ? false : "hidden"}
           whileInView={reduce ? undefined : "show"}

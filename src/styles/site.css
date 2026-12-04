@@ -583,6 +583,7 @@ a:focus:not(:focus-visible) { outline: none; }
   .tutorial-grid { width: calc(100% + 1.5rem); grid-template-columns: minmax(0, 1fr); margin-inline: -0.75rem; }
   .loop-card,
   .tutorial-card { max-width: none; margin-inline: 0; }
+  .tutorial-card__thumbnail { width: 100%; min-width: 0; align-self: start; }
   .loop-card__artwork { aspect-ratio: 1.55; }
   .tutorial-grid { gap: var(--space-5); }
   .featured-section__heading { display: block; }
@@ -2277,6 +2278,9 @@ a:focus:not(:focus-visible) { outline: none; }
 }
 
 @media (max-width: 520px) {
+  .artist-work__grid { grid-template-columns: minmax(0, 1fr); }
+  .artist-work__art { min-height: 0; }
+
   .website-shell .text-page-heading {
     font-size: clamp(2.75rem, 13vw, 4.4rem);
   }

@@ -54,7 +54,12 @@ export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
   }, []);
 
   useEffect(() => {
-    if (state.status === "success") void initializePayment(state.orderReference);
+    if (state.status !== "success") return;
+    const timeout = window.setTimeout(
+      () => void initializePayment(state.orderReference),
+      0,
+    );
+    return () => window.clearTimeout(timeout);
   }, [state, initializePayment]);
 
   useEffect(() => {

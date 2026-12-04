@@ -6,6 +6,24 @@ import { paystack } from "@/lib/paystack/client";
 import { toPaystackAmount } from "../utility/to-paystack-amount";
 
 export async function initializePayment(orderReference: string) {
+  const callbackUrl = process.env.PAYMENT_CALLBACK_URL?.trim();
+  if (!callbackUrl) {
+    throw new Error("PAYMENT_CALLBACK_URL is not configured");
+  }
+
+  let parsedCallbackUrl: URL;
+  try {
+    parsedCallbackUrl = new URL(callbackUrl);
+  } catch {
+    throw new Error("PAYMENT_CALLBACK_URL must be an absolute URL");
+  }
+  if (
+    !["http:", "https:"].includes(parsedCallbackUrl.protocol) ||
+    (process.env.NODE_ENV === "production" && parsedCallbackUrl.protocol !== "https:")
+  ) {
+    throw new Error("PAYMENT_CALLBACK_URL must use HTTPS in production");
+  }
+
   const order = await prisma.order.findUnique({
     where: {
       reference: orderReference,
@@ -44,13 +62,12 @@ export async function initializePayment(orderReference: string) {
       amount,
       currency: order.currency,
       reference: paymentReference,
+      callback_url: callbackUrl,
       metadata: JSON.stringify({
         orderReference: order.reference,
         orderId: order.id,
       }),
     });
-
-    console.log("[Paystack Raw Response]", JSON.stringify(response, null, 2));
 
     if (!response.status || !response.data) {
       throw new Error(response.message || "Paystack rejected the transaction");

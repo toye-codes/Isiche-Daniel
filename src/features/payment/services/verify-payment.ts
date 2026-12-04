@@ -12,13 +12,32 @@ type PaystackVerificationData = {
   paid_at?: string | null;
 };
 
+type VerificationResult =
+  | {
+      verified: true;
+      status: "success";
+      orderReference: string;
+      customerEmail: string;
+      emailDeliveryStatus: "not_configured";
+    }
+  | {
+      verified: false;
+      status: "review_required";
+      paymentConfirmed: true;
+      orderReference: string;
+    };
+
 export async function verifyPayment(reference: string) {
   const payment = await prisma.payment.findUnique({
     where: {
       reference,
     },
     include: {
-      order: true,
+      order: {
+        include: {
+          customer: { select: { email: true } },
+        },
+      },
     },
   });
 
@@ -36,12 +55,12 @@ export async function verifyPayment(reference: string) {
       verified: true,
       status: "success",
       orderReference: payment.order.reference,
+      customerEmail: payment.order.customer.email,
+      emailDeliveryStatus: "not_configured" as const,
     };
   }
 
-const response = await paystack.transaction.verify({
-  reference,
-});
+  const response = await paystack.transaction.verify({ reference });
   if (!response.status || !response.data) {
     throw new Error(
       response.message || "Unable to verify transaction with Paystack",
@@ -96,7 +115,7 @@ const response = await paystack.transaction.verify({
     throw new Error("Invalid payment date returned by Paystack");
   }
 
-  await prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction<VerificationResult>(async (tx) => {
     const currentPayment = await tx.payment.findUnique({
       where: {
         id: payment.id,
@@ -110,39 +129,79 @@ const response = await paystack.transaction.verify({
       throw new Error("Payment not found");
     }
 
-    // Protect against repeated verification requests.
+    // Repeated verification of the same paid attempt is idempotent.
     if (
       currentPayment.status === "PAID" &&
       currentPayment.order.status === "PAID"
     ) {
-      return;
+      return {
+        verified: true,
+        status: "success",
+        orderReference: currentPayment.order.reference,
+        customerEmail: payment.order.customer.email,
+        emailDeliveryStatus: "not_configured",
+      };
     }
 
-    await tx.payment.update({
-      where: {
-        id: currentPayment.id,
-      },
-      data: {
-        status: "PAID",
-        paidAt,
-        providerTransactionId:
-          transaction.id !== undefined ? String(transaction.id) : undefined,
-      },
+    // A successful Paystack charge must be recorded even when the order needs
+    // review. Keep already-recorded payment details stable on retries.
+    if (currentPayment.status !== "PAID") {
+      await tx.payment.update({
+        where: { id: currentPayment.id },
+        data: {
+          status: "PAID",
+          paidAt,
+          providerTransactionId:
+            transaction.id !== undefined ? String(transaction.id) : undefined,
+        },
+      });
+    }
+
+    if (currentPayment.order.status === "PENDING") {
+      // Compare-and-set prevents a concurrent cancellation/refund from being
+      // overwritten after the order was read above.
+      const orderUpdate = await tx.order.updateMany({
+        where: { id: currentPayment.orderId, status: "PENDING" },
+        data: { status: "PAID" },
+      });
+
+      if (orderUpdate.count === 1) {
+        return {
+          verified: true,
+          status: "success",
+          orderReference: currentPayment.order.reference,
+          customerEmail: payment.order.customer.email,
+          emailDeliveryStatus: "not_configured",
+        };
+      }
+    }
+
+    const latestOrder = await tx.order.findUnique({
+      where: { id: currentPayment.orderId },
+      select: { status: true },
     });
 
-    await tx.order.update({
-      where: {
-        id: currentPayment.orderId,
-      },
-      data: {
-        status: "PAID",
-      },
-    });
+    // If this same attempt was already recorded and another attempt has since
+    // completed the order, this is an idempotent success. A new successful
+    // charge against an already-paid order needs manual review (possible double
+    // charge), as does any charge for a cancelled or refunded order.
+    if (latestOrder?.status === "PAID" && currentPayment.status === "PAID") {
+      return {
+        verified: true,
+        status: "success",
+        orderReference: currentPayment.order.reference,
+        customerEmail: payment.order.customer.email,
+        emailDeliveryStatus: "not_configured",
+      };
+    }
+
+    return {
+      verified: false,
+      status: "review_required",
+      paymentConfirmed: true,
+      orderReference: currentPayment.order.reference,
+    };
   });
 
-  return {
-    verified: true,
-    status: "success",
-    orderReference: payment.order.reference,
-  };
+  return result;
 }

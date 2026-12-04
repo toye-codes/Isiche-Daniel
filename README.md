@@ -285,7 +285,7 @@ The customer loop preview is implemented; customer original-audio download deliv
 
 Tutorial catalog and detail pages currently use [`featuredTutorials.ts`](./src/features/tutorials/data/featuredTutorials.ts) static fixture data. Tutorial products can be represented in the database and have an admin creation action, but public tutorial routes do not query `Product` rows.
 
-Checkout creates pending local orders and explicitly does not charge users. No Paystack package or server integration is currently implemented.
+Guest checkout creates a pending order, then initializes a Paystack transaction. Paystack returns customers to `/payment/callback`, where the existing verification service confirms transaction status. Payment confirmation is implemented; purchase-link delivery by email is not.
 
 ---
 
@@ -299,6 +299,9 @@ Create a local `.env` or `.env.local` from [`.env.example`](./.env.example). Nev
 |---|---|
 | `DATABASE_URL` | PostgreSQL connection string used by Prisma |
 | `NEXT_PUBLIC_APP_URL` | Public application origin used in site configuration |
+| `PAYMENT_CALLBACK_URL` | Absolute Paystack return URL (`http://localhost:3000/payment/callback` locally; `https://<your-production-domain>/payment/callback` in production) |
+| `PAYSTACK_SECRET_KEY` | Server-only credential used to initialize and verify transactions |
+| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | Paystack public key (not used for server-side verification) |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL used by browser and server auth/storage clients |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key used by browser/server auth clients |
 | `SUPABASE_SECRET_KEY` | Server-only privileged Supabase key |
@@ -307,19 +310,15 @@ Create a local `.env` or `.env.local` from [`.env.example`](./.env.example). Nev
 | `SENDBYTE_API_KEY` | SendByte API credential |
 | `SENDBYTE_FROM_EMAIL` | SendByte sender identity |
 
-The example file also lists:
+The example file also lists Firebase variables and `RESEND_API_KEY`.
 
-- `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY`
-- `PAYSTACK_SECRET_KEY`
-- Firebase variables
-- `RESEND_API_KEY`
-
-Those variables are not evidence of working integrations. The repository source does not currently implement Paystack, Firebase, or Resend business flows.
+Firebase and Resend variables are not evidence of working integrations. The repository source does not currently implement Firebase or Resend business flows.
 
 In particular:
 
 - Supabase secret credentials must remain server-only.
-- Paystack or payment secrets must never be exposed through `NEXT_PUBLIC_*` variables.
+- Paystack secret credentials must never be exposed through `NEXT_PUBLIC_*` variables.
+- Set `PAYMENT_CALLBACK_URL` to the local callback URL during development and to the deployed HTTPS callback URL in the production environment. Restart the app after changing local environment values.
 - Enquiry saving does not require SendByte to succeed; notification delivery is best effort and failures are logged.
 - FFmpeg defaults to `ffmpeg-static` unless `FFMPEG_PATH` is set.
 

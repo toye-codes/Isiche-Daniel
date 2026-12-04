@@ -102,7 +102,7 @@ export function ProductRowActions({ product, prices }: Props) {
         <button className="admin-secondary-button" type="button" disabled={busy} onClick={() => void run(() => publishLoopProduct(product.id))}>Publish</button>
       </>}
       {loop && draft && !uploaded && <>
-        <input ref={fileRef} hidden type="file" accept="audio/wav,audio/mpeg,audio/aiff,audio/flac,audio/mp4,audio/ogg,.wav,.mp3,.aiff,.aif,.flac,.m4a,.ogg" onChange={(event) => { retryWithFile(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
+        <input ref={fileRef} hidden type="file" accept="audio/wav,audio/mpeg,audio/aiff,audio/flac,audio/mp4,video/mp4,audio/ogg,.wav,.mp3,.aiff,.aif,.flac,.m4a,.mp4,.ogg" onChange={(event) => { retryWithFile(event.currentTarget.files?.[0]); event.currentTarget.value = ""; }} />
         <button className="admin-secondary-button" type="button" onClick={() => fileRef.current?.click()}>Retry upload</button>
       </>}
       {(draft || (loop && product.status === "PUBLISHED")) && (

@@ -22,7 +22,7 @@ function normalize(input: LoopProductInput) {
   const audioFormat = input.audioFormat.trim().toUpperCase();
   if (!title || !description || !musicalKey || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Complete the required product details.");
   if (!Number.isInteger(input.bpm) || input.bpm < 1 || input.bpm > 400) throw new Error("BPM must be between 1 and 400.");
-  if (!/^(WAV|MP3|AIFF|AIF|FLAC|M4A|OGG)$/.test(audioFormat)) throw new Error("Choose a supported audio format.");
+  if (!/^(WAV|MP3|AIFF|AIF|FLAC|M4A|MP4|OGG)$/.test(audioFormat)) throw new Error("Choose a supported audio format.");
   if (!Array.isArray(input.prices) || !input.prices.length) throw new Error("At least one price is required.");
   const prices = input.prices.map(({ currency, amount }) => {
     const code = currency.trim().toUpperCase();

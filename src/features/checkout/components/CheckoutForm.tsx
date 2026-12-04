@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import fallbackArtwork from "@/images/hero_image_1.png";
 import { createGuestOrder } from "../actions/create-guest-order";
 import { checkoutFieldLimits } from "../schemas/checkoutSchema";
@@ -19,6 +19,47 @@ function formatMoney(amount: string, currency: string): string {
 
 export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
   const [state, formAction, pending] = useActionState(createGuestOrder, initialState);
+  const [paymentPending, setPaymentPending] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const initializedOrder = useRef<string | null>(null);
+  const submissionLocked = useRef(false);
+
+  const initializePayment = useCallback(async (orderReference: string) => {
+    if (initializedOrder.current === orderReference) return;
+    initializedOrder.current = orderReference;
+    setPaymentPending(true);
+    setPaymentError(null);
+
+    try {
+      const response = await fetch("/api/payments/initialize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderReference }),
+      });
+      const result: { authorizationUrl?: unknown } = await response.json();
+      if (!response.ok || typeof result.authorizationUrl !== "string") {
+        throw new Error("Payment initialization failed");
+      }
+      const authorizationUrl = new URL(result.authorizationUrl);
+      if (authorizationUrl.protocol !== "https:" || authorizationUrl.hostname !== "checkout.paystack.com") {
+        throw new Error("Payment initialization failed");
+      }
+      window.location.assign(authorizationUrl.toString());
+    } catch {
+      initializedOrder.current = null;
+      setPaymentError("We could not start your payment just now. Your order is still pending; please try again.");
+    } finally {
+      setPaymentPending(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (state.status === "success") void initializePayment(state.orderReference);
+  }, [state, initializePayment]);
+
+  useEffect(() => {
+    if (!pending) submissionLocked.current = false;
+  }, [pending]);
 
   if (state.status === "success") {
     return (
@@ -26,13 +67,22 @@ export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
         <p className="eyebrow">Order created</p>
         <h2 className="text-section-heading">You&apos;re ready for the next step.</h2>
         <p className="text-body mt-4 text-muted-foreground">
-          Your order is pending payment. Payment will be the next step when checkout is connected.
-          No payment has been taken.
+          {paymentPending
+            ? "Your order is ready. Connecting you to Paystack…"
+            : paymentError
+              ? "Your order is ready, but payment could not be started."
+              : "Your order is ready. Redirecting you to Paystack…"}
         </p>
         <p className="mt-6 text-small">Order reference</p>
         <p className="mt-1 break-all font-semibold" aria-label="Order reference">{state.orderReference}</p>
         <p className="mt-4 text-small">Order amount</p>
         <p className="mt-1 font-semibold">{formatMoney(state.orderAmount, state.currency)}</p>
+        {paymentError && <p className="form-feedback form-feedback--error mt-4" role="alert">{paymentError}</p>}
+        {paymentError && (
+          <button className="button button-primary mt-6" type="button" disabled={paymentPending} onClick={() => void initializePayment(state.orderReference)}>
+            {paymentPending ? "Connecting to Paystack…" : "Try payment again"}
+          </button>
+        )}
         <Link className="button button-primary mt-7" href="/loopstore">Return to the loop store</Link>
       </section>
     );
@@ -41,7 +91,18 @@ export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
   const errors = state.status === "invalid" ? state.fieldErrors : {};
 
   return (
-    <form action={formAction} className="grid gap-5" aria-busy={pending}>
+    <form
+      action={formAction}
+      className="grid gap-5"
+      aria-busy={pending}
+      onSubmit={(event) => {
+        if (submissionLocked.current) {
+          event.preventDefault();
+          return;
+        }
+        submissionLocked.current = true;
+      }}
+    >
       <input type="hidden" name="productId" value={product.id} />
 
       <div>
@@ -98,7 +159,7 @@ export function CheckoutForm({ product }: { product: CheckoutProductSummary }) {
       {state.status === "error" && <p className="form-feedback form-feedback--error" role="alert">{state.message}</p>}
       {state.status === "invalid" && <p className="form-feedback form-feedback--error" role="alert">{state.message}</p>}
 
-      <button className="button button-primary w-full" type="submit" disabled={pending}>
+      <button className="button button-primary w-full" type="submit" disabled={pending || paymentPending}>
         {pending ? "Creating your order…" : `Continue · ${formatMoney(product.unitPrice, product.currency)}`}
       </button>
       <p className="text-small text-muted-foreground" aria-live="polite">

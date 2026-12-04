@@ -24,7 +24,7 @@ export function useLoopProductForm() {
     if (file.size > MAX_AUDIO_BYTES) return setError("Audio files must be no larger than 50 MB.");
 
     const audioFormat = file.name.split(".").pop()?.toUpperCase() ?? "";
-    if (!/^(WAV|MP3|AIFF|AIF|FLAC|M4A|OGG)$/.test(audioFormat)) return setError("Choose a WAV, MP3, AIFF, FLAC, M4A, or OGG audio file.");
+    if (!/^(WAV|MP3|AIFF|AIF|FLAC|M4A|MP4|OGG)$/.test(audioFormat)) return setError("Choose a WAV, MP3, AIFF, FLAC, M4A, MP4, or OGG audio file.");
     const prices = currencies.map((currency) => ({ currency, amount: String(form.get(`price_${currency}`) ?? "").trim() })).filter((price) => price.amount);
     const input = {
       title: String(form.get("title") ?? "").trim(),

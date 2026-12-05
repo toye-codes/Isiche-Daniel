@@ -6,6 +6,7 @@ interface SendEmailOptions {
   subject: string;
   html: string;
   text?: string;
+  idempotencyKey?: string;
 }
 
 interface SendEmailResult {
@@ -19,6 +20,7 @@ export async function sendEmail({
   subject,
   html,
   text,
+  idempotencyKey,
 }: SendEmailOptions): Promise<SendEmailResult> {
   const from = process.env.SENDBYTE_FROM_EMAIL;
 
@@ -36,18 +38,16 @@ export async function sendEmail({
       subject,
       html,
       text,
+      ...(idempotencyKey ? { idempotency_key: idempotencyKey } : {}),
     });
 
     return { success: true, messageId: id };
-  } catch (error) {
-    console.error("Email sending failed:", error);
+  } catch {
+    console.error("Email sending failed.");
 
     return {
       success: false,
-      error:
-        error instanceof Error
-          ? error.message
-          : "An unexpected email error occurred.",
+      error: "Email delivery failed.",
     };
   }
 }

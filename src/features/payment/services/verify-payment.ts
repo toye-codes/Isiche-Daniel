@@ -1,3 +1,7 @@
+import {
+  deliverOrder,
+  type EmailDeliveryStatus,
+} from "@/features/downloads/services/deliver-order";
 import { prisma } from "@/lib/prisma";
 import { paystack } from "@/lib/paystack/client";
 
@@ -18,7 +22,7 @@ type VerificationResult =
       status: "success";
       orderReference: string;
       customerEmail: string;
-      emailDeliveryStatus: "not_configured";
+      emailDeliveryStatus: EmailDeliveryStatus;
     }
   | {
       verified: false;
@@ -51,12 +55,15 @@ export async function verifyPayment(reference: string) {
 
   // Return immediately if this payment has already been verified.
   if (payment.status === "PAID" && payment.order.status === "PAID") {
+    const delivery = await deliverOrder(payment.orderId);
+
     return {
       verified: true,
       status: "success",
       orderReference: payment.order.reference,
       customerEmail: payment.order.customer.email,
-      emailDeliveryStatus: "not_configured" as const,
+      emailDeliveryStatus:
+        delivery.status === "skipped" ? "failed" : delivery.status,
     };
   }
 
@@ -139,7 +146,7 @@ export async function verifyPayment(reference: string) {
         status: "success",
         orderReference: currentPayment.order.reference,
         customerEmail: payment.order.customer.email,
-        emailDeliveryStatus: "not_configured",
+        emailDeliveryStatus: "pending",
       };
     }
 
@@ -162,7 +169,7 @@ export async function verifyPayment(reference: string) {
       // overwritten after the order was read above.
       const orderUpdate = await tx.order.updateMany({
         where: { id: currentPayment.orderId, status: "PENDING" },
-        data: { status: "PAID" },
+        data: { status: "PAID", paidAt },
       });
 
       if (orderUpdate.count === 1) {
@@ -171,7 +178,7 @@ export async function verifyPayment(reference: string) {
           status: "success",
           orderReference: currentPayment.order.reference,
           customerEmail: payment.order.customer.email,
-          emailDeliveryStatus: "not_configured",
+          emailDeliveryStatus: "pending",
         };
       }
     }
@@ -191,7 +198,7 @@ export async function verifyPayment(reference: string) {
         status: "success",
         orderReference: currentPayment.order.reference,
         customerEmail: payment.order.customer.email,
-        emailDeliveryStatus: "not_configured",
+        emailDeliveryStatus: "pending",
       };
     }
 
@@ -202,6 +209,16 @@ export async function verifyPayment(reference: string) {
       orderReference: currentPayment.order.reference,
     };
   });
+
+  if (result.verified && result.status === "success") {
+    const delivery = await deliverOrder(payment.orderId);
+
+    return {
+      ...result,
+      emailDeliveryStatus:
+        delivery.status === "skipped" ? "failed" : delivery.status,
+    };
+  }
 
   return result;
 }

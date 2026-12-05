@@ -54,7 +54,10 @@ export async function createGuestOrder(
         select: {
           id: true,
           title: true,
+          slug: true,
           type: true,
+          audioDownloadPath: true,
+          audioFormat: true,
           prices: {
             where: { currency: "NGN" },
             select: { amount: true, currency: true },
@@ -72,6 +75,12 @@ export async function createGuestOrder(
       ) {
         return { available: false as const };
       }
+
+      const downloadPathSnapshot = product.audioDownloadPath?.trim() || null;
+      const fileName =
+        downloadPathSnapshot && product.audioFormat
+          ? `${product.slug}.${product.audioFormat.toLowerCase()}`
+          : null;
 
       const customer = await tx.customer.upsert({
         where: { email },
@@ -106,6 +115,8 @@ export async function createGuestOrder(
               unitPrice: new Prisma.Decimal(selectedPrice.amount),
               quantity: 1,
               subtotal: new Prisma.Decimal(selectedPrice.amount),
+              downloadPathSnapshot,
+              fileName,
             },
           },
         },

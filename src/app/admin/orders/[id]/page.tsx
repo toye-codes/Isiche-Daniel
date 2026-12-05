@@ -1,7 +1,12 @@
 import { OrderDetailPage } from "@/features/admin";
 import { requireAdmin } from "@/lib/auth/admin";
 
-export default async function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   await requireAdmin();
-  return <OrderDetailPage />;
+  const { id } = await params;
+  return <OrderDetailPage id={id} />;
 }

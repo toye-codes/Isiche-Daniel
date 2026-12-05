@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
+import { deliverOrder } from "@/features/downloads/services/deliver-order";
 import { prisma } from "@/lib/prisma";
 
 import { toPaystackAmount } from "@/features/payment/utility/to-paystack-amount";
@@ -144,7 +145,7 @@ export async function POST(request: Request) {
       );
     }
 
-    await prisma.$transaction(async (tx) => {
+    const outcome = await prisma.$transaction(async (tx) => {
       const currentPayment = await tx.payment.findUnique({
         where: {
           id: payment.id,
@@ -158,44 +159,66 @@ export async function POST(request: Request) {
         throw new Error("Payment record no longer exists");
       }
 
-      // Prevent duplicate webhook notifications from processing twice.
-      if (currentPayment.status === "PAID") {
-        return;
-      }
-
-      await tx.payment.update({
-        where: {
-          id: currentPayment.id,
-        },
-        data: {
-          status: "PAID",
-          paidAt,
-          providerTransactionId:
-            transaction.id !== undefined ? String(transaction.id) : undefined,
-        },
-      });
-
-      // Never overwrite an order that has already been cancelled or refunded.
-      if (currentPayment.order.status === "PENDING") {
-        await tx.order.update({
+      if (currentPayment.status !== "PAID") {
+        await tx.payment.update({
           where: {
-            id: currentPayment.orderId,
+            id: currentPayment.id,
           },
           data: {
             status: "PAID",
+            paidAt,
+            providerTransactionId:
+              transaction.id !== undefined
+                ? String(transaction.id)
+                : undefined,
           },
         });
-      } else if (currentPayment.order.status !== "PAID") {
+      }
+
+      // Never overwrite an order that has already been cancelled or refunded.
+      if (currentPayment.order.status === "PENDING") {
+        // Compare-and-set so a concurrent notification cannot overwrite the
+        // original payment timestamp once the order has transitioned.
+        await tx.order.updateMany({
+          where: {
+            id: currentPayment.orderId,
+            status: "PENDING",
+          },
+          data: {
+            status: "PAID",
+            paidAt,
+          },
+        });
+      }
+
+      const latestOrder = await tx.order.findUnique({
+        where: { id: currentPayment.orderId },
+        select: { status: true },
+      });
+
+      if (
+        latestOrder?.status !== "PAID" &&
+        currentPayment.order.status !== "PAID"
+      ) {
         console.error(
           "[Paystack Webhook]: Successful payment requires order review",
           {
             paymentReference: currentPayment.reference,
             orderReference: currentPayment.order.reference,
-            orderStatus: currentPayment.order.status,
+            orderStatus: latestOrder?.status ?? currentPayment.order.status,
           },
         );
       }
+
+      return {
+        orderId: currentPayment.orderId,
+        shouldDeliver: latestOrder?.status === "PAID",
+      };
     });
+
+    if (outcome.shouldDeliver) {
+      await deliverOrder(outcome.orderId);
+    }
 
     return NextResponse.json({ received: true });
   } catch (error) {

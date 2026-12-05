@@ -32,6 +32,14 @@ export async function proxy(request: NextRequest) {
   // Refreshes the authentication session if necessary.
   await supabase.auth.getClaims();
 
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/downloads") || pathname.startsWith("/api/downloads")) {
+    supabaseResponse.headers.set("Cache-Control", "no-store, max-age=0");
+    supabaseResponse.headers.set("Pragma", "no-cache");
+    supabaseResponse.headers.set("Referrer-Policy", "no-referrer");
+    supabaseResponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   return supabaseResponse;
 }
 

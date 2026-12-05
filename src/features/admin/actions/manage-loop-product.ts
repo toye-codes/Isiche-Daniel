@@ -14,6 +14,18 @@ type LoopProductInput = {
   prices: { currency: string; amount: string }[];
 };
 
+async function assertProductNotPurchased(productId: string) {
+  const paidItem = await prisma.orderItem.findFirst({
+    where: { productId, order: { status: "PAID" } },
+    select: { order: { select: { reference: true } } },
+  });
+  if (paidItem) {
+    throw new Error(
+      `This product was purchased in paid order ${paidItem.order.reference} and cannot be deleted.`,
+    );
+  }
+}
+
 function normalize(input: LoopProductInput) {
   const title = input.title.trim();
   const slug = input.slug.trim().toLowerCase();
@@ -116,6 +128,7 @@ export async function deleteDraftProduct(productId: string) {
   await requireAdmin();
   const product = await prisma.product.findUnique({ where: { id: productId }, select: { id: true, type: true, status: true, audioDownloadPath: true, thumbnailPath: true } });
   if (!product || product.status !== "DRAFT") throw new Error("Only draft products can be deleted.");
+  await assertProductNotPurchased(product.id);
   if (product.type === "LOOP") {
     const storage = createStorageAdminClient();
     const paths = new Set([loopAudioObjectPath(product.id), product.audioDownloadPath].filter((path): path is string => Boolean(path)));
@@ -149,6 +162,8 @@ export async function deleteLoopProduct(productId: string) {
   if (!product || product.type !== "LOOP") {
     throw new Error("A loop product is required.");
   }
+
+  await assertProductNotPurchased(product.id);
 
   const audioPaths = [...new Set(
     [product.audioDownloadPath, product.audioPreviewPath].filter(

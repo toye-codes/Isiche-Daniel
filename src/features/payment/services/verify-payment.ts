@@ -4,6 +4,8 @@ import {
 } from "@/features/downloads/services/deliver-order";
 import { prisma } from "@/lib/prisma";
 import { paystack } from "@/lib/paystack/client";
+import { createAdminNotificationSafely } from "@/features/notifications/services/prisma-notification-service";
+import { notifyOrderPaid } from "@/features/notifications/services/notification-events";
 
 import { toPaystackAmount } from "../utility/to-paystack-amount";
 
@@ -31,6 +33,11 @@ type VerificationResult =
       orderReference: string;
     };
 
+type VerificationTransactionResult = {
+  result: VerificationResult;
+  orderTransitionedToPaid: boolean;
+};
+
 export async function verifyPayment(reference: string) {
   const payment = await prisma.payment.findUnique({
     where: {
@@ -39,7 +46,7 @@ export async function verifyPayment(reference: string) {
     include: {
       order: {
         include: {
-          customer: { select: { email: true } },
+          customer: { select: { fullName: true, email: true } },
         },
       },
     },
@@ -122,7 +129,7 @@ export async function verifyPayment(reference: string) {
     throw new Error("Invalid payment date returned by Paystack");
   }
 
-  const result = await prisma.$transaction<VerificationResult>(async (tx) => {
+  const outcome = await prisma.$transaction<VerificationTransactionResult>(async (tx) => {
     const currentPayment = await tx.payment.findUnique({
       where: {
         id: payment.id,
@@ -142,11 +149,14 @@ export async function verifyPayment(reference: string) {
       currentPayment.order.status === "PAID"
     ) {
       return {
-        verified: true,
-        status: "success",
-        orderReference: currentPayment.order.reference,
-        customerEmail: payment.order.customer.email,
-        emailDeliveryStatus: "pending",
+        result: {
+          verified: true,
+          status: "success",
+          orderReference: currentPayment.order.reference,
+          customerEmail: payment.order.customer.email,
+          emailDeliveryStatus: "pending",
+        },
+        orderTransitionedToPaid: false,
       };
     }
 
@@ -174,11 +184,14 @@ export async function verifyPayment(reference: string) {
 
       if (orderUpdate.count === 1) {
         return {
-          verified: true,
-          status: "success",
-          orderReference: currentPayment.order.reference,
-          customerEmail: payment.order.customer.email,
-          emailDeliveryStatus: "pending",
+          result: {
+            verified: true,
+            status: "success",
+            orderReference: currentPayment.order.reference,
+            customerEmail: payment.order.customer.email,
+            emailDeliveryStatus: "pending",
+          },
+          orderTransitionedToPaid: true,
         };
       }
     }
@@ -194,21 +207,49 @@ export async function verifyPayment(reference: string) {
     // charge), as does any charge for a cancelled or refunded order.
     if (latestOrder?.status === "PAID" && currentPayment.status === "PAID") {
       return {
-        verified: true,
-        status: "success",
-        orderReference: currentPayment.order.reference,
-        customerEmail: payment.order.customer.email,
-        emailDeliveryStatus: "pending",
+        result: {
+          verified: true,
+          status: "success",
+          orderReference: currentPayment.order.reference,
+          customerEmail: payment.order.customer.email,
+          emailDeliveryStatus: "pending",
+        },
+        orderTransitionedToPaid: false,
       };
     }
 
     return {
-      verified: false,
-      status: "review_required",
-      paymentConfirmed: true,
-      orderReference: currentPayment.order.reference,
+      result: {
+        verified: false,
+        status: "review_required",
+        paymentConfirmed: true,
+        orderReference: currentPayment.order.reference,
+      },
+      orderTransitionedToPaid: false,
     };
   });
+
+  const result = outcome.result;
+  if (outcome.orderTransitionedToPaid) {
+    try {
+      await notifyOrderPaid(
+        {
+          id: payment.orderId,
+          reference: payment.order.reference,
+          customerName: payment.order.customer.fullName,
+          totalAmount: payment.order.totalAmount.toString(),
+          currency: payment.order.currency,
+        },
+        true,
+        createAdminNotificationSafely,
+      );
+    } catch (error) {
+      console.error(
+        "[Payment Verification] Order was paid, but its admin notification failed.",
+        { orderId: payment.orderId, error },
+      );
+    }
+  }
 
   if (result.verified && result.status === "success") {
     const delivery = await deliverOrder(payment.orderId);

@@ -4,6 +4,7 @@ import { AdminUploadProvider } from "@/features/admin/components/uploads/UploadM
 import "./admin.css";
 import "./admin-enquiries.css";
 import "./admin-commerce.css";
+import "./admin-notifications.css";
 import "./admin-security.css";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {

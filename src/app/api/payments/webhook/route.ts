@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 
 import { deliverOrder } from "@/features/downloads/services/deliver-order";
 import { prisma } from "@/lib/prisma";
+import { createAdminNotificationSafely } from "@/features/notifications/services/prisma-notification-service";
+import { notifyOrderPaid } from "@/features/notifications/services/notification-events";
 
 import { toPaystackAmount } from "@/features/payment/utility/to-paystack-amount";
 
@@ -93,7 +95,11 @@ export async function POST(request: Request) {
         reference: transaction.reference,
       },
       include: {
-        order: true,
+        order: {
+          include: {
+            customer: { select: { fullName: true } },
+          },
+        },
       },
     });
 
@@ -175,11 +181,13 @@ export async function POST(request: Request) {
         });
       }
 
+      let orderTransitionedToPaid = false;
+
       // Never overwrite an order that has already been cancelled or refunded.
       if (currentPayment.order.status === "PENDING") {
         // Compare-and-set so a concurrent notification cannot overwrite the
         // original payment timestamp once the order has transitioned.
-        await tx.order.updateMany({
+        const orderUpdate = await tx.order.updateMany({
           where: {
             id: currentPayment.orderId,
             status: "PENDING",
@@ -189,6 +197,7 @@ export async function POST(request: Request) {
             paidAt,
           },
         });
+        orderTransitionedToPaid = orderUpdate.count === 1;
       }
 
       const latestOrder = await tx.order.findUnique({
@@ -213,8 +222,34 @@ export async function POST(request: Request) {
       return {
         orderId: currentPayment.orderId,
         shouldDeliver: latestOrder?.status === "PAID",
+        orderTransitionedToPaid,
+        orderReference: currentPayment.order.reference,
+        customerName: payment.order.customer.fullName,
+        totalAmount: currentPayment.order.totalAmount.toString(),
+        currency: currentPayment.order.currency,
       };
     });
+
+    if (outcome.orderTransitionedToPaid) {
+      try {
+        await notifyOrderPaid(
+          {
+            id: outcome.orderId,
+            reference: outcome.orderReference,
+            customerName: outcome.customerName,
+            totalAmount: outcome.totalAmount,
+            currency: outcome.currency,
+          },
+          true,
+          createAdminNotificationSafely,
+        );
+      } catch (error) {
+        console.error(
+          "[Paystack Webhook] Order was paid, but its admin notification failed.",
+          { orderId: outcome.orderId, error },
+        );
+      }
+    }
 
     if (outcome.shouldDeliver) {
       await deliverOrder(outcome.orderId);

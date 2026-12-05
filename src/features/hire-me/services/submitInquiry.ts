@@ -1,6 +1,11 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
+import { createAdminNotificationSafely } from "@/features/notifications/services/prisma-notification-service";
+import {
+  notifyNewEnquiry,
+  persistThenNotifyBestEffort,
+} from "@/features/notifications/services/notification-events";
 import { validateInquiry } from "../schemas/inquirySchema";
 import {
   engagementTypes,
@@ -126,30 +131,40 @@ export async function submitInquiry(input: unknown): Promise<InquirySubmissionRe
 
   let enquiry;
   try {
-    enquiry = await prisma.enquiry.create({
-      data: {
-        name: values.fullName.trim(),
-        email: values.email.trim(),
-        message: values.description.trim(),
-        engagementType: values.engagementType,
-        phone: values.phone.trim() || null,
-        date: projectDate,
-        location: values.location.trim() || null,
-        budget: values.budget.trim() || null,
+    enquiry = await persistThenNotifyBestEffort(
+      () =>
+        prisma.enquiry.create({
+          data: {
+            name: values.fullName.trim(),
+            email: values.email.trim(),
+            message: values.description.trim(),
+            engagementType: values.engagementType,
+            phone: values.phone.trim() || null,
+            date: projectDate,
+            location: values.location.trim() || null,
+            budget: values.budget.trim() || null,
+          },
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            message: true,
+            engagementType: true,
+            phone: true,
+            date: true,
+            location: true,
+            budget: true,
+            createdAt: true,
+          },
+        }),
+      (saved) => notifyNewEnquiry(saved, createAdminNotificationSafely),
+      (error, saved) => {
+        console.error(
+          "Enquiry saved, but the admin in-app notification failed.",
+          { enquiryId: saved.id, error },
+        );
       },
-      select: {
-        id: true,
-        name: true,
-        email: true,
-        message: true,
-        engagementType: true,
-        phone: true,
-        date: true,
-        location: true,
-        budget: true,
-        createdAt: true,
-      },
-    });
+    );
   } catch (error) {
     console.error("Failed to save project enquiry:", error);
     return {

@@ -53,6 +53,12 @@ enum DeliveryStatus {
   FAILED
 }
 
+enum NotificationType {
+  NEW_ENQUIRY
+  ORDER_PAID
+  DELIVERY_FAILED
+}
+
 // ENQUIRY
 model Enquiry {
   id             String        @id @default(cuid())
@@ -77,6 +83,21 @@ model Admin {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+// ADMIN NOTIFICATIONS
+model Notification {
+  id        String           @id @default(cuid())
+  type      NotificationType
+  title     String
+  message   String           @db.Text
+  href      String
+  eventKey  String           @unique
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+
+  @@index([createdAt(sort: Desc)])
+  @@index([readAt, createdAt(sort: Desc)])
 }
 
 // ARTIST SETTINGS

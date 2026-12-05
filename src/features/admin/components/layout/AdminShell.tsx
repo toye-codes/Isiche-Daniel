@@ -5,6 +5,10 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Bell, Boxes, ClipboardList, House, Mail, Menu, Settings, Users, X } from "lucide-react";
 import { adminNavigation } from "../../constants/navigation";
+import {
+  AdminNotificationBell,
+  NotificationCountProvider,
+} from "./AdminNotificationCount";
 
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -25,7 +29,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const current = adminNavigation.find((item) => item.href === pathname) ?? adminNavigation.find((item) => pathname.startsWith(item.href)) ?? adminNavigation[0];
   if (pathname === "/admin/login") return <div className="admin-app">{children}</div>;
-  return <div className="admin-app">
+  return <NotificationCountProvider pathname={pathname}><div className="admin-app">
     {open && <button className="admin-overlay" aria-label="Close navigation" onClick={() => setOpen(false)} />}
     <aside className={`admin-sidebar${open ? " is-open" : ""}`}>
       <Link href="/admin" className="admin-brand" onClick={() => setOpen(false)}><span className="admin-brand-mark">IS</span><span><strong>Artist studio</strong><small>Administration</small></span></Link>
@@ -36,9 +40,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="admin-topbar">
         <button className="admin-menu-toggle" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>
         <div className="admin-breadcrumb">Workspace <span>/</span> <strong>{current.label}</strong></div>
-        <div className="admin-top-actions"><Link href="/admin/notifications" className="admin-icon-button" aria-label="Notifications"><Bell size={18} /></Link><span className="admin-avatar" aria-label="Administrator">A</span></div>
+        <div className="admin-top-actions"><AdminNotificationBell /><span className="admin-avatar" aria-label="Administrator">A</span></div>
       </header>
       <main className="admin-content">{children}</main>
     </div>
-  </div>;
+  </div></NotificationCountProvider>;
 }

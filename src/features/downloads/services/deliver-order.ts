@@ -1,6 +1,8 @@
 import "server-only";
 
 import type { DeliveryStatus } from "../../../../generated/prisma/enums";
+import { createAdminNotificationSafely } from "@/features/notifications/services/prisma-notification-service";
+import { notifyDeliveryFailed } from "@/features/notifications/services/notification-events";
 import { prisma } from "@/lib/prisma";
 
 import {
@@ -99,8 +101,9 @@ async function finalizeFailure(
   attempt: number,
   safeError: string,
 ): Promise<boolean> {
+  let result: { count: number };
   try {
-    const result = await prisma.orderDelivery.updateMany({
+    result = await prisma.orderDelivery.updateMany({
       where: {
         orderId,
         status: "SENDING",
@@ -111,11 +114,44 @@ async function finalizeFailure(
         error: safeError,
       },
     });
-
-    return result.count === 1;
-  } catch {
+  } catch (error) {
+    console.error("[Order Delivery] Failed to save delivery failure state.", {
+      orderId,
+      attempt,
+      error,
+    });
     return false;
   }
+
+  if (result.count !== 1) return false;
+
+  try {
+    const order = await prisma.order.findUnique({
+      where: { id: orderId },
+      select: { reference: true },
+    });
+
+    if (!order) {
+      console.error(
+        "[Order Delivery] Failed delivery has no corresponding order.",
+        { orderId, attempt },
+      );
+      return true;
+    }
+
+    await notifyDeliveryFailed(
+      { orderId, orderReference: order.reference, attempt },
+      true,
+      createAdminNotificationSafely,
+    );
+  } catch (error) {
+    console.error(
+      "[Order Delivery] Failed to create the admin delivery notification.",
+      { orderId, attempt, error },
+    );
+  }
+
+  return true;
 }
 
 async function finalizeSuccess(input: {

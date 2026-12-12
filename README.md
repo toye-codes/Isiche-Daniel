@@ -2,7 +2,6 @@
 
 Isiche Store is a Next.js application for **Isiche Daniel**, combining a public artist portfolio, professional service enquiries, a guitar tutorial catalog, and a database-backed guitar loop store.
 
-The PRD describes the intended complete digital-commerce platform. The current repository has implemented substantial public, enquiry, product-management, Supabase media, and audio-preview functionality, but payment, paid digital delivery, order administration, customer administration, and several other PRD features remain incomplete.
 
 ## Documentation reference
 

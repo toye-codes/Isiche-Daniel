@@ -25,7 +25,6 @@ export function useTutorialProductForm() {
     try {
       await createTutorialProduct({
         title: String(form.get("title") ?? "").trim(),
-        slug: String(form.get("slug") ?? "").trim().toLowerCase(),
         description: String(form.get("description") ?? "").trim(),
         skillLevel: String(form.get("skillLevel") ?? ""),
         tutorialUrl: String(form.get("tutorialUrl") ?? "").trim(),

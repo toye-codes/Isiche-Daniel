@@ -7,7 +7,6 @@ import { Prisma } from "../../../../generated/prisma/client";
 
 type CreateLoopProductInput = {
   title: string;
-  slug: string;
   description: string;
   bpm: number;
   musicalKey: string;
@@ -26,16 +25,12 @@ export async function createLoopProduct(input: CreateLoopProductInput) {
   }
 
   const title = typeof input.title === "string" ? input.title.trim() : "";
-  const slug = typeof input.slug === "string" ? input.slug.trim().toLowerCase() : "";
   const description = typeof input.description === "string" ? input.description.trim() : "";
 
-  if (!title || !slug || !description) {
-    throw new Error("Title, slug, and description are required.");
+  if (!title || !description) {
+    throw new Error("Title and description are required.");
   }
 
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    throw new Error("Slug must contain lowercase letters, numbers, and single hyphens only.");
-  }
   if (!Number.isInteger(input.bpm) || input.bpm < 1) {
     throw new Error("BPM must be a positive whole number.");
   }
@@ -89,20 +84,27 @@ export async function createLoopProduct(input: CreateLoopProductInput) {
   }
 
   const findMatchingDraft = async () => {
-    const existing = await prisma.product.findUnique({
-      where: { slug },
+    const candidates = await prisma.product.findMany({
+      where: {
+        type: "LOOP",
+        status: "DRAFT",
+        title,
+        description,
+        bpm: input.bpm,
+        musicalKey,
+        audioFormat,
+      },
       include: { prices: true },
+      take: 2,
     });
-    if (!existing) return null;
-    const samePrices = existing.prices.length === normalizedPrices.length && normalizedPrices.every((price) => {
-      const existingPrice = existing.prices.find((item) => item.currency === price.currency);
-      return existingPrice?.amount.equals(price.amount) ?? false;
+    const match = candidates.find((candidate) => {
+      if (candidate.prices.length !== normalizedPrices.length) return false;
+      return normalizedPrices.every((price) => {
+        const existingPrice = candidate.prices.find((item) => item.currency === price.currency);
+        return existingPrice?.amount.equals(price.amount) ?? false;
+      });
     });
-    const sameProduct = existing.type === "LOOP" && existing.status === "DRAFT" && existing.title === title &&
-      existing.description === description && existing.bpm === input.bpm && existing.musicalKey === musicalKey &&
-      existing.audioFormat === audioFormat && samePrices;
-    if (!sameProduct) throw new Error("A product with this slug already exists. Choose a different slug.");
-    return existing.id;
+    return match?.id ?? null;
   };
 
   // Reuse an identical draft if a previous request created it but its response was lost.
@@ -112,35 +114,20 @@ export async function createLoopProduct(input: CreateLoopProductInput) {
     return { productId: existingId };
   }
 
-  let productId: string;
-  try {
-    const product = await prisma.product.create({
-      data: {
-        title,
-        slug,
-        description,
-        type: "LOOP",
-        status: "DRAFT",
-        bpm: input.bpm,
-        musicalKey,
-        audioFormat,
-        prices: { create: normalizedPrices },
-      },
-      select: { id: true },
-    });
-      
-    productId = product.id;
-    
-  } catch (error) {
-    if ((error as { code?: string }).code !== "P2002") throw error;
-    
-    const racedId = await findMatchingDraft();
-    
-    if (!racedId) throw error;
-    
-    productId = racedId;
-  }
+  const product = await prisma.product.create({
+    data: {
+      title,
+      description,
+      type: "LOOP",
+      status: "DRAFT",
+      bpm: input.bpm,
+      musicalKey,
+      audioFormat,
+      prices: { create: normalizedPrices },
+    },
+    select: { id: true },
+  });
 
   revalidatePath("/admin/products");
-  return { productId };
+  return { productId: product.id };
 }

@@ -15,7 +15,6 @@ export async function getCheckoutProduct(productId: string): Promise<CheckoutPro
     where: { ...checkoutProductWhere, id: productId },
     select: {
       id: true,
-      slug: true,
       title: true,
       type: true,
       thumbnailPath: true,
@@ -38,7 +37,6 @@ export async function getCheckoutProduct(productId: string): Promise<CheckoutPro
 
   return {
     id: product.id,
-    slug: product.slug,
     title: product.title,
     productType: product.type,
     artwork: getProductThumbnailPublicUrl(validThumbnailPath) ?? fallbackArtwork,

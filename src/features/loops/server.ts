@@ -1,5 +1,5 @@
 export {
   getPublishedLoops,
-  getPublishedLoopBySlug,
+  getPublishedLoopBySegment,
   getRelatedPublishedLoops,
 } from "./services/loopCatalog";

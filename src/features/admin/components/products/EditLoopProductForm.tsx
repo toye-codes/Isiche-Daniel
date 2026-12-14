@@ -10,7 +10,6 @@ const currencies = ["NGN", "USD", "EUR"] as const;
 type Props = {
   id: string;
   title: string;
-  slug: string;
   description: string;
   bpm: number | null;
   musicalKey: string | null;
@@ -39,7 +38,6 @@ export function EditLoopProductForm({ product }: { product: Props }) {
     try {
       await updateLoopProduct(product.id, {
         title: String(form.get("title") ?? "").trim(),
-        slug: String(form.get("slug") ?? "").trim(),
         description: String(form.get("description") ?? "").trim(),
         bpm: Number(form.get("bpm")),
         musicalKey: String(form.get("musicalKey") ?? "").trim(),
@@ -75,16 +73,6 @@ export function EditLoopProductForm({ product }: { product: Props }) {
               required
               maxLength={160}
               defaultValue={product.title}
-            />
-          </label>
-          <label>
-            URL slug
-            <input
-              name="slug"
-              required
-              maxLength={180}
-              pattern="[a-z0-9]+(-[a-z0-9]+)*"
-              defaultValue={product.slug}
             />
           </label>
           <label className="admin-full-width">

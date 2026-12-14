@@ -7,7 +7,6 @@ import { prisma } from "../../../lib/prisma";
 
 type CreateTutorialProductInput = {
   title: string;
-  slug: string;
   description: string;
   skillLevel: string;
   tutorialUrl: string;
@@ -19,12 +18,10 @@ export async function createTutorialProduct(input: CreateTutorialProductInput) {
   if (!input || typeof input !== "object") throw new Error("Tutorial details are required.");
 
   const title = typeof input.title === "string" ? input.title.trim() : "";
-  const slug = typeof input.slug === "string" ? input.slug.trim().toLowerCase() : "";
   const description = typeof input.description === "string" ? input.description.trim() : "";
   const skillLevel = typeof input.skillLevel === "string" ? input.skillLevel.trim().toUpperCase() : "";
   const tutorialUrl = typeof input.tutorialUrl === "string" ? input.tutorialUrl.trim() : "";
-  if (!title || !slug || !description) throw new Error("Title, slug, and description are required.");
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Slug must contain lowercase letters, numbers, and single hyphens only.");
+  if (!title || !description) throw new Error("Title and description are required.");
   if (!(["BEGINNER", "INTERMEDIATE", "ADVANCED"] as const).includes(skillLevel as "BEGINNER" | "INTERMEDIATE" | "ADVANCED")) {
     throw new Error("Choose a valid tutorial skill level.");
   }
@@ -53,23 +50,17 @@ export async function createTutorialProduct(input: CreateTutorialProductInput) {
   });
   if (new Set(prices.map((price) => price.currency)).size !== prices.length) throw new Error("Each currency can only be added once.");
 
-  try {
-    await prisma.product.create({
-      data: {
-        title,
-        slug,
-        description,
-        type: "TUTORIAL",
-        status: "DRAFT",
-        skillLevel,
-        tutorialUrl: tutorialUrl || null,
-        prices: { create: prices },
-      },
-    });
-  } catch (error) {
-    if ((error as { code?: string }).code === "P2002") throw new Error("A product with this slug already exists. Choose a different slug.");
-    throw error;
-  }
+  await prisma.product.create({
+    data: {
+      title,
+      description,
+      type: "TUTORIAL",
+      status: "DRAFT",
+      skillLevel,
+      tutorialUrl: tutorialUrl || null,
+      prices: { create: prices },
+    },
+  });
   revalidatePath("/admin/products");
   return { success: true };
 }

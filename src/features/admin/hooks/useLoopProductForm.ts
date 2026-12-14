@@ -28,7 +28,6 @@ export function useLoopProductForm() {
     const prices = currencies.map((currency) => ({ currency, amount: String(form.get(`price_${currency}`) ?? "").trim() })).filter((price) => price.amount);
     const input = {
       title: String(form.get("title") ?? "").trim(),
-      slug: String(form.get("slug") ?? "").trim().toLowerCase(),
       description: String(form.get("description") ?? "").trim(),
       bpm: Number(form.get("bpm")),
       musicalKey: String(form.get("musicalKey") ?? "").trim(),

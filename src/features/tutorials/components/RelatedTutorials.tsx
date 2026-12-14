@@ -3,8 +3,8 @@
 import { TutorialCard } from "./TutorialCard";
 import { useRelatedTutorials } from "../hooks/useRelatedTutorials";
 
-export function RelatedTutorials({ currentSlug }: { currentSlug: string }) {
-  const tutorials = useRelatedTutorials(currentSlug);
+export function RelatedTutorials({ currentId }: { currentId: string }) {
+  const tutorials = useRelatedTutorials(currentId);
 
   if (tutorials.length === 0) return null;
 

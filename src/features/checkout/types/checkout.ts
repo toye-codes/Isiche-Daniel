@@ -13,7 +13,6 @@ export type CheckoutActionState =
 
 export type CheckoutProductSummary = {
   id: string;
-  slug: string;
   title: string;
   productType: "LOOP";
   artwork: import("next/image").ImageProps["src"];

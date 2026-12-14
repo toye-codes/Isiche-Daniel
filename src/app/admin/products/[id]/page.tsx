@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   }
 
   return <ProductEditorPage id={id} product={{
-    id: product.id, type: product.type, title: product.title, slug: product.slug,
+    id: product.id, type: product.type, title: product.title,
     description: product.description, bpm: product.bpm, musicalKey: product.musicalKey,
     audioFormat: product.audioFormat, prices: product.prices.map(({ currency, amount }) => ({ currency, amount: amount.toString() })),
     thumbnailUrl: product.type === "LOOP" ? getProductThumbnailPublicUrl(product.thumbnailPath) : null,

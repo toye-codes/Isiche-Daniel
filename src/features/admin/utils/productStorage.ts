@@ -2,7 +2,6 @@ export type AdminProduct = {
   id: string;
   type: "LOOP" | "TUTORIAL";
   title: string;
-  slug: string;
   price: number;
   duration: string;
   description: string;

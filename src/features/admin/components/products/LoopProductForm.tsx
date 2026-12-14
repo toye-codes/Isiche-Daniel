@@ -14,7 +14,6 @@ export function LoopProductForm() {
     <form onSubmit={handleSubmit} className="admin-panel admin-form">
       <div className="admin-form-grid">
         <label>Product title<input name="title" required maxLength={160} autoComplete="off" /></label>
-        <label>URL slug<input name="slug" required maxLength={180} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="midnight-signal" autoComplete="off" /></label>
         <label className="admin-full-width">Description<textarea name="description" rows={4} required maxLength={5000} /></label>
         <ProductThumbnailUpload onChange={setThumbnailFile} />
         <label>BPM<input name="bpm" type="number" min="1" max="400" step="1" required /></label>

@@ -25,7 +25,6 @@ import { saveLoopThumbnail } from "../../actions/save-loop-thumbnail";
 
 export type LoopProductSubmission = {
   title: string;
-  slug: string;
   description: string;
   bpm: number;
   musicalKey: string;

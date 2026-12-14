@@ -124,9 +124,9 @@ Prisma `Decimal` values must be converted to strings or numbers before crossing 
 | `/artist-corner` | Implemented artist feature page with some fixture/placeholder visual content |
 | `/hire-me` | Implemented inquiry form and server-side enquiry persistence |
 | `/loopstore` | Published `LOOP` products loaded from PostgreSQL |
-| `/loopstore/[slug]` | Published loop details and related loops |
+| `/loopstore/[product]` | Published loop details and related loops (`<name>-<id-suffix>` segment) |
 | `/tutorials` | Static fixture tutorial catalog |
-| `/tutorials/[slug]` | Static fixture tutorial details |
+| `/tutorials/[product]` | Static fixture tutorial details (`<name>-<id-suffix>` segment) |
 | `/checkout?productId=<id>` | Guest checkout form for a published NGN loop; creates a pending order |
 
 The PRD also specifies separate About, payment status, download access, privacy, terms, and licensing routes. They are not implemented as confirmed public application routes.

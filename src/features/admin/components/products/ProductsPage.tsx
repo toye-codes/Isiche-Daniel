@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { buildProductSegment } from "@/lib/product-url";
 import { AdminPageHeader } from "../shared/AdminPageHeader";
 import { ProductRowActions } from "./ProductRowActions";
 
@@ -73,7 +74,7 @@ export async function ProductsPage() {
                     <strong>{product.title}</strong>
 
                     <small>
-                      /{product.slug} · {detail}
+                      /{buildProductSegment(product.title, product.id)} · {detail}
                     </small>
 
                     <small>

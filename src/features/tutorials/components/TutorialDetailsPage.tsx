@@ -33,7 +33,7 @@ export function TutorialDetailsPage({ tutorial }: { tutorial: Tutorial }) {
           <article><h2 className="text-subheading">Is This Tutorial for You?</h2><p className="text-body mt-4 text-muted-foreground">This tutorial is marked for {tutorial.skillLevel.toLowerCase()} players.</p></article>
         </div>
       </section>
-      <RelatedTutorials currentSlug={tutorial.slug} />
+      <RelatedTutorials currentId={tutorial.id} />
       <div className="site-container py-8"><Link href="/tutorials" className="text-link"><ArrowLeft aria-hidden="true" size={16} /> All tutorials</Link></div>
     </main>
   );

@@ -14,7 +14,6 @@ export function TutorialProductForm() {
     <form onSubmit={handleSubmit} className="admin-panel admin-form">
       <div className="admin-form-grid">
         <label>Tutorial title<input name="title" required maxLength={160} autoComplete="off" /></label>
-        <label>URL slug<input name="slug" required maxLength={180} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="modern-blues-guitar" autoComplete="off" /></label>
         <label className="admin-full-width">Description<textarea name="description" rows={4} required maxLength={5000} /></label>
         <label>Skill level<select name="skillLevel" required defaultValue=""><option value="" disabled>Select a level</option><option value="BEGINNER">Beginner</option><option value="INTERMEDIATE">Intermediate</option><option value="ADVANCED">Advanced</option></select></label>
         <label>Tutorial URL<input name="tutorialUrl" type="url" placeholder="https://…" /></label>

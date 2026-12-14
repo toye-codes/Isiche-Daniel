@@ -216,7 +216,7 @@ Clicking a product should navigate to its dedicated details page.
 
 Suggested route:
 
-`/loopstore/[slug]`
+`/loopstore/[product]`
 
 ---
 

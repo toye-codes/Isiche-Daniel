@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { Prisma } from "../../../../generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { slugifyProductName } from "@/lib/product-url";
 import {
   normalizeCheckoutEmail,
   normalizeCheckoutPhone,
@@ -54,7 +55,6 @@ export async function createGuestOrder(
         select: {
           id: true,
           title: true,
-          slug: true,
           type: true,
           audioDownloadPath: true,
           audioFormat: true,
@@ -79,7 +79,7 @@ export async function createGuestOrder(
       const downloadPathSnapshot = product.audioDownloadPath?.trim() || null;
       const fileName =
         downloadPathSnapshot && product.audioFormat
-          ? `${product.slug}.${product.audioFormat.toLowerCase()}`
+          ? `${slugifyProductName(product.title)}.${product.audioFormat.toLowerCase()}`
           : null;
 
       const customer = await tx.customer.upsert({

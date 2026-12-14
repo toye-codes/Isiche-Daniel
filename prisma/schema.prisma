@@ -115,7 +115,6 @@ model ArtistSettings {
 model Product {
   id          String @id @default(cuid())
   title       String
-  slug        String @unique
   description String @db.Text
 
   type   ProductType

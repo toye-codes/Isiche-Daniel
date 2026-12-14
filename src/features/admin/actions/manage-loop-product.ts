@@ -6,10 +6,11 @@ import { requireAdmin } from "../../../lib/auth/admin";
 import { loopAudioObjectPath, loopPreviewObjectPath, PRODUCT_MEDIA_BUCKET } from "../../../lib/supabase/storage";
 import { createStorageAdminClient } from "../../../lib/supabase/privelege";
 import { Prisma } from "../../../../generated/prisma/client";
+import { buildProductPath } from "@/lib/product-url";
 import { deleteProductThumbnail, uploadProductThumbnail } from "../utils/product-thumbnail-storage";
 
 type LoopProductInput = {
-  title: string; slug: string; description: string; bpm: number;
+  title: string; description: string; bpm: number;
   musicalKey: string; audioFormat: string;
   prices: { currency: string; amount: string }[];
 };
@@ -28,11 +29,10 @@ async function assertProductNotPurchased(productId: string) {
 
 function normalize(input: LoopProductInput) {
   const title = input.title.trim();
-  const slug = input.slug.trim().toLowerCase();
   const description = input.description.trim();
   const musicalKey = input.musicalKey.trim();
   const audioFormat = input.audioFormat.trim().toUpperCase();
-  if (!title || !description || !musicalKey || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error("Complete the required product details.");
+  if (!title || !description || !musicalKey) throw new Error("Complete the required product details.");
   if (!Number.isInteger(input.bpm) || input.bpm < 1 || input.bpm > 400) throw new Error("BPM must be between 1 and 400.");
   if (!/^(WAV|MP3|AIFF|AIF|FLAC|M4A|MP4|OGG)$/.test(audioFormat)) throw new Error("Choose a supported audio format.");
   if (!Array.isArray(input.prices) || !input.prices.length) throw new Error("At least one price is required.");
@@ -43,7 +43,7 @@ function normalize(input: LoopProductInput) {
     return { currency: code, amount: value };
   });
   if (new Set(prices.map(({ currency }) => currency)).size !== prices.length) throw new Error("Each currency can only be added once.");
-  return { title, slug, description, bpm: input.bpm, musicalKey, audioFormat, prices };
+  return { title, description, bpm: input.bpm, musicalKey, audioFormat, prices };
 }
 
 export async function updateLoopProduct(productId: string, input: LoopProductInput, thumbnailFile?: File | null) {
@@ -55,7 +55,7 @@ export async function updateLoopProduct(productId: string, input: LoopProductInp
   if (thumbnailFile) newThumbnailPath = await uploadProductThumbnail(thumbnailFile, product.id);
   try {
     await prisma.product.update({ where: { id: productId }, data: {
-      title: data.title, slug: data.slug, description: data.description, bpm: data.bpm,
+      title: data.title, description: data.description, bpm: data.bpm,
       musicalKey: data.musicalKey, audioFormat: data.audioFormat,
       ...(newThumbnailPath ? { thumbnailPath: newThumbnailPath } : {}),
       prices: { deleteMany: {}, create: data.prices },
@@ -261,7 +261,7 @@ export async function approveLoopPreview(productId: string) {
 
   const product = await prisma.product.findUnique({
     where: { id: normalizedProductId },
-    select: { id: true, slug: true, type: true, status: true, audioPreviewPath: true, audioPreviewApprovedAt: true },
+    select: { id: true, title: true, type: true, status: true, audioPreviewPath: true, audioPreviewApprovedAt: true },
   });
   const isPublishedRecovery =
     isTest4Recovery &&
@@ -299,7 +299,7 @@ export async function approveLoopPreview(productId: string) {
   revalidatePath("/admin/products");
   if (isPublishedRecovery) {
     revalidatePath("/loopstore");
-    revalidatePath(`/loopstore/${product.slug}`);
+    revalidatePath(buildProductPath("loop", product.title, product.id));
     revalidatePath("/");
   }
   return { approvedAt: approvedAt.toISOString() };

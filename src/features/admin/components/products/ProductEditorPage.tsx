@@ -14,7 +14,6 @@ type EditableProduct = {
   id: string;
   type: "LOOP" | "TUTORIAL";
   title: string;
-  slug: string;
   description: string;
   bpm: number | null;
   musicalKey: string | null;

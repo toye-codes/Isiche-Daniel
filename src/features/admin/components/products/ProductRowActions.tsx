@@ -8,7 +8,7 @@ import { useAdminUploadManager, type LoopProductSubmission } from "../uploads/Up
 import { MAX_AUDIO_BYTES } from "../../../audio-processing/audio-validation";
 
 type Props = {
-  product: { id: string; type: "LOOP" | "TUTORIAL"; status: "DRAFT" | "PUBLISHED" | "ARCHIVED"; title: string; slug: string; description: string; bpm: number | null; musicalKey: string | null; audioFormat: string | null; audioDownloadPath: string | null; audioPreviewPath: string | null; audioPreviewApprovedAt: Date | null; previewReadyForApproval: boolean };
+  product: { id: string; type: "LOOP" | "TUTORIAL"; status: "DRAFT" | "PUBLISHED" | "ARCHIVED"; title: string; description: string; bpm: number | null; musicalKey: string | null; audioFormat: string | null; audioDownloadPath: string | null; audioPreviewPath: string | null; audioPreviewApprovedAt: Date | null; previewReadyForApproval: boolean };
   prices: { currency: string; amount: string }[];
 };
 
@@ -48,7 +48,7 @@ export function ProductRowActions({ product, prices }: Props) {
     if (!file || !loop) return;
     if (file.size > MAX_AUDIO_BYTES) { setError("Audio files must be no larger than 50 MB."); return; }
     const input: LoopProductSubmission = {
-      title: product.title, slug: product.slug, description: product.description,
+      title: product.title, description: product.description,
       bpm: product.bpm ?? 1, musicalKey: product.musicalKey ?? "", audioFormat: file.name.split(".").pop()?.toUpperCase() ?? product.audioFormat ?? "WAV", prices,
     };
     if (!startUpload(input, file, product.id)) setError("Finish or dismiss the current upload before starting another.");

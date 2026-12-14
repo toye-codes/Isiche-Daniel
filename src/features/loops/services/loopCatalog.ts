@@ -3,14 +3,15 @@ import "server-only";
 import fallbackArtwork from "@/images/hero_image_1.png";
 import { prisma } from "@/lib/prisma";
 import { loopPreviewObjectPath } from "@/lib/supabase/storage";
+import { extractProductIdSuffix, productSegmentMatches, slugifyProductName } from "@/lib/product-url";
 import { getProductThumbnailPublicUrl } from "@/features/admin/utils/product-thumbnail-storage";
 import type { LoopArtworkTone, LoopProduct } from "../types/loop";
 
 const publishedLoopWhere = { type: "LOOP" as const, status: "PUBLISHED" as const };
 const featuredTones: LoopArtworkTone[] = ["dark", "light", "copper"];
 
-function toneForSlug(slug: string): LoopArtworkTone {
-  const hash = [...slug].reduce((value, character) => value + character.charCodeAt(0), 0);
+function toneForName(name: string): LoopArtworkTone {
+  const hash = [...name].reduce((value, character) => value + character.charCodeAt(0), 0);
   return featuredTones[hash % featuredTones.length];
 }
 
@@ -23,7 +24,6 @@ function formatDuration(seconds: number | null): string {
 
 function toLoopProduct(product: {
   id: string;
-  slug: string;
   title: string;
   description: string;
   bpm: number | null;
@@ -44,7 +44,6 @@ function toLoopProduct(product: {
 
   return {
     id: product.id,
-    slug: product.slug,
     title: product.title,
     description: product.description,
     bpm: product.bpm,
@@ -56,13 +55,12 @@ function toLoopProduct(product: {
     previewAvailable:
       product.audioPreviewApprovedAt !== null &&
       product.audioPreviewPath === loopPreviewObjectPath(product.id),
-    artworkTone: toneForSlug(product.slug),
+    artworkTone: toneForName(slugifyProductName(product.title)),
   };
 }
 
 const loopCatalogSelect = {
   id: true,
-  slug: true,
   title: true,
   description: true,
   bpm: true,
@@ -89,12 +87,20 @@ export async function getPublishedLoops(take?: number): Promise<LoopProduct[]> {
   return products.map(toLoopProduct);
 }
 
-export async function getPublishedLoopBySlug(slug: string): Promise<LoopProduct | null> {
-  const product = await prisma.product.findFirst({
-    where: { ...publishedLoopWhere, slug },
+export async function getPublishedLoopBySegment(segment: string): Promise<LoopProduct | null> {
+  const suffix = extractProductIdSuffix(segment);
+  if (!suffix) return null;
+
+  const candidates = await prisma.product.findMany({
+    where: { ...publishedLoopWhere, id: { endsWith: suffix } },
     select: loopCatalogSelect,
   });
-  return product ? toLoopProduct(product) : null;
+  if (candidates.length === 0) return null;
+
+  const match =
+    candidates.find((product) => productSegmentMatches(segment, product.title, product.id)) ??
+    (candidates.length === 1 ? candidates[0] : null);
+  return match ? toLoopProduct(match) : null;
 }
 
 export async function getRelatedPublishedLoops(productId: string, take = 3): Promise<LoopProduct[]> {

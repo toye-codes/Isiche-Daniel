@@ -19,57 +19,153 @@ export function SiteFooter({
   socialLinks: SocialLink[];
 }) {
   const reduce = useReducedMotion();
+
   const col: Variants = {
     hidden: { opacity: 0, y: 18 },
-    show: (i: number) => ({ opacity: 1, y: 0, transition: { duration: motionDuration.editorial, delay: i * 0.1, ease: easeSmooth } }),
+    show: (i: number) => ({
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: motionDuration.editorial,
+        delay: i * 0.1,
+        ease: easeSmooth,
+      },
+    }),
   };
 
   return (
-    <footer className="site-footer" data-theme="dark">
-      <div className="site-container">
-        <div className="site-footer__main">
-          <motion.div className="site-footer__brand-column" variants={col} initial={reduce ? false : "hidden"} whileInView={reduce ? undefined : "show"} viewport={{ once: true, amount: 0.2 }} custom={0}>
-            <Link className="footer-brand" href="/" aria-label={`${artistName}, home`}>
-              <span className="footer-brand__mark" aria-hidden="true">
-                <svg viewBox="0 0 40 40" focusable="false">
-                  <path d="M12 8v16.5a4.5 4.5 0 1 1-3-4.2V8h3Zm9 0v16.5a4.5 4.5 0 1 1-3-4.2V8h3Zm9 0v16.5a4.5 4.5 0 1 1-3-4.2V8h3Z" fill="currentColor" />
+    <footer className="relative isolate overflow-hidden bg-[#75472F] text-[#FAFAF8]">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 gap-14 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.8fr] lg:gap-20 lg:py-20">
+          {/* Brand column */}
+          <motion.div
+            variants={col}
+            initial={reduce ? false : "hidden"}
+            whileInView={reduce ? undefined : "show"}
+            viewport={{ once: true, amount: 0.2 }}
+            custom={0}>
+            <Link
+              className="inline-flex items-center gap-4 text-xl font-bold text-[#FAFAF8] transition-colors duration-200 hover:text-[#111111]"
+              href="/"
+              aria-label={`${artistName}, home`}>
+              <span
+                className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/50 text-[#FAFAF8]"
+                aria-hidden="true">
+                <svg viewBox="0 0 40 40" className="h-8 w-8" focusable="false">
+                  <path
+                    d="M12 8v16.5a4.5 4.5 0 1 1-3-4.2V8h3Zm9 0v16.5a4.5 4.5 0 1 1-3-4.2V8h3Zm9 0v16.5a4.5 4.5 0 1 1-3-4.2V8h3Z"
+                    fill="currentColor"
+                  />
                 </svg>
               </span>
+
               <span>{artistName}</span>
             </Link>
-            <p className="site-footer__description">{siteConfig.shortDescription}</p>
+
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">
+              {siteConfig.shortDescription}
+            </p>
           </motion.div>
 
-          <motion.div className="site-footer__column" variants={col} initial={reduce ? false : "hidden"} whileInView={reduce ? undefined : "show"} viewport={{ once: true, amount: 0.2 }} custom={1}>
-            <h2 className="site-footer__heading">Explore</h2>
+          {/* Explore column */}
+          <motion.div
+            variants={col}
+            initial={reduce ? false : "hidden"}
+            whileInView={reduce ? undefined : "show"}
+            viewport={{ once: true, amount: 0.2 }}
+            custom={1}>
+            <h2 className="mb-8 text-xs font-bold uppercase tracking-[0.16em] text-white/80">
+              Explore
+            </h2>
+
             <nav aria-label="Footer navigation">
-              <ul className="site-footer__link-list">
+              <ul className="flex flex-col gap-6">
                 {siteNavigation.map((item) => (
-                  <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
+                  <li key={item.href}>
+                    <Link
+                      className="text-sm text-[#FAFAF8] transition-colors duration-200 hover:text-[#111111] sm:text-base"
+                      href={item.href}>
+                      {item.label}
+                    </Link>
+                  </li>
                 ))}
               </ul>
             </nav>
           </motion.div>
 
-          <motion.div className="site-footer__column" variants={col} initial={reduce ? false : "hidden"} whileInView={reduce ? undefined : "show"} viewport={{ once: true, amount: 0.2 }} custom={2}>
-            <h2 className="site-footer__heading">Around the web</h2>
-            <ul className="site-footer__link-list">
+          {/* Around the web column */}
+          <motion.div
+            variants={col}
+            initial={reduce ? false : "hidden"}
+            whileInView={reduce ? undefined : "show"}
+            viewport={{ once: true, amount: 0.2 }}
+            custom={2}>
+            <h2 className="mb-8 text-xs font-bold uppercase tracking-[0.16em] text-white/80">
+              Around the web
+            </h2>
+
+            <ul className="flex flex-col gap-6">
               {socialLinks.map((item) => (
                 <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noreferrer">{item.label} <ArrowUpRight aria-hidden="true" size={14} /></a>
+                  <a
+                    className="inline-flex items-center gap-1 text-sm text-[#FAFAF8] transition-colors duration-200 hover:text-[#111111] sm:text-base"
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer">
+                    {item.label}
+                    <ArrowUpRight aria-hidden="true" size={14} />
+                  </a>
                 </li>
               ))}
-              {contactEmail && <li><a href={`mailto:${contactEmail}`}>Email the studio <ArrowUpRight aria-hidden="true" size={14} /></a></li>}
+
+              {contactEmail && (
+                <li>
+                  <a
+                    className="inline-flex items-center gap-1 text-sm text-[#FAFAF8] transition-colors duration-200 hover:text-[#111111] sm:text-base"
+                    href={`mailto:${contactEmail}`}>
+                    Email the studio
+                    <ArrowUpRight aria-hidden="true" size={14} />
+                  </a>
+                </li>
+              )}
             </ul>
-            <p className="site-footer__social-note">TikTok link is temporary — replace it with the artist profile URL.</p>
-            <Link className="site-footer__contact" href="/hire-me">Contact / Hire Me <ArrowRight aria-hidden="true" size={14} /></Link>
+
+            <p className="mt-7 max-w-sm text-xs leading-relaxed text-white/75">
+              TikTok link is temporary — replace it with the artist profile URL.
+            </p>
+
+            <Link
+              className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#FAFAF8] transition-colors duration-200 hover:text-[#111111]"
+              href="/hire-me">
+              Contact / Hire Me
+              <ArrowRight aria-hidden="true" size={14} />
+            </Link>
           </motion.div>
         </div>
 
-        <motion.div className="site-footer__bottom" initial={reduce ? false : { opacity: 0 }} whileInView={reduce ? undefined : { opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: motionDuration.editorial, delay: 0.2, ease: easeSmooth }}>
-          <span>© {new Date().getFullYear()} {artistName}</span>
-          <span className="site-footer__bottom-note">Made for the love of sound.</span>
-          <Link href="/" className="site-footer__back-top">Back to top <ArrowUp aria-hidden="true" size={14} /></Link>
+        {/* Footer bottom */}
+        <motion.div
+          className="flex flex-col gap-5 border-t border-white/30 py-6 text-xs text-white/80 sm:flex-row sm:items-center sm:justify-between"
+          initial={reduce ? false : { opacity: 0 }}
+          whileInView={reduce ? undefined : { opacity: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{
+            duration: motionDuration.editorial,
+            delay: 0.2,
+            ease: easeSmooth,
+          }}>
+          <span>
+            © {new Date().getFullYear()} {artistName}
+          </span>
+
+          <span className="sm:text-center">Made for the love of sound.</span>
+
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 font-semibold text-[#FAFAF8] transition-colors duration-200 hover:text-[#111111]">
+            Back to top
+            <ArrowUp aria-hidden="true" size={14} />
+          </Link>
         </motion.div>
       </div>
     </footer>

@@ -12,44 +12,88 @@ type LoopCardProps = { product: LoopProduct };
 
 export function LoopCard({ product }: LoopCardProps) {
   const href = buildProductPath("loop", product.title, product.id);
+
   return (
-    <article className="loop-card">
+    <article className="overflow-hidden border border-[#E5E2DD] bg-[#FFFFFF] text-[#111111] rounded-lg">
       <Link
-        className={`loop-card__artwork loop-card__artwork--${product.artworkTone}`}
+        className={`relative block aspect-[4/3] overflow-hidden bg-[#F2F1EE]`}
         href={href}
-        aria-label={`View ${product.title}`}
-      >
+        aria-label={`View ${product.title}`}>
         <Image
           src={product.artwork}
           alt=""
           fill
           unoptimized={typeof product.artwork === "string"}
           sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 28vw"
-          className="loop-card__image"
+          className="object-cover rounded-lg"
         />
-        <span className="artwork-index">GUITAR LOOP&nbsp; / &nbsp;{product.id.slice(-3)}</span>
-          <span className="loop-card__format">{product.format ?? "—"}</span>
+
+        <span className="absolute left-4 top-4 bg-[#FAFAF8] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111111]">
+          GUITAR LOOP&nbsp; / &nbsp;{product.id.slice(-3)}
+        </span>
+
+        <span className="absolute right-4 top-4 bg-[#FAFAF8] px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#111111]">
+          {product.format ?? "—"}
+        </span>
       </Link>
 
-      <div className="loop-card__content">
-        <div className="loop-card__title-row">
-          <div>
-            <p className="eyebrow loop-card__eyebrow">Guitar loop</p>
-            <h3 className="text-subheading loop-card__title">{product.title}</h3>
+      <div className="p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B66A3C]">
+              Guitar loop
+            </p>
+
+            <h3 className="font-display text-lg leading-none text-[#111111] sm:text-3xl">
+              {product.title}
+            </h3>
           </div>
-          <p className="loop-card__price">{formatLoopPrice(product.price)}</p>
+
+          <p className="shrink-0 pt-1 text-lg font-bold text-[#111111] sm:text-xl">
+            {formatLoopPrice(product.price)}
+          </p>
         </div>
 
-        <dl className="loop-card__metadata" aria-label="Loop details">
-          <div><dt>BPM</dt><dd>{product.bpm ?? "—"}</dd></div>
-          <div><dt>Key</dt><dd>{product.key ?? "—"}</dd></div>
-          <div><dt>Length</dt><dd>{product.duration}</dd></div>
+        <dl
+          className="mt-6 grid grid-cols-3 gap-3 border-b border-[#E5E2DD] pb-5"
+          aria-label="Loop details">
+          <div>
+            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#77736F]">
+              BPM
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-[#111111]">
+              {product.bpm ?? "—"}
+            </dd>
+          </div>
+
+          <div>
+            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#77736F]">
+              Key
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-[#111111]">
+              {product.key ?? "—"}
+            </dd>
+          </div>
+
+          <div>
+            <dt className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#77736F]">
+              Length
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-[#111111]">
+              {product.duration}
+            </dd>
+          </div>
         </dl>
 
-        <LoopPreviewPlayer product={product} />
+        <div className="border-b border-[#E5E2DD] py-3">
+          <LoopPreviewPlayer product={product} />
+        </div>
 
-        <Link className="button button-primary loop-card__cta" href={href}>
-          Get this loop <ArrowUpRight aria-hidden="true" size={16} />
+        <Link href={href}>
+          <span className="mt-5 flex justify-center w-full items-center gap-3 bg-[#111111] px-6 py-4 text-sm text-center font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gray-600">
+            Get this loop
+            <ArrowUpRight aria-hidden="true" size={18} />
+          </span>
         </Link>
       </div>
     </article>

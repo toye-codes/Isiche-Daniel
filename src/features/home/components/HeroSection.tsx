@@ -9,10 +9,7 @@ import { useEffect, useState } from "react";
 import dark_theme_background from "@/images/profile/dark_themed_background.jpeg";
 import isiche_daniel_dark_background_guitar from "@/images/profile/isiche_daniel_dark_background_guitar.jpeg";
 import isiche_daniel_white_background from "@/images/profile/isiche_daniel_white_background.jpeg";
-// import heroImage1 from "@/images/hero_image_1.png";
-// import heroImage2 from "@/images/hero_image_2.png";
-// import heroImage3 from "@/images/hero_image_3.png";
-// import heroImage4 from "@/images/hero_image_4.png";
+
 
 import { easeSmooth, motionDuration } from "@/components/motion/reveal";
 
@@ -76,7 +73,7 @@ export default function HeroSection({
       </div>
 
       {/* MAIN HERO */}
-      <div className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 py-28 sm:px-8 sm:py-32 lg:min-h-screen lg:grid-cols-2 lg:gap-10 lg:px-12 lg:py-12">
+      <div className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-12 px-5 py-10 sm:px-8 sm:py-10 lg:min-h-screen lg:grid-cols-2 lg:gap-10 lg:px-12 lg:py-10">
         {/* LEFT: INTRODUCTION */}
         <div className="relative z-10 flex flex-col items-start">
           <motion.div
@@ -103,7 +100,7 @@ export default function HeroSection({
               delay: 0.12,
               ease: easeSmooth,
             }}
-            className="max-w-xl font-[var(--font-barlow-condensed)] text-6xl font-semibold uppercase leading-[0.88] tracking-[-0.045em] text-white sm:text-7xl md:text-8xl lg:text-[104px] lg:text-[#111111]">
+            className="max-w-xl font-semibold text-6xl uppercase leading-[0.88] tracking-[-0.045em] text-white sm:text-7xl md:text-8xl lg:text-[104px] lg:text-[#111111]">
             {artistName}
             <span className="text-[#B66A3C]">.</span>
           </motion.h1>

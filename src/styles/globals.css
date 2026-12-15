@@ -30,6 +30,23 @@
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
   --color-destructive: var(--color-destructive);
+  --color-home-background: var(--color-home-background);
+  --color-home-foreground: var(--color-home-foreground);
+  --color-home-surface: var(--color-home-surface);
+  --color-home-surface-muted: var(--color-home-surface-muted);
+  --color-home-muted-foreground: var(--color-home-muted-foreground);
+  --color-home-accent: var(--color-home-accent);
+  --color-home-accent-hover: var(--color-home-accent-hover);
+  --color-home-border: var(--color-home-border);
+  --color-home-subtle-foreground: var(--color-home-subtle-foreground);
+  --color-hire-background: var(--color-hire-background);
+  --color-hire-foreground: var(--color-hire-foreground);
+  --color-hire-accent: var(--color-hire-accent);
+  --color-hire-muted: var(--color-hire-muted);
+  --color-site-ink: var(--color-ink);
+  --color-site-deep-petrol: var(--color-deep-petrol);
+  --color-site-sea-glass: var(--color-sea-glass);
+  --color-site-coral: var(--color-coral);
 
   --spacing-page: var(--page-gutter);
   --spacing-section: var(--section-space);

@@ -16,6 +16,21 @@
   --color-warning: #a66b18;
   --color-destructive: #b42318;
 
+  --color-home-background: #fafaf8;
+  --color-home-foreground: #111111;
+  --color-home-surface: #ffffff;
+  --color-home-surface-muted: #f2f1ee;
+  --color-home-muted-foreground: #77736f;
+  --color-home-accent: #b66a3c;
+  --color-home-accent-hover: #96502d;
+  --color-home-border: #e5e2dd;
+  --color-home-subtle-foreground: #a19b94;
+
+  --color-hire-background: #75472f;
+  --color-hire-foreground: #fafaf8;
+  --color-hire-accent: #e4b49a;
+  --color-hire-muted: #f0e5de;
+
   --color-foreground: var(--color-primary);
   --color-primary-foreground: #ffffff;
   --color-accent-foreground: #ffffff;

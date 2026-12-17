@@ -250,7 +250,7 @@ export default function HeroSection({
                   isPaused ? "Resume image sequence" : "Pause image sequence"
                 }
                 aria-pressed={isPaused}
-                className="flex items-center gap-2 text-xs font-medium text-[#77736F] transition-colors hover:text-[#B66A3C] disabled:cursor-not-allowed disabled:opacity-40">
+                className="flex items-center gap-2 rounded-full text-xs font-medium text-[#77736F] transition-colors hover:text-[#B66A3C] disabled:cursor-not-allowed disabled:opacity-40">
                 {isPaused ? (
                   <Play size={14} fill="currentColor" />
                 ) : (
@@ -288,7 +288,7 @@ export default function HeroSection({
             isPaused ? "Resume image sequence" : "Pause image sequence"
           }
           aria-pressed={isPaused}
-          className="flex items-center gap-2 text-xs font-medium text-white/80 transition-colors hover:text-[#B66A3C] disabled:cursor-not-allowed disabled:opacity-40">
+          className="flex items-center gap-2 rounded-full text-xs font-medium text-white/80 transition-colors hover:text-[#B66A3C] disabled:cursor-not-allowed disabled:opacity-40">
           {isPaused ? (
             <Play size={14} fill="currentColor" />
           ) : (

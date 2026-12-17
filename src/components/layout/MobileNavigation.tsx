@@ -70,7 +70,7 @@ export function MobileNavigation({
                     aria-current={active ? "page" : undefined}
                     className={
                       isStore
-                        ? "my-3 flex items-center justify-between rounded-xl bg-[#111111] px-4 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#B66A3C]"
+                        ? "my-3 flex items-center justify-between rounded-full bg-[#111111] px-4 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#B66A3C]"
                         : `flex items-center justify-between py-4 text-sm transition-colors ${
                             active
                               ? "font-semibold text-[#B66A3C]"

@@ -12,7 +12,7 @@ export function HireMeCTA() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-[#75472F]/95 py-16 text-[#FAFAF8] sm:py-20 lg:py-28"
+      className="relative isolate overflow-hidden bg-[#75472F]/95 py-10 text-[#FAFAF8] sm:py-20 lg:py-28"
       aria-labelledby="hire-cta-title">
       {/* Decorative circle */}
       <div
@@ -48,7 +48,7 @@ export function HireMeCTA() {
             whileTap={reduce ? undefined : { scale: 0.98 }}
             style={{ display: "inline-flex" }}>
             <Link href="/hire-me">
-              <span className="mt-5 flex w-full items-center justify-center gap-3 bg-[#111111] px-6 py-4 text-center text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gray-600">
+              <span className="mt-5 flex w-full items-center justify-center gap-3 rounded-full bg-[#111111] px-6 py-4 text-center text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gray-600">
                 {content.cta}
                 <ArrowRight aria-hidden="true" size={16} />
               </span>

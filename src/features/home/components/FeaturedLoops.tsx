@@ -73,7 +73,7 @@ export function FeaturedLoops({ products }: { products: LoopProduct[] }) {
             whileTap={reduce ? undefined : { scale: 0.98 }}
             className="inline-flex">
             <Link
-              className="inline-flex items-center gap-2 border border-[#111111] px-5 py-3 text-sm font-medium text-[#111111] transition-colors hover:border-[#B66A3C] hover:text-[#B66A3C]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#111111] px-5 py-3 text-sm font-medium text-[#111111] transition-colors hover:border-[#B66A3C] hover:text-[#B66A3C]"
               href="/loopstore">
               {content.cta}
               <ArrowRight aria-hidden="true" size={16} />

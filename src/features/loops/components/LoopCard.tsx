@@ -90,7 +90,7 @@ export function LoopCard({ product }: LoopCardProps) {
         </div>
 
         <Link href={href}>
-          <span className="mt-5 flex justify-center w-full items-center gap-3 bg-[#111111] px-6 py-4 text-sm text-center font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gray-600">
+          <span className="mt-5 flex w-full items-center justify-center gap-3 rounded-full bg-[#111111] px-6 py-4 text-center text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-gray-600">
             Get this loop
             <ArrowUpRight aria-hidden="true" size={18} />
           </span>

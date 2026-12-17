@@ -4,5 +4,12 @@ import { InquiryForm } from "./components/InquiryForm";
 import { ServicesSection } from "./components/ServicesSection";
 
 export function HireMe() {
-  return <main><HireHero /><ServicesSection /><InquiryForm /><ContactCTA /></main>;
+  return (
+    <main>
+      <HireHero />
+      <ServicesSection />
+      <InquiryForm />
+      <ContactCTA />
+    </main>
+  );
 }

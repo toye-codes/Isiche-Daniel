@@ -8,7 +8,7 @@ export function ArtistCornerPage() {
   return (
     <main>
       <ArtistHero />
-      <FeaturedWork />
+      {/* <FeaturedWork /> */}
       <PerformanceShowcase />
       <ArtistStory />
       <ArtistCTA />

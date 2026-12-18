@@ -28,7 +28,7 @@ export async function getCheckoutProduct(productId: string): Promise<CheckoutPro
 
   if (!product || product.type !== "LOOP") return null;
   const price = product.prices[0]?.amount;
-  if (!price || !price.isFinite() || price.lessThanOrEqualTo(0)) return null;
+  if (!price || !price.isFinite() || price.lessThanOrEqualTo(0) || price.decimalPlaces() > 2) return null;
 
   const validThumbnailPath = product.thumbnailPath &&
     new RegExp(`^loops/${product.id}/[0-9a-f-]{36}\\.(jpg|png|webp)$`, "i").test(product.thumbnailPath)

@@ -45,7 +45,7 @@ export async function createTutorialProduct(input: CreateTutorialProductInput) {
     } catch {
       throw new Error(`Invalid price for ${currency}.`);
     }
-    if (!amount.isFinite() || amount.lessThanOrEqualTo(0) || amount.decimalPlaces() > 3) throw new Error(`Invalid price for ${currency}.`);
+    if (!amount.isFinite() || amount.lessThanOrEqualTo(0) || amount.decimalPlaces() > 2) throw new Error(`Invalid price for ${currency}.`);
     return { currency, amount };
   });
   if (new Set(prices.map((price) => price.currency)).size !== prices.length) throw new Error("Each currency can only be added once.");

@@ -39,7 +39,7 @@ function normalize(input: LoopProductInput) {
   const prices = input.prices.map(({ currency, amount }) => {
     const code = currency.trim().toUpperCase();
     const value = new Prisma.Decimal(amount);
-    if (!/^[A-Z]{3}$/.test(code) || !value.isFinite() || value.lessThanOrEqualTo(0) || value.decimalPlaces() > 3) throw new Error("Enter valid prices.");
+    if (!/^[A-Z]{3}$/.test(code) || !value.isFinite() || value.lessThanOrEqualTo(0) || value.decimalPlaces() > 2) throw new Error("Enter valid prices.");
     return { currency: code, amount: value };
   });
   if (new Set(prices.map(({ currency }) => currency)).size !== prices.length) throw new Error("Each currency can only be added once.");

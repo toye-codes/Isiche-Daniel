@@ -71,7 +71,8 @@ export async function createGuestOrder(
         !product ||
         !selectedPrice ||
         !selectedPrice.amount.isFinite() ||
-        selectedPrice.amount.lessThanOrEqualTo(0)
+        selectedPrice.amount.lessThanOrEqualTo(0) ||
+        selectedPrice.amount.decimalPlaces() > 2
       ) {
         return { available: false as const };
       }

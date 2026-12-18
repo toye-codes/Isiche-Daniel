@@ -159,7 +159,7 @@ model ProductPrice {
   id        String  @id @default(cuid())
   productId String
   currency  String  @db.VarChar(3)
-  amount    Decimal @db.Decimal(18, 3)
+  amount    Decimal @db.Decimal(18, 2)
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
@@ -187,7 +187,7 @@ model Order {
   reference      String          @unique
   customerId     String
   status         OrderStatus     @default(PENDING)
-  totalAmount    Decimal         @db.Decimal(18, 3)
+  totalAmount    Decimal         @db.Decimal(18, 2)
   currency       String          @db.VarChar(3)
   paidAt         DateTime?
   cancelledAt    DateTime?
@@ -211,9 +211,9 @@ model OrderItem {
   productId            String?
   productName          String
   productType          ProductType
-  unitPrice            Decimal     @db.Decimal(18, 3)
+  unitPrice            Decimal     @db.Decimal(18, 2)
   quantity             Int
-  subtotal             Decimal     @db.Decimal(18, 3)
+  subtotal             Decimal     @db.Decimal(18, 2)
   downloadPathSnapshot String?
   fileName             String?
   order                Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
@@ -232,7 +232,7 @@ model Payment {
   provider              PaymentProvider
   reference             String          @unique
   providerTransactionId String?
-  amount                Decimal         @db.Decimal(18, 3)
+  amount                Decimal         @db.Decimal(18, 2)
   currency              String          @db.VarChar(3)
   status                PaymentStatus   @default(PENDING)
   paidAt                DateTime?

@@ -9,7 +9,7 @@ export type LoopProduct = {
   key: string | null;
   duration: string;
   format: string | null;
-  price: number | null;
+  price: string | null;
   previewAvailable: boolean;
   artworkTone: LoopArtworkTone;
   description?: string;

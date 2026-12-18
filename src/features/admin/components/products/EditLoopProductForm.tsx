@@ -117,8 +117,8 @@ export function EditLoopProductForm({ product }: { product: Props }) {
                   <input
                     name={`price_${currency}`}
                     type="number"
-                    min="0.001"
-                    step="0.001"
+                    min="0.01"
+                    step="0.01"
                     required={currency === "NGN"}
                     defaultValue={
                       product.prices.find(

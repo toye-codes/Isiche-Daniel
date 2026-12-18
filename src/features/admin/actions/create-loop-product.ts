@@ -68,9 +68,9 @@ export async function createLoopProduct(input: CreateLoopProductInput) {
       throw new Error(`Invalid price for ${currency}.`);
     }
 
-    if (amount.decimalPlaces() > 3) {
+    if (amount.decimalPlaces() > 2) {
       throw new Error(
-        `Price for ${currency} cannot have more than 3 decimal places.`,
+        `Price for ${currency} cannot have more than 2 decimal places.`,
       );
     }
 

@@ -24,7 +24,7 @@ function formatMoney(amount: string, currency: string): string {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
     currency,
-    maximumFractionDigits: 3,
+    maximumFractionDigits: 2,
   }).format(Number(amount));
 }
 

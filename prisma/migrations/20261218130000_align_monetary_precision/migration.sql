@@ -1,0 +1,16 @@
+-- AlterTable
+ALTER TABLE "Order"
+ALTER COLUMN "totalAmount" SET DATA TYPE DECIMAL(18,2);
+
+-- AlterTable
+ALTER TABLE "OrderItem"
+ALTER COLUMN "unitPrice" SET DATA TYPE DECIMAL(18,2),
+ALTER COLUMN "subtotal" SET DATA TYPE DECIMAL(18,2);
+
+-- AlterTable
+ALTER TABLE "Payment"
+ALTER COLUMN "amount" SET DATA TYPE DECIMAL(18,2);
+
+-- AlterTable
+ALTER TABLE "ProductPrice"
+ALTER COLUMN "amount" SET DATA TYPE DECIMAL(18,2);

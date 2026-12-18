@@ -33,10 +33,10 @@ function toLoopProduct(product: {
   thumbnailPath: string | null;
   audioPreviewPath: string | null;
   audioPreviewApprovedAt: Date | null;
-  prices: { amount: { toNumber(): number } }[];
+  prices: { amount: { toString(): string } }[];
 }): LoopProduct {
-  const amount = product.prices[0]?.amount.toNumber();
-  const price = amount !== undefined && Number.isFinite(amount) ? amount : null;
+  const amount = product.prices[0]?.amount.toString();
+  const price = amount && /^\d+(\.\d{1,2})?$/.test(amount) ? amount : null;
   const validThumbnailPath = product.thumbnailPath &&
     new RegExp(`^loops/${product.id}/[0-9a-f-]{36}\\.(jpg|png|webp)$`, "i").test(product.thumbnailPath)
     ? product.thumbnailPath

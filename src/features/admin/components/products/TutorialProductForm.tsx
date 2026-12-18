@@ -17,7 +17,7 @@ export function TutorialProductForm() {
         <label className="admin-full-width">Description<textarea name="description" rows={4} required maxLength={5000} /></label>
         <label>Skill level<select name="skillLevel" required defaultValue=""><option value="" disabled>Select a level</option><option value="BEGINNER">Beginner</option><option value="INTERMEDIATE">Intermediate</option><option value="ADVANCED">Advanced</option></select></label>
         <label>Tutorial URL<input name="tutorialUrl" type="url" placeholder="https://…" /></label>
-        <fieldset className="admin-price-fields admin-full-width"><legend>Prices</legend><div className="admin-form-grid">{currencies.map((currency) => <label key={currency}>{currency}{currency === "NGN" ? " (required)" : " (optional)"}<input name={`price_${currency}`} type="number" min="0.001" step="0.001" required={currency === "NGN"} inputMode="decimal" /></label>)}</div></fieldset>
+        <fieldset className="admin-price-fields admin-full-width"><legend>Prices</legend><div className="admin-form-grid">{currencies.map((currency) => <label key={currency}>{currency}{currency === "NGN" ? " (required)" : " (optional)"}<input name={`price_${currency}`} type="number" min="0.01" step="0.01" required={currency === "NGN"} inputMode="decimal" /></label>)}</div></fieldset>
       </div>
       <div className="admin-form-actions"><Link className="admin-secondary-button" href="/admin/products">Cancel</Link><button className="admin-button" type="submit" disabled={pending}>{pending ? "Creating…" : "Create tutorial draft"}</button></div>
     </form>

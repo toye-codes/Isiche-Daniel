@@ -16,7 +16,7 @@ export function LoopCard({ product }: LoopCardProps) {
   return (
     <article className="overflow-hidden border border-[#E5E2DD] bg-[#FFFFFF] text-[#111111] rounded-lg">
       <Link
-        className={`relative block aspect-[4/3] overflow-hidden bg-[#F2F1EE]`}
+        className={`relative block aspect-4/3 overflow-hidden bg-[#F2F1EE]`}
         href={href}
         aria-label={`View ${product.title}`}>
         <Image

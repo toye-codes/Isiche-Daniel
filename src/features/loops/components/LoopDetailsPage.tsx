@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight, Music2 } from "lucide-react";
 import type { LoopProduct } from "../types/loop";
 import { formatLoopPrice } from "../utils/loops";
 import { LoopPreviewPlayer } from "./LoopPreviewPlayer";
-import { RelatedLoops } from "./RelatedLoops";
+// import { RelatedLoops } from "./RelatedLoops";
 
 export function LoopDetailsPage({
   product,
-  relatedProducts,
+  // relatedProducts,
 }: {
   product: LoopProduct;
   relatedProducts: LoopProduct[];
@@ -42,7 +42,7 @@ export function LoopDetailsPage({
               {product.format ?? "Format unavailable"}
             </span>
 
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-6 pb-6 pt-20">
+            <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/65 to-transparent px-6 pb-6 pt-20">
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/70">
                 Guitar loop
               </p>

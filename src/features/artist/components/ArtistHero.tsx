@@ -11,7 +11,7 @@ export default function ArtistHero() {
 
   return (
     <section
-      className="relative isolate flex min-h-[38rem] overflow-hidden bg-black text-white md:min-h-[34rem]"
+      className="relative isolate flex min-h-152 overflow-hidden bg-black text-white md:min-h-136"
       data-theme="dark">
       {/* Full background image */}
       <div className="absolute inset-0">
@@ -28,7 +28,7 @@ export default function ArtistHero() {
         <div className="absolute inset-0 bg-black/65" />
 
         {/* Additional gradient for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent" />
       </div>
 
       {/* Decorative circle */}
@@ -51,7 +51,7 @@ export default function ArtistHero() {
           </motion.p>
 
           <motion.h1
-            className="text-page-heading mb-10 mt-6 max-w-none text-[clamp(3.5rem,10vw,8rem)] uppercase leading-[0.85]"
+            className="text-page-heading mb-10 mt-6 max-w-none uppercase leading-[0.85]"
             initial={reduce ? false : { opacity: 0, x: -24 }}
             animate={reduce ? undefined : { opacity: 1, x: 0 }}
             transition={{

@@ -174,7 +174,7 @@ export function AudioPreviewManagement({
             Preview duration (seconds)
             <input
               type="number"
-              min="30"
+              min="15"
               max="45"
               step="0.01"
               required
@@ -183,7 +183,7 @@ export function AudioPreviewManagement({
               aria-invalid={Boolean(settingsError)}
               aria-describedby="preview-duration-hint"
             />
-            <small id="preview-duration-hint" className="admin-muted">Choose between 30 and 45 seconds.</small>
+            <small id="preview-duration-hint" className="admin-muted">Choose between 15 and 45 seconds.</small>
           </label>
         </div>
         {settingsError && <p className="admin-form-error" role="alert">{settingsError}</p>}

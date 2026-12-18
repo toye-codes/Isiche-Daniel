@@ -22,7 +22,7 @@ async function testJobManager() {
       inputPath,
       outputPath,
       previewStartSeconds: 0,
-      previewDurationSeconds: 30,
+      previewDurationSeconds: 15,
     });
 
     console.log("Created job:", createdJob);

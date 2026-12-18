@@ -12,7 +12,7 @@ export function HireHero() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative isolate flex min-h-[34rem] overflow-hidden bg-black text-white md:min-h-[38rem]">
+    <section className="relative isolate flex min-h-136 overflow-hidden bg-black text-white md:min-h-152">
       {/* Full background image */}
       <div className="absolute inset-0">
         <Image
@@ -26,13 +26,13 @@ export function HireHero() {
 
         {/* Dark overlays */}
         <div className="absolute inset-0 bg-black/65" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/50 to-transparent" />
       </div>
 
       {/* Decorative circle */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -right-20 z-10 aspect-square w-[38rem] max-w-[80vw] rounded-full border border-white/25"
+        className="pointer-events-none absolute -top-40 -right-20 z-10 aspect-square w-152 max-w-[80vw] rounded-full border border-white/25"
       />
 
       <div className="site-container relative z-20 flex w-full items-center py-16 md:py-20">

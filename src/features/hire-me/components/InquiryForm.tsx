@@ -48,12 +48,12 @@ export function InquiryForm() {
             Start with the details.
           </h2>
 
-          <p className="text-body m-0 mt-5 max-w-[32rem] text-white/75">
+          <p className="text-body m-0 mt-5 max-w-lg text-white/75">
             A few details help shape the conversation. Tell me what you&apos;re
             planning, and what you&apos;d like the music to do.
           </p>
 
-          <div className="mt-8 max-w-[30rem] border-t border-white/25 pt-4 text-small leading-relaxed text-white/70">
+          <div className="mt-8 max-w-120 border-t border-white/25 pt-4 text-small leading-relaxed text-white/70">
             <strong className="text-white">A note on delivery</strong>
             <p className="mt-2 mb-0">
               Your enquiry is saved securely, and a notification is sent to the
@@ -245,7 +245,7 @@ export function InquiryForm() {
               </span>
             </button>
 
-            <p className="form-help max-w-[22rem]">
+            <p className="form-help max-w-88">
               Fields marked <span className="text-accent">*</span> are required.
             </p>
           </div>

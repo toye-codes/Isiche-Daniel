@@ -37,3 +37,5 @@ AGENTS.md
 # Local file testing
 /var
 .neon
+
+.vercel

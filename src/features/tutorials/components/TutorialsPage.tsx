@@ -24,15 +24,15 @@ export function TutorialsPage() {
 
         {/* Background overlays */}
         <div className="absolute inset-0 bg-black/65" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/55 to-black/35" />
 
         {/* Decorative circle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-32 -top-48 h-96 w-96 rounded-full border border-white/15 sm:-right-20 sm:h-[600px] sm:w-[600px]"
+          className="pointer-events-none absolute -right-32 -top-48 h-96 w-96 rounded-full border border-white/15 sm:-right-20 sm:h-150 sm:w-150"
         />
 
-        <div className="relative z-10 mx-auto grid min-h-[520px] max-w-7xl items-center gap-10 px-4 py-14 sm:min-h-[580px] sm:px-6 sm:py-20 lg:min-h-[620px] lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid min-h-130 max-w-7xl items-center gap-10 px-4 py-14 sm:min-h-145 sm:px-6 sm:py-20 lg:min-h-155 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
           {/* Hero copy */}
           <div className="max-w-2xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E8C9B6]">
@@ -69,10 +69,10 @@ export function TutorialsPage() {
           </div>
 
           {/* Featured visual */}
-          <div className="relative flex min-h-[260px] items-center justify-center overflow-hidden rounded-2xl bg-[#34251F] sm:min-h-[340px] lg:min-h-[380px]">
+          <div className="relative flex min-h-65 items-center justify-center overflow-hidden rounded-2xl bg-[#34251F] sm:min-h-85 lg:min-h-95">
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-br from-[#80513E]/70 via-transparent to-black/50"
+              className="absolute inset-0 bg-linear-to-br from-[#80513E]/70 via-transparent to-black/50"
             />
 
             <span className="relative z-10 text-center text-5xl font-bold leading-[0.95] tracking-tight text-white/85 sm:text-6xl">

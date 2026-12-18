@@ -15,7 +15,7 @@ export function ContactCTA() {
       {/* Decorative circle */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 -top-80 h-[650px] w-[650px] rounded-full border border-white/10 md:-right-24 md:-top-96 md:h-[850px] md:w-[850px]"
+        className="pointer-events-none absolute -right-40 -top-80 h-162.5 w-162.5 rounded-full border border-white/10 md:-right-24 md:-top-96 md:h-212.5 md:w-212.5"
       />
 
       <motion.div

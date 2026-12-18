@@ -14,7 +14,7 @@ export async function generateAudioPreview({
   inputPath,
   outputPath,
   startSeconds,
-  durationSeconds = 30,
+  durationSeconds = 15,
 }: GeneratePreviewOptions) {
   if (startSeconds < 0 || !Number.isFinite(startSeconds)) {
     throw new Error("Preview start time must be a valid non-negative number.");
@@ -22,10 +22,10 @@ export async function generateAudioPreview({
 
   if (
     !Number.isFinite(durationSeconds) ||
-    durationSeconds < 30 ||
+    durationSeconds < 15 ||
     durationSeconds > 45
   ) {
-    throw new Error("Preview duration must be between 30 and 45 seconds.");
+    throw new Error("Preview duration must be between 15 and 45 seconds.");
   }
 
   if (!path.isAbsolute(inputPath) || !path.isAbsolute(outputPath)) {

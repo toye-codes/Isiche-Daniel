@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   useActionState,
   useCallback,
@@ -9,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ArrowLeft, CheckCircle2, LockKeyhole } from "lucide-react";
+import { CheckCircle2, LockKeyhole } from "lucide-react";
 import fallbackArtwork from "@/images/hero_image_1.png";
 import { createGuestOrder } from "../actions/create-guest-order";
 import { checkoutFieldLimits } from "../schemas/checkoutSchema";

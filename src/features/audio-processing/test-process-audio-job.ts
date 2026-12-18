@@ -18,7 +18,7 @@ async function testProcessAudioJob() {
       inputPath,
       outputPath,
       previewStartSeconds: 0,
-      previewDurationSeconds: 30,
+      previewDurationSeconds: 15,
     });
 
     console.log("Audio processing job finished!");

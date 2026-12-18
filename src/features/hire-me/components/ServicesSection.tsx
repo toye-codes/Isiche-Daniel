@@ -24,11 +24,11 @@ export function ServicesSection() {
           whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: motionDuration.editorial, ease: easeSmooth }}
-          className="mb-10 max-w-[44rem] min-[761px]:mb-14"
+          className="mb-10 max-w-176 min-[761px]:mb-14"
         >
           <p className="eyebrow">Ways to work together</p>
           <h2 className="text-section-heading m-0">Made for the music.</h2>
-          <p className="text-body mt-5 mb-0 max-w-[36rem] text-muted-foreground">
+          <p className="text-body mt-5 mb-0 max-w-xl text-muted-foreground">
             Every project starts with a conversation. Here are a few ways we can make something happen.
           </p>
         </motion.div>

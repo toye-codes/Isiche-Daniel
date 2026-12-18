@@ -22,15 +22,15 @@ export function LoopstorePage({ products }: { products: LoopProduct[] }) {
 
         {/* Background overlays */}
         <div className="absolute inset-0 bg-black/65" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/35" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/75 via-black/55 to-black/35" />
 
         {/* Decorative circle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-32 -top-48 h-96 w-96 rounded-full border border-white/15 sm:-right-20 sm:h-[600px] sm:w-[600px]"
+          className="pointer-events-none absolute -right-32 -top-48 h-96 w-96 rounded-full border border-white/15 sm:-right-20 sm:h-150 sm:w-150"
         />
 
-        <div className="relative z-10 mx-auto grid min-h-[520px] max-w-7xl items-center gap-10 px-4 py-14 sm:min-h-[580px] sm:px-6 sm:py-20 lg:min-h-[620px] lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto grid min-h-130 max-w-7xl items-center gap-10 px-4 py-14 sm:min-h-145 sm:px-6 sm:py-20 lg:min-h-155 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
           {/* Hero copy */}
           <div className="max-w-2xl">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E8C9B6]">
@@ -69,7 +69,7 @@ export function LoopstorePage({ products }: { products: LoopProduct[] }) {
 
           {/* Featured loop - preserved */}
           <div
-            className={`relative min-h-[260px] overflow-hidden rounded-2xl bg-[#34251F] sm:min-h-[340px] lg:min-h-[380px] ${
+            className={`relative min-h-65 overflow-hidden rounded-2xl bg-[#34251F] sm:min-h-85 lg:min-h-95 ${
               products[0] ? "" : "flex items-center justify-center"
             }`}>
             {products[0] ? (
@@ -92,7 +92,7 @@ export function LoopstorePage({ products }: { products: LoopProduct[] }) {
               </span>
             )}
 
-            <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+            <div className="absolute inset-0 rounded-2xl bg-linear-to-t from-black/55 via-transparent to-transparent" />
 
             <span className="absolute bottom-5 left-5 z-10 text-[10px] font-semibold uppercase tracking-widest text-white">
               {products[0]

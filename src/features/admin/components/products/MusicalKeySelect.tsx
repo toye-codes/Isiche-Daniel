@@ -3,14 +3,15 @@ const minorKeys = ["Cm", "C#m", "Dm", "Ebm", "Em", "Fm", "F#m", "Gm", "G#m", "Am
 
 export function MusicalKeySelect({ value = "" }: { value?: string | null }) {
   const allKeys: readonly string[] = [...majorKeys, ...minorKeys];
-  const isLegacyValue = Boolean(value) && !allKeys.includes(value);
+  const selectedValue = value ?? "";
+  const isLegacyValue = selectedValue !== "" && !allKeys.includes(selectedValue);
 
   return (
     <label>
       Musical key
-      <select name="musicalKey" required defaultValue={value ?? ""}>
+      <select name="musicalKey" required defaultValue={selectedValue}>
         <option value="" disabled>Select a musical key</option>
-        {isLegacyValue && <option value={value!}>{value} (saved value)</option>}
+        {isLegacyValue && <option value={selectedValue}>{selectedValue} (saved value)</option>}
         <optgroup label="Major">
           {majorKeys.map((key) => <option key={key} value={key}>{key}</option>)}
         </optgroup>

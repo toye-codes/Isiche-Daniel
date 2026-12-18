@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLoopProductForm } from "../../hooks/useLoopProductForm";
 import { ProductThumbnailUpload } from "./ProductThumbnailUpload";
+import { MusicalKeySelect } from "./MusicalKeySelect";
 
 const currencies = ["NGN", "USD", "EUR"] as const;
 
@@ -17,7 +18,7 @@ export function LoopProductForm() {
         <label className="admin-full-width">Description<textarea name="description" rows={4} required maxLength={5000} /></label>
         <ProductThumbnailUpload onChange={setThumbnailFile} />
         <label>BPM<input name="bpm" type="number" min="1" max="400" step="1" required /></label>
-        <label>Musical key<input name="musicalKey" required maxLength={40} placeholder="A Minor" /></label>
+        <MusicalKeySelect />
         <fieldset className="admin-price-fields admin-full-width"><legend>Prices</legend><div className="admin-form-grid">{currencies.map((currency) => <label key={currency}>{currency}{currency === "NGN" ? " (required)" : " (optional)"}<input name={`price_${currency}`} type="number" min="0.01" step="0.01" required={currency === "NGN"} inputMode="decimal" /></label>)}</div></fieldset>
         <label className="admin-full-width">Loop audio file<input name="audioFile" type="file" accept="audio/wav,audio/mpeg,audio/aiff,audio/flac,audio/mp4,video/mp4,audio/ogg,.wav,.mp3,.aiff,.aif,.flac,.m4a,.mp4,.ogg" required /><small className="admin-muted">Upload the original audio. MP4 files must contain an audio track. The product remains a draft after the upload completes.</small></label>
       </div>

@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { updateLoopProduct } from "../../actions/manage-loop-product";
 import { ProductThumbnailUpload } from "./ProductThumbnailUpload";
+import { MusicalKeySelect } from "./MusicalKeySelect";
 
 const currencies = ["NGN", "USD", "EUR"] as const;
 type Props = {
@@ -98,15 +99,7 @@ export function EditLoopProductForm({ product }: { product: Props }) {
               defaultValue={product.bpm ?? ""}
             />
           </label>
-          <label>
-            Musical key
-            <input
-              name="musicalKey"
-              required
-              maxLength={40}
-              defaultValue={product.musicalKey ?? ""}
-            />
-          </label>
+          <MusicalKeySelect value={product.musicalKey} />
           <fieldset className="admin-price-fields admin-full-width">
             <legend>Prices</legend>
             <div className="admin-form-grid">
